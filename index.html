@@ -3871,19 +3871,31 @@
         <text x="369" y="163" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FECACA">배출 감소</text>
       `;
       if (compOn) {
-        // 3 HCO3- beads glide in from left margin (x=514) and STAY retained in kidney (taking turns cleanly!)
-        const hco3Targets = [[588, 232, 0], [608, 270, 2.0], [588, 308, 4.0]];
-        const hco3RetainSvg = hco3Targets.map(([tx, ty, delay], idx) => `
-          <g>
-            ${bead("HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 16.5, 9.0)}
-            <animateTransform attributeName="transform" type="translate"
-              values="516,${ty};${tx},${ty};${tx},${ty};${tx},${ty}"
-              keyTimes="0;0.24;0.90;1" dur="6.0s" begin="${delay}s" repeatCount="indefinite"/>
-            <animate attributeName="opacity"
-              values="0;1;1;0.92;0"
-              keyTimes="0;0.10;0.84;0.95;1" dur="6.0s" begin="${delay}s" repeatCount="indefinite"/>
-          </g>
-        `).join("");
+        // 3 HCO3- beads ALWAYS remain permanently retained inside the kidney (never disappearing!)
+        // + 1 incoming HCO3- glides in from left margin taking turns and snaps seamlessly into each of the 3 spots!
+        const hco3Slots = [[588, 232], [608, 270], [588, 308]];
+        const hco3BaseSvg = hco3Slots.map(([tx, ty], i) =>
+          staticBead(tx, ty, "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 16.5, 9.0, i * 0.5)
+        ).join("");
+        // Stagger each incoming bead once per full 5.7s cycle so exactly 1 glides in at a time taking turns!
+        const hco3TurnSvg = hco3Slots.map(([tx, ty], i) => {
+          const cycle = 5.7;
+          const s = (i * 1.9) / cycle;
+          const m = (i * 1.9 + 1.55) / cycle;
+          const e = (i * 1.9 + 1.85) / cycle;
+          return `
+            <g opacity="0">
+              ${bead("HCO₃⁻", "#7DD3FC", "#FFFFFF", "#0F172A", 14.5, 8.2)}
+              <animateTransform attributeName="transform" type="translate"
+                values="516,${ty};516,${ty};${tx},${ty};${tx},${ty};516,${ty}"
+                keyTimes="0;${s.toFixed(3)};${m.toFixed(3)};${e.toFixed(3)};1" dur="${cycle}s" repeatCount="indefinite"/>
+              <animate attributeName="opacity"
+                values="0;0;1;1;0;0"
+                keyTimes="0;${s.toFixed(3)};${(s + 0.03).toFixed(3)};${m.toFixed(3)};${e.toFixed(3)};1" dur="${cycle}s" repeatCount="indefinite"/>
+            </g>
+          `;
+        }).join("");
+        const hco3RetainSvg = hco3BaseSvg + hco3TurnSvg;
 
         // 3 H+ beads appear gently in kidney -> descend down ureter ONE BY ONE & vanish -> regenerate all 3! (6.6s cycle)
         const hCycle = 6.6;
