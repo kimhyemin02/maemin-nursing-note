@@ -3857,16 +3857,19 @@
     let badgeColor = "#FCA5A5";
 
     if (key === "resp_acid") {
-      badgeText = compOn ? "폐 CO₂ 정체 · 콩팥 HCO₃⁻ 보존!" : "폐에 CO₂ 갇힘 (저환기)";
+      badgeText = compOn ? "폐 CO₂ 정체 · 콩팥 HCO₃⁻ 보존!" : "폐 CO₂ 정체 · 배출 감소 (저환기)";
       badgeColor = "#FCA5A5";
-      // 4 CO2 blood-cell beads dead-center inside pure red lung (x=197..268, y=299..428)
+      // 4 CO2 blood-cell beads ALWAYS remain inside the pure red lung (x=197..268, y=299..428)
+      // plus 1 slow bead drifts out roughly every 2s (dur 4.0s, staggered 2.0s!)
       overlays += `
         ${staticBead(222, 336, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 16, 10.2, 0)}
         ${staticBead(248, 362, "CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 16, 10.2, 0.4)}
         ${staticBead(222, 388, "CO₂", "#F87171", "#FFFFFF", "#0F172A", 15, 9.8, 0.8)}
         ${staticBead(244, 412, "CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 14.5, 9.4, 1.2)}
-        <rect x="316" y="142" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
-        <text x="364" y="163" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
+        ${movingBead("p-airway-out", "CO₂", "#F87171", "#FECACA", "#0F172A", 4.0, 0, 14.5, 9.4)}
+        ${movingBead("p-airway-out", "CO₂", "#F87171", "#FECACA", "#0F172A", 4.0, 2.0, 14.5, 9.4)}
+        <rect x="316" y="142" width="106" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
+        <text x="369" y="163" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FECACA">배출 감소</text>
       `;
       if (compOn) {
         overlays += `
@@ -3876,8 +3879,6 @@
           <rect x="546" y="454" width="212" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="652" y="477" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻↑ 보존 · H⁺↓</text>
         `;
-      } else {
-        overlays += `<text x="652" y="474" text-anchor="middle" font-size="15" font-weight="700" fill="#94A3B8">콩팥: 보상 대기 중</text>`;
       }
     } else if (key === "resp_alk") {
       badgeText = compOn ? "과호흡 CO₂↓ · 콩팥 HCO₃⁻ 배출!" : "입·코로 CO₂ 과배출 (과호흡)";
@@ -3896,8 +3897,6 @@
           <rect x="546" y="454" width="212" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="652" y="477" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻ 소변 배출 ↓</text>
         `;
-      } else {
-        overlays += `<text x="652" y="474" text-anchor="middle" font-size="15" font-weight="700" fill="#94A3B8">콩팥: 보상 대기 중</text>`;
       }
     } else if (key === "met_acid") {
       badgeText = compOn ? "설사 HCO₃⁻↓ · 폐 쿠스마울 호흡!" : "H⁺ 축적 · 장으로 HCO₃⁻ 소실";
@@ -3917,8 +3916,6 @@
           <rect x="20" y="488" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 쿠스마울 호흡 ↑</text>
         `;
-      } else {
-        overlays += `<text x="138" y="510" text-anchor="middle" font-size="14.5" font-weight="700" fill="#94A3B8">폐: 보상 대기 중</text>`;
       }
     } else {
       badgeText = compOn ? "구토 H⁺↓ · 폐 느린 호흡 CO₂↑!" : "구토로 H⁺ 소실 · HCO₃⁻ ↑";
@@ -3938,8 +3935,6 @@
           <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
         `;
-      } else {
-        overlays += `<text x="138" y="534" text-anchor="middle" font-size="14.5" font-weight="700" fill="#94A3B8">폐: 보상 대기 중</text>`;
       }
     }
 
