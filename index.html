@@ -1,0 +1,3921 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="매민간호노트">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>성인간호학</title>
+<style>
+  /*
+    Concept options considered:
+    1. Textbook printed page (cream paper, ink diagrams) — feels static and dense.
+    2. Plastic anatomical torso toy (white/pink glossy) — feels cluttered on a phone.
+    3. Medical physiology glass monitor (deep slate-navy lab screen with glowing blue/red dye flow).
+    Chosen: Medical physiology glass monitor (#0D1522 ground).
+    Bright cobalt-blue venous blood (#38BDF8 / #2563EB) and vivid coral-red arterial blood (#F87171 / #DC2626)
+    pop clearly on dark slate, letting a student read congestion direction instantly at a glance.
+  */
+  :root {
+    --bg: #0D1522;
+    --surface: #141F31;
+    --surface-2: #1B2A42;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --vein: #38BDF8;
+    --vein-deep: #1D4ED8;
+    --artery: #F87171;
+    --artery-deep: #B91C1C;
+    --warn: #FBBF24;
+    --warn-bg: rgba(251, 191, 36, 0.14);
+    --ok: #34D399;
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: max(14px, env(safe-area-inset-top)) 8px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 2px 8px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 2px 11px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    margin-bottom: 2px;
+  }
+
+  .cat-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 9px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .cat-btn.active {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: rgba(56, 189, 248, 0.2);
+    color: #E0F2FE;
+  }
+
+  .cat-btn:active { transform: scale(0.96); }
+
+  .subcat-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 0 2px 11px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    margin-top: -2px;
+  }
+
+  .subcat-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-height: 32px;
+    transition: transform 0.1s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .subcat-btn:active { transform: scale(0.96); }
+
+  .subcat-btn.active {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: rgba(52, 211, 153, 0.6);
+    color: #D1FAE5;
+  }
+
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .mode-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 46px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .mode-btn small {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .mode-btn:active {
+    transform: scale(0.97);
+  }
+
+  .mode-btn[data-mode="normal"].active {
+    background: rgba(52, 211, 153, 0.16);
+    color: #ECFDF5;
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .mode-btn[data-mode="lhf"].active {
+    background: rgba(248, 113, 113, 0.18);
+    color: #FEF2F2;
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+
+  .mode-btn[data-mode="rhf"].active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #F0F9FF;
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  @media (min-width: 780px) {
+    body {
+      padding: max(18px, env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+    }
+    .main-grid {
+      grid-template-columns: 1.45fr 0.85fr;
+      align-items: start;
+    }
+  }
+
+  .stage-card {
+    background: radial-gradient(circle at 50% 48%, #162338 0%, #0F1827 72%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 2px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .legend-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 0 6px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot.blue { background: var(--vein); box-shadow: 0 0 8px rgba(56, 189, 248, 0.7); }
+  .dot.red { background: var(--artery); box-shadow: 0 0 8px rgba(248, 113, 113, 0.7); }
+  .dot.warn { background: var(--warn); box-shadow: 0 0 8px rgba(251, 191, 36, 0.8); }
+
+  .svg-wrap {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    touch-action: pan-y;
+    background: transparent;
+    padding: 8px 0;
+  }
+
+  .svg-wrap.zoomed {
+    touch-action: none;
+  }
+
+  svg#diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  /* Floating speech-bubble popover for Preload / Afterload */
+  .concept-popover {
+    position: absolute;
+    z-index: 20;
+    width: min(240px, 82%);
+    background: rgba(11, 19, 32, 0.96);
+    border: 1.5px solid rgba(56, 189, 248, 0.65);
+    border-radius: 16px;
+    padding: 13px 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #F8FAFC;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+
+  .concept-popover.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .concept-popover.afterload {
+    border-color: rgba(251, 146, 60, 0.7);
+  }
+
+  .concept-popover.cvp {
+    border-color: rgba(45, 212, 191, 0.7);
+  }
+
+  .concept-popover.lhf-symptoms {
+    border-color: rgba(245, 158, 11, 0.8);
+  }
+
+  .concept-popover.rhf-symptoms {
+    border-color: rgba(56, 189, 248, 0.8);
+  }
+
+  .concept-popover.ef {
+    border-color: rgba(167, 139, 250, 0.8);
+  }
+
+  .concept-popover.pawp {
+    border-color: rgba(56, 189, 248, 0.85);
+  }
+
+  .concept-popover-title {
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .concept-popover.preload .concept-popover-title { color: #7DD3FC; }
+  .concept-popover.afterload .concept-popover-title { color: #FDBA74; }
+  .concept-popover.cvp .concept-popover-title { color: #5EEAD4; }
+  .concept-popover.ef .concept-popover-title { color: #C4B5FD; }
+  .concept-popover.pawp .concept-popover-title { color: #7DD3FC; }
+  .concept-popover.lhf-symptoms .concept-popover-title { color: #FCD34D; }
+  .concept-popover.rhf-symptoms .concept-popover-title { color: #7DD3FC; }
+
+  .concept-popover-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 4px;
+    cursor: pointer;
+  }
+
+  .node-hit {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .vessel-base {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @keyframes pulseBackup {
+    0%, 100% { opacity: 0.25; stroke-width: 24; }
+    50% { opacity: 0.62; stroke-width: 31; }
+  }
+
+  .backup-glow {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .backup-glow.on {
+    animation: pulseBackup 1.15s ease-in-out infinite;
+  }
+
+  @keyframes warnPulse {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.02); opacity: 1; }
+  }
+
+  .fail-badge {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .fail-badge.on {
+    opacity: 1;
+    animation: warnPulse 1.8s ease-in-out infinite;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ctrl-btn:active {
+    transform: scale(0.96);
+  }
+
+  .ctrl-btn.active {
+    background: rgba(241, 245, 249, 0.14);
+    border-color: rgba(241, 245, 249, 0.35);
+  }
+
+  .info-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .status-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .status-pill.normal { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; }
+  .status-pill.lhf { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
+  .status-pill.rhf { background: rgba(56, 189, 248, 0.18); color: #7DD3FC; }
+
+  .summary-text {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #E2E8F0;
+  }
+
+  .flow-chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .flow-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 10px;
+    color: var(--text);
+  }
+
+  .flow-chip.blue { border-color: rgba(56, 189, 248, 0.45); color: #BAE6FD; }
+  .flow-chip.red { border-color: rgba(248, 113, 113, 0.45); color: #FECACA; }
+  .flow-chip.warn { border-color: rgba(251, 191, 36, 0.6); background: var(--warn-bg); color: #FDE68A; }
+
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .symptom-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 11px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .symptom-box strong {
+    display: block;
+    font-size: 13.5px;
+    color: #FFFFFF;
+    margin-bottom: 2px;
+  }
+
+  .symptom-box span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .tap-hint {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* --- Quiz Panel --- */
+  .quiz-progress {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #93C5FD;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .quiz-question {
+    margin: 2px 0 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .quiz-box {
+    margin: 8px 0 2px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #E2E8F0;
+  }
+
+  .quiz-box-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .quiz-box-dot {
+    color: #93C5FD;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  }
+
+  .quiz-opt:active:not(:disabled) { transform: scale(0.985); }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    background: rgba(148, 163, 184, 0.18);
+    color: #E2E8F0;
+    margin-top: 1px;
+  }
+
+  .quiz-opt.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: rgba(52, 211, 153, 0.65);
+    color: #ECFDF5;
+  }
+  .quiz-opt.correct .quiz-num {
+    background: #10B981;
+    color: #052E16;
+  }
+
+  .quiz-opt.wrong {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: rgba(248, 113, 113, 0.65);
+    color: #FEF2F2;
+  }
+  .quiz-opt.wrong .quiz-num {
+    background: #EF4444;
+    color: #FFFFFF;
+  }
+
+  .quiz-feedback {
+    display: none;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.72);
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(16, 185, 129, 0.12);
+  }
+  .quiz-feedback.bad {
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(239, 68, 68, 0.12);
+  }
+  .quiz-verdict {
+    font-weight: 800;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .quiz-feedback.ok .quiz-verdict { color: #6EE7B7; }
+  .quiz-feedback.bad .quiz-verdict { color: #FCA5A5; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .quiz-nav .ctrl-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  .tip-box {
+    background: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #FEF3C7;
+    position: relative;
+  }
+
+  .tap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid rgba(125, 211, 252, 0.85);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.32), rgba(14, 165, 233, 0.22));
+    color: #F0F9FF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(14, 165, 233, 0.38), 0 6px 14px rgba(14, 165, 233, 0.18);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    line-height: 1.25;
+  }
+  .tap-badge:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(14, 165, 233, 0.38);
+  }
+  .tap-badge.amber {
+    border-color: rgba(252, 211, 77, 0.9);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.3), rgba(217, 119, 6, 0.22));
+    color: #FFFBEB;
+    box-shadow: 0 3px 0 rgba(217, 119, 6, 0.42), 0 6px 14px rgba(245, 158, 11, 0.18);
+  }
+  .tap-badge.amber:active { box-shadow: 0 1px 0 rgba(217, 119, 6, 0.42); }
+  .tap-badge.rose {
+    border-color: rgba(253, 164, 175, 0.9);
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.3), rgba(190, 18, 60, 0.22));
+    color: #FFF1F2;
+    box-shadow: 0 3px 0 rgba(190, 18, 60, 0.42), 0 6px 14px rgba(244, 63, 94, 0.18);
+  }
+  .tap-badge.rose:active { box-shadow: 0 1px 0 rgba(190, 18, 60, 0.42); }
+
+  .ecg-speech-bubble {
+    position: relative;
+    margin-top: 11px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1.5px solid rgba(125, 211, 252, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    color: #E2E8F0;
+    font-size: 12.8px;
+    line-height: 1.55;
+  }
+  .ecg-speech-bubble::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: var(--tail-x, 28px);
+    width: 14px;
+    height: 14px;
+    background: rgba(15, 23, 42, 0.96);
+    border-left: 1.5px solid rgba(125, 211, 252, 0.55);
+    border-top: 1.5px solid rgba(125, 211, 252, 0.55);
+    transform: rotate(45deg);
+  }
+  .ecg-speech-bubble.amber { border-color: rgba(252, 211, 77, 0.65); }
+  .ecg-speech-bubble.amber::before { border-color: rgba(252, 211, 77, 0.65); }
+  .ecg-speech-bubble.rose { border-color: rgba(253, 164, 175, 0.65); }
+  .ecg-speech-bubble.rose::before { border-color: rgba(253, 164, 175, 0.65); }
+  .ecg-speech-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ecg-speech-close {
+    border: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: #CBD5E1;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .tip-box strong {
+    color: #FDE68A;
+  }
+
+  /* --- Arrhythmia / ECG View --- */
+  #view-arrhythmia {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #view-arrhythmia.active { display: flex; }
+
+  .rhythm-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (min-width: 640px) {
+    .rhythm-bar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .rhythm-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 8px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    text-align: center;
+  }
+  .rhythm-btn.active {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(52, 211, 153, 0.65);
+    color: #ECFDF5;
+  }
+  .rhythm-btn.shock.active {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: rgba(248, 113, 113, 0.72);
+    color: #FEF2F2;
+  }
+
+  .ecg-monitor {
+    background: #FFFFFF;
+    border: 1.5px solid #FDA4AF;
+    border-radius: 16px;
+    padding: 12px 12px 10px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ecg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ecg-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .ecg-avg {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748B;
+    margin-top: 1px;
+  }
+  .ecg-hr {
+    font-size: 14px;
+    font-weight: 800;
+    color: #BE123C;
+    font-variant-numeric: tabular-nums;
+  }
+  .ecg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: -0.01em;
+  }
+  .ecg-badge.normal { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .ecg-badge.warn   { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .ecg-badge.shock  { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .ecg-badge.no-shock { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+
+  #ecg-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 400 / 200;
+    display: block;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #FECDD3;
+  }
+
+  .hr-calc-card {
+    cursor: pointer;
+    transition: transform 0.08s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+    text-align: center;
+  }
+  .hr-calc-card:active { transform: scale(0.96); }
+  .hr-calc-card.active {
+    border-color: rgba(52, 211, 153, 0.85);
+    background: rgba(16, 185, 129, 0.18);
+    box-shadow: 0 0 0 1.5px rgba(52, 211, 153, 0.45), 0 0 14px rgba(52, 211, 153, 0.28);
+  }
+  .hr-ref-pill {
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.08s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .hr-ref-pill:active { transform: scale(0.95); }
+  .hr-ref-pill.active {
+    border-color: rgba(56, 189, 248, 0.8);
+    background: rgba(56, 189, 248, 0.2);
+    color: #E0F2FE;
+  }
+  @keyframes hrGlowPulse {
+    0%, 100% { opacity: 0.96; }
+    50% { opacity: 0.45; }
+  }
+  .hr-glow {
+    animation: hrGlowPulse 1.45s ease-in-out infinite;
+  }
+
+  .ecg-basics-box {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ecg-basics-box.active { display: flex; }
+
+  .ecg-basics-svg-wrap {
+    background: #FFFFFF;
+    border: 1.5px solid #FECDD3;
+    border-radius: 14px;
+    padding: 8px;
+  }
+
+  .hr-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .hr-calc-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .hr-calc-card strong {
+    display: block;
+    font-size: 13.5px;
+    color: #FDA4AF;
+    margin-bottom: 2px;
+  }
+  .hr-calc-card span {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .hr-ref-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .hr-ref-pill {
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+    border-radius: 8px;
+    padding: 5px 2px;
+    text-align: center;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hr-ref-pill b { display: block; color: #FECDD3; font-size: 12px; }
+
+  .ecg-grid-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ecg-fact {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+  .ecg-fact-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .ecg-fact-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  /* --- Acid-Base & Electrolyte Section --- */
+  #view-abe {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #view-abe.active { display: flex; }
+
+  .abe-subbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 2px 11px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .abg-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .abg-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 56px;
+    align-items: center;
+    gap: 10px;
+  }
+  .abg-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .abg-label small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .abg-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .abg-normal-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 38%;
+    width: 24%;
+    background: rgba(52, 211, 153, 0.28);
+    border-left: 1px dashed rgba(52, 211, 153, 0.7);
+    border-right: 1px dashed rgba(52, 211, 153, 0.7);
+  }
+  .abg-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    background: #34D399;
+    border: 2px solid #FFFFFF;
+    transition: left 0.35s ease, background 0.25s ease;
+  }
+  .abg-state {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .elyte-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .elyte-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .elyte-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .elyte-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .elyte-norm {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #93C5FD;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .elyte-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .elyte-col {
+    border-radius: 11px;
+    padding: 9px 10px;
+    font-size: 12.2px;
+    line-height: 1.45;
+  }
+  .elyte-col.low {
+    background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .elyte-col.high {
+    background: rgba(248, 113, 113, 0.10);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+  }
+  .elyte-col b {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+  .elyte-col.low b { color: #7DD3FC; }
+  .elyte-col.high b { color: #FCA5A5; }
+
+  .subject-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .subject-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    padding: 7px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .subject-btn:active { transform: scale(0.97); }
+  .subject-btn.active {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: rgba(252, 165, 165, 0.72);
+    color: #FEF2F2;
+  }
+
+  .action-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
+    <p style="margin:0 0 4px;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
+    <div class="subject-bar" role="tablist" aria-label="과목 선택">
+      <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
+      <button type="button" class="subject-btn" data-subject="psych">정신간호학</button>
+    </div>
+    <p class="subtitle" style="margin-top:4px;">흐름과 원리로 한눈에 이해하는 핵심 개념 노트</p>
+  </header>
+
+  <div id="subject-adult" style="display:flex;flex-direction:column;gap:14px;">
+
+  <nav class="cat-bar" aria-label="과목 영역 선택">
+    <button type="button" class="cat-btn active" data-cat="heart">심장</button>
+    <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
+  </nav>
+
+  <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
+    <button type="button" class="subcat-btn active" data-subcat="all" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">관련 수치 · 폐순환 · 심부전</button>
+    <button type="button" class="subcat-btn" data-subcat="arrhythmia" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">심전도 · 부정맥</button>
+  </div>
+
+  <div id="view-circulation">
+  <div class="mode-bar" role="tablist" aria-label="순환 상태 선택">
+    <button type="button" class="mode-btn active" data-mode="normal">
+      정상 순환
+    </button>
+    <button type="button" class="mode-btn" data-mode="lhf">
+      좌심부전
+      <small>폐울혈</small>
+    </button>
+    <button type="button" class="mode-btn" data-mode="rhf">
+      우심부전
+      <small>전신울혈</small>
+    </button>
+  </div>
+
+  <div class="main-grid">
+    <section class="stage-card" aria-label="혈류 애니메이션">
+      <div class="legend-row">
+        <span class="legend-item"><i class="dot blue"></i>정맥혈 (산소 적음)</span>
+        <span class="legend-item"><i class="dot red"></i>동맥혈 (산소 많음)</span>
+        <span class="legend-item"><i class="dot warn"></i>정체·울혈 부위</span>
+        <span class="legend-item" id="bpm-pill" style="margin-left:auto;color:#FCA5A5;font-weight:800;font-variant-numeric:tabular-nums;">♥ 70 bpm</span>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="diagram" viewBox="6 -16 368 468" role="img" aria-label="심장과 폐, 전신 순환 혈류도">
+          <defs>
+            <clipPath id="heartClip">
+              <path id="heart-clip-path" d="M 190 176 C 172 150, 104 150, 92 206 C 80 256, 122 296, 194 318 C 262 292, 300 252, 288 202 C 276 150, 208 150, 190 176 Z" />
+            </clipPath>
+            <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowRed" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="glowWarn" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background anatomical orientation hint -->
+          <text x="114" y="152" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">환자 오른쪽 (우심)</text>
+          <text x="266" y="152" text-anchor="middle" fill="#64748B" font-size="11" font-weight="600">환자 왼쪽 (좌심)</text>
+
+          <!-- Congestion glow layers -->
+          <path id="backup-lhf" class="backup-glow" stroke="#FBBF24" d="M 164 72 C 164 56, 216 56, 216 72 C 264 72, 286 126, 272 194" />
+          <path id="backup-rhf" class="backup-glow" stroke="#FBBF24" d="M 190 366 C 86 366, 44 316, 44 246 C 44 198, 68 184, 108 194" />
+
+          <!-- Outer vessel outline tracks (drawn behind the heart shell) -->
+          <!-- 1. Body -> RA (Vena cava, BLUE) -->
+          <path id="p-body-ra" class="vessel-base" stroke="#1E3A5F" stroke-width="18"
+            d="M 190 366 C 86 366, 44 316, 44 246 C 44 198, 68 184, 108 194" />
+          <!-- 3. RV -> Lungs (Pulmonary Artery, BLUE!) -->
+          <path id="p-rv-lung" class="vessel-base" stroke="#1E3A5F" stroke-width="18"
+            d="M 168 242 C 170 192, 166 142, 164 72" />
+          <!-- 4. Lungs -> LA (Pulmonary Vein, RED!) -->
+          <path id="p-lung-la" class="vessel-base" stroke="#4C1D24" stroke-width="18"
+            d="M 216 72 C 264 72, 286 126, 272 194" />
+          <!-- 6. LV -> Body (Aorta, RED) -->
+          <path id="p-lv-body" class="vessel-base" stroke="#4C1D24" stroke-width="18"
+            d="M 242 266 C 242 288, 278 272, 306 284 C 334 296, 336 322, 324 342 C 304 366, 250 366, 190 366" />
+
+          <!-- Inner bright guide strokes for outer vessels -->
+          <path class="vessel-base" stroke="rgba(56,189,248,0.28)" stroke-width="6"
+            d="M 190 366 C 86 366, 44 316, 44 246 C 44 198, 68 184, 108 194" />
+          <path class="vessel-base" stroke="rgba(56,189,248,0.32)" stroke-width="6"
+            d="M 168 242 C 170 192, 166 142, 164 72" />
+          <path class="vessel-base" stroke="rgba(248,113,113,0.32)" stroke-width="6"
+            d="M 216 72 C 264 72, 286 126, 272 194" />
+          <path class="vessel-base" stroke="rgba(248,113,113,0.28)" stroke-width="6"
+            d="M 242 266 C 242 288, 278 272, 306 284 C 334 296, 336 322, 324 342 C 304 366, 250 366, 190 366" />
+
+          <!-- HEART SHAPE: Single seamless dynamic outer silhouette driven directly by vertex Bezier math — ZERO seams/gaps, true Atria-first -> Ventricles-second wave! -->
+          <g id="heart-shell">
+            <!-- Seamless backing silhouette (updated live each frame) -->
+            <path id="heart-bg"
+              d="M 190 176 C 172 150, 104 150, 92 206 C 80 256, 122 296, 194 318 C 262 292, 300 252, 288 202 C 276 150, 208 150, 190 176 Z"
+              fill="#0B1320" stroke="rgba(226,232,240,0.22)" stroke-width="6" stroke-linejoin="round" />
+
+            <!-- All 4 chambers cleanly clipped inside the single live silhouette (never leaves a seam!) -->
+            <g clip-path="url(#heartClip)">
+              <!-- Right Atrium (RA) -->
+              <rect id="ra-box" class="node-hit" data-node="ra" x="60" y="130" width="132" height="102" fill="#103152" />
+              <!-- Right Ventricle (RV) -->
+              <rect id="rv-box" class="node-hit" data-node="rv" x="60" y="232" width="136" height="105" fill="#0B223B" />
+              <!-- Left Atrium (LA) -->
+              <rect id="la-box" class="node-hit" data-node="la" x="191" y="130" width="130" height="102" fill="#4D1720" />
+              <!-- Left Ventricle (LV) -->
+              <rect id="lv-box" class="node-hit" data-node="lv" x="191" y="232" width="130" height="105" fill="#3B1017" />
+
+              <!-- Tricuspid valve border & flaps (spans fully past clipped outer edge) -->
+              <line x1="65" y1="232" x2="124" y2="232" stroke="#09101C" stroke-width="7" />
+              <line x1="152" y1="232" x2="193" y2="232" stroke="#09101C" stroke-width="7" />
+              <line x1="65" y1="232" x2="124" y2="232" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" />
+              <line x1="152" y1="232" x2="193" y2="232" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" />
+              <polyline points="124,232 135,241" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round" />
+              <polyline points="152,232 141,241" fill="none" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Mitral valve border & flaps (spans fully past clipped outer edge) -->
+              <line x1="191" y1="232" x2="228" y2="232" stroke="#09101C" stroke-width="7" />
+              <line x1="256" y1="232" x2="315" y2="232" stroke="#09101C" stroke-width="7" />
+              <line x1="191" y1="232" x2="228" y2="232" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round" />
+              <line x1="256" y1="232" x2="315" y2="232" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round" />
+              <polyline points="228,232 239,241" fill="none" stroke="#FECACA" stroke-width="2.2" stroke-linecap="round" />
+              <polyline points="256,232 245,241" fill="none" stroke="#FECACA" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Central septum locked cleanly inside the silhouette -->
+              <line x1="190" y1="168" x2="194" y2="324" stroke="#09101C" stroke-width="9" pointer-events="none" />
+              <line x1="190" y1="168" x2="194" y2="324" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round" pointer-events="none" />
+            </g>
+
+            <!-- Single continuous crisp outer border & ventricle accent rims (live-updated together!) -->
+            <path id="heart-border"
+              d="M 190 176 C 172 150, 104 150, 92 206 C 80 256, 122 296, 194 318 C 262 292, 300 252, 288 202 C 276 150, 208 150, 190 176 Z"
+              fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linejoin="round" pointer-events="none" />
+            <path id="rv-rim" d="M 92 232 C 92 268, 128 296, 194 318"
+              fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" pointer-events="none" />
+            <path id="lv-rim" d="M 194 318 C 258 292, 290 264, 288 232"
+              fill="none" stroke="#F87171" stroke-width="4.2" stroke-linecap="round" pointer-events="none" />
+          </g>
+
+          <!-- Translucent glass-pipe overlays sharing the EXACT same curves as the outer vessels so there is zero seam or kink -->
+          <g opacity="0.46" pointer-events="none">
+            <!-- Vena cava -> RA (exact same curve as p-body-ra, continuing smoothly into RA) -->
+            <path class="vessel-base" stroke="#38BDF8" stroke-width="11"
+              d="M 190 366 C 86 366, 44 316, 44 246 C 44 198, 68 184, 108 194 C 122 197, 134 200, 138 210" />
+            <!-- Pulmonary artery rising transparently out of RV (exact continuation of p-rv-lung) -->
+            <path class="vessel-base" stroke="#38BDF8" stroke-width="12"
+              d="M 138 266 C 138 286, 166 284, 168 242 C 170 192, 166 142, 164 72" />
+            <path class="vessel-base" stroke="#BAE6FD" stroke-width="2"
+              d="M 138 266 C 138 286, 166 284, 168 242 C 170 192, 166 142, 164 72" stroke-dasharray="4 6" />
+            <!-- Pulmonary vein -> LA (exact same curve as p-lung-la, continuing smoothly into LA) -->
+            <path class="vessel-base" stroke="#F87171" stroke-width="12"
+              d="M 216 72 C 264 72, 286 126, 272 194 C 262 200, 244 202, 242 212" />
+            <path class="vessel-base" stroke="#FECACA" stroke-width="2"
+              d="M 216 72 C 264 72, 286 126, 272 194 C 262 200, 244 202, 242 212" stroke-dasharray="4 6" />
+            <!-- Aorta exiting LV (exact same curve as p-lv-body) -->
+            <path class="vessel-base" stroke="#F87171" stroke-width="11"
+              d="M 242 266 C 242 288, 278 272, 306 284" />
+          </g>
+
+          <!-- Hidden single continuous closed loop used by blood-cell animation (zero breaks/teleports!) -->
+          <path id="full-loop" fill="none" stroke="none"
+            d="M 190 366
+               C 86 366, 44 316, 44 246
+               C 44 198, 68 184, 108 194
+               C 126 198, 138 200, 138 214
+               C 138 232, 138 250, 138 266
+               C 138 286, 166 284, 168 242
+               C 170 192, 166 142, 164 72
+               C 164 56, 216 56, 216 72
+               C 264 72, 286 126, 272 194
+               C 262 200, 242 202, 242 214
+               C 242 232, 242 250, 242 266
+               C 242 288, 278 272, 306 284
+               C 334 296, 336 322, 324 342
+               C 304 366, 250 366, 190 366 Z" />
+
+          <!-- Vessel labels -->
+          <text x="148" y="122" text-anchor="end" fill="#7DD3FC" font-size="11.5" font-weight="700">폐동맥</text>
+          <text x="148" y="136" text-anchor="end" fill="#64748B" font-size="10">(정맥혈)</text>
+
+          <text x="278" y="122" text-anchor="start" fill="#FCA5A5" font-size="11.5" font-weight="700">폐정맥</text>
+          <text x="278" y="136" text-anchor="start" fill="#64748B" font-size="10">(동맥혈)</text>
+
+          <text x="64" y="370" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">대정맥</text>
+          <text x="320" y="370" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="700">대동맥</text>
+
+          <!-- Particles layer (populated by JS, above vessels/chambers & below labels/badges) -->
+          <g id="particles" pointer-events="none"></g>
+
+          <!-- Interactive Preload (전부하), CVP & Afterload (후부하) concept badges (kept above particles so blood cells never cover CVP) -->
+          <g class="node-hit" data-node="pawp" role="button" aria-label="폐동맥쐐기압 설명 보기">
+            <line x1="168" y1="118" x2="176" y2="118" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <rect x="176" y="106.5" width="56" height="23" rx="11.5" fill="#0B253A" stroke="#38BDF8" stroke-width="1.8" />
+            <text x="204" y="122" text-anchor="middle" fill="#BAE6FD" font-size="11.5" font-weight="700" letter-spacing="-0.2">쐐기압</text>
+          </g>
+
+          <g class="node-hit" data-node="preload" role="button" aria-label="전부하 설명 보기">
+            <line x1="60" y1="184" x2="72" y2="193" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <rect x="14" y="160" width="60" height="24" rx="12" fill="#0C2942" stroke="#38BDF8" stroke-width="1.8" />
+            <text x="44" y="176" text-anchor="middle" fill="#BAE6FD" font-size="11.5" font-weight="800">전부하</text>
+          </g>
+
+          <g class="node-hit" data-node="cvp" role="button" aria-label="중심정맥압(CVP) 설명 보기">
+            <rect x="14" y="191" width="60" height="23" rx="11.5" fill="#0B2F30" stroke="#2DD4BF" stroke-width="1.8" />
+            <text x="44" y="206.5" text-anchor="middle" fill="#99F6E4" font-size="11" font-weight="800">CVP</text>
+          </g>
+
+          <g class="node-hit" data-node="ef" role="button" aria-label="좌심실 박출률(EF) 설명 보기">
+            <rect x="302" y="216" width="60" height="23" rx="11.5" fill="#22173B" stroke="#A78BFA" stroke-width="1.8" />
+            <text x="332" y="231.5" text-anchor="middle" fill="#DDD6FE" font-size="11" font-weight="800">EF</text>
+          </g>
+
+          <g class="node-hit" data-node="afterload" role="button" aria-label="후부하 설명 보기">
+            <line x1="306" y1="268" x2="296" y2="278" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="2.5 2.5" opacity="0.85" />
+            <rect x="302" y="246" width="60" height="24" rx="12" fill="#3B1D12" stroke="#FB923C" stroke-width="1.8" />
+            <text x="332" y="262" text-anchor="middle" fill="#FED7AA" font-size="11.5" font-weight="800">후부하</text>
+          </g>
+
+          <!-- Chamber labels (with transparent hit targets) -->
+          <g class="node-hit" data-node="ra">
+            <text x="138" y="206" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#0B1D33;stroke-width:4px;">우심방</text>
+          </g>
+          <g class="node-hit" data-node="rv">
+            <text x="138" y="272" text-anchor="middle" fill="#E0F2FE" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#081629;stroke-width:4px;">우심실</text>
+          </g>
+          <g class="node-hit" data-node="la">
+            <text x="242" y="206" text-anchor="middle" fill="#FEE2E2" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#330D14;stroke-width:4px;">좌심방</text>
+          </g>
+          <g class="node-hit" data-node="lv">
+            <text x="242" y="272" text-anchor="middle" fill="#FEE2E2" font-size="14" font-weight="800" style="paint-order:stroke;stroke:#290A10;stroke-width:4px;">좌심실</text>
+          </g>
+
+          <!-- Tiny valve labels -->
+          <text x="108" y="227" text-anchor="middle" fill="#7DD3FC" font-size="9" font-weight="700" opacity="0.9">삼첨판</text>
+          <text x="271" y="227" text-anchor="middle" fill="#FCA5A5" font-size="9" font-weight="700" opacity="0.9">승모판</text>
+
+          <!-- LUNGS NODE -->
+          <g class="node-hit" data-node="lungs">
+            <rect id="lung-box" x="120" y="42" width="140" height="62" rx="31" fill="#17253B" stroke="#64748B" stroke-width="2"/>
+            <path d="M168 58 C154 58, 146 72, 150 86 C153 91, 162 90, 168 84 Z" fill="rgba(56,189,248,0.28)" stroke="#7DD3FC" stroke-width="1.5"/>
+            <path d="M212 58 C226 58, 234 72, 230 86 C227 91, 218 90, 212 84 Z" fill="rgba(248,113,113,0.28)" stroke="#FCA5A5" stroke-width="1.5"/>
+            <text x="190" y="75" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="800">폐</text>
+            <text x="190" y="92" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600">산소 충전 (O₂ ↑)</text>
+          </g>
+
+          <!-- BODY NODE -->
+          <g class="node-hit" data-node="body">
+            <rect id="body-box" x="118" y="336" width="144" height="58" rx="29" fill="#17253B" stroke="#64748B" stroke-width="2"/>
+            <text x="190" y="363" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="800">전신</text>
+            <text x="190" y="380" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600">산소 사용 · 복부/다리</text>
+          </g>
+
+          <!-- Normal circulation 1-glance summary banner above lungs (visible in normal mode only) -->
+          <g id="normal-flow-banner" class="fail-badge on" pointer-events="none" style="animation:none;">
+            <rect x="14" y="-8" width="352" height="40" rx="13" fill="rgba(15, 25, 42, 0.92)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.3"/>
+            <text x="190" y="9" text-anchor="middle" font-size="10.2" font-weight="800" fill="#E2E8F0">
+              <tspan fill="#7DD3FC">대정맥 → 우심방 → 우심실 → 폐동맥</tspan>
+              <tspan fill="#94A3B8"> → </tspan>
+              <tspan fill="#6EE7B7">가스교환</tspan>
+            </text>
+            <text x="190" y="25" text-anchor="middle" font-size="10.2" font-weight="800" fill="#E2E8F0">
+              <tspan fill="#94A3B8">→ </tspan>
+              <tspan fill="#FCA5A5">폐정맥 → 좌심방 → 좌심실 → 대동맥</tspan>
+            </text>
+          </g>
+
+          <!-- Failure badges -->
+          <g id="badge-lhf" class="fail-badge">
+            <rect x="236" y="295" width="68" height="19" rx="9.5" fill="#DC2626" stroke="#FEE2E2" stroke-width="1.1"/>
+            <text x="270" y="308" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">펌프 약화!</text>
+            <g class="node-hit" data-node="lhf-symptoms" role="button" aria-label="좌심부전 증상 보기" style="cursor:pointer;">
+              <rect x="134" y="13" width="112" height="24" rx="12" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.4"/>
+              <text x="190" y="29" text-anchor="middle" fill="#1E1B08" font-size="11" font-weight="800">좌심부전 증상 ▾</text>
+            </g>
+          </g>
+
+          <g id="badge-rhf" class="fail-badge">
+            <rect x="76" y="295" width="68" height="19" rx="9.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.1"/>
+            <text x="110" y="308" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">펌프 약화!</text>
+            <g class="node-hit" data-node="rhf-symptoms" role="button" aria-label="우심부전 증상 보기" style="cursor:pointer;">
+              <rect x="134" y="396" width="112" height="24" rx="12" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.4"/>
+              <text x="190" y="412" text-anchor="middle" fill="#1E1B08" font-size="11" font-weight="800">우심부전 증상 ▾</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Floating speech-bubble popover for 전부하 / 후부하 -->
+        <div id="concept-popover" class="concept-popover" role="dialog" aria-live="polite">
+          <div class="concept-popover-title">
+            <span id="pop-title"></span>
+            <button type="button" class="concept-popover-close" id="pop-close" aria-label="닫기">×</button>
+          </div>
+          <div id="pop-body"></div>
+        </div>
+      </div>
+
+      <div class="controls" style="flex-wrap:wrap;gap:10px;">
+        <div class="ctrl-group">
+          <button type="button" class="ctrl-btn" id="toggle-sound" aria-pressed="false" aria-label="소리 켜기">🔇 소리</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="심박수 조절" style="gap:6px;">
+          <button type="button" class="ctrl-btn" id="bpm-minus" aria-label="심박수 10 감소" style="min-width:44px;font-size:17px;">−</button>
+          <span id="bpm-readout" style="min-width:74px;text-align:center;font-weight:800;font-size:14.5px;color:#FCA5A5;font-variant-numeric:tabular-nums;">70 bpm</span>
+          <button type="button" class="ctrl-btn" id="bpm-plus" aria-label="심박수 10 증가" style="min-width:44px;font-size:17px;">+</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="속도 조절">
+          <button type="button" class="ctrl-btn speed-btn" data-speed="0.55">천천히</button>
+          <button type="button" class="ctrl-btn speed-btn active" data-speed="1">보통</button>
+        </div>
+      </div>
+      <p style="margin:-4px 0 0;text-align:center;font-size:12px;color:var(--muted);">단, 정상 범위는 60~100 bpm</p>
+    </section>
+
+    <aside class="info-stack">
+      <section class="panel" id="detail-panel">
+        <h2 class="panel-title">
+          <span id="detail-heading">정상 순환 한눈에 보기</span>
+          <span class="status-pill normal" id="detail-pill">정상</span>
+        </h2>
+        <p class="summary-text" id="detail-summary"></p>
+        <div class="flow-chain" id="detail-chain"></div>
+        <div class="symptom-grid" id="detail-symptoms"></div>
+      </section>
+
+      <section class="panel" id="quiz-panel">
+        <h2 class="panel-title" style="font-size:15px;">
+          <span>문제 풀어보기</span>
+          <span style="display:flex;align-items:center;gap:7px;min-width:0;">
+            <span id="quiz-source" style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:-0.01em;white-space:nowrap;"></span>
+            <span class="quiz-progress" id="quiz-progress">1 / 5</span>
+          </span>
+        </h2>
+        <p class="quiz-question" id="quiz-question"></p>
+        <div class="quiz-box" id="quiz-box" style="display:none;"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+          <div class="quiz-verdict" id="quiz-verdict"></div>
+          <div id="quiz-explain"></div>
+        </div>
+        <div class="quiz-nav">
+          <button type="button" class="ctrl-btn" id="quiz-prev">이전 문제</button>
+          <button type="button" class="ctrl-btn" id="quiz-next">다음 문제</button>
+        </div>
+      </section>
+
+      <div class="tip-box">
+        <strong>국시 핵심 함정!</strong><br>
+        <strong>폐동맥</strong>은 ‘동맥’이지만 심장에서 나가는 <strong>정맥혈(파란 피)</strong>이 흐르고, <strong>폐정맥</strong>은 ‘정맥’이지만 폐에서 산소를 채워 오는 <strong>동맥혈(빨간 피)</strong>이 흘러요.
+      </div>
+    </aside>
+  </div>
+  </div>
+
+  <section id="view-arrhythmia" aria-label="심전도와 부정맥">
+    <div class="rhythm-bar" role="tablist" aria-label="리듬 선택">
+      <button type="button" class="rhythm-btn active" data-rhythm="basics">파형 기초 · HR 계산</button>
+      <button type="button" class="rhythm-btn" data-rhythm="nsr">정상 동리듬</button>
+      <button type="button" class="rhythm-btn" data-rhythm="afib">심방세동</button>
+      <button type="button" class="rhythm-btn" data-rhythm="aflutter">심방조동</button>
+      <button type="button" class="rhythm-btn" data-rhythm="pvc">조기심실수축</button>
+      <button type="button" class="rhythm-btn shock" data-rhythm="vt">심실빈맥</button>
+      <button type="button" class="rhythm-btn shock" data-rhythm="vf">심실세동</button>
+      <button type="button" class="rhythm-btn" data-rhythm="asystole">심실무수축</button>
+    </div>
+
+    <!-- Static Basics & HR Calculation View -->
+    <div class="ecg-basics-box active" id="ecg-basics-box">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;padding:0 2px;" id="basics-mode-bar" role="tablist" aria-label="기초 보기 선택">
+        <button type="button" class="tap-badge active" data-bmode="wave" id="bmode-wave">📈 정상 심전도 파형</button>
+        <button type="button" class="tap-badge" data-bmode="hr" id="bmode-hr">🧮 심박수 계산</button>
+      </div>
+
+      <!-- Panel A: 정상 심전도 파형 (P·Q·R·S·T 기초) -->
+      <div id="basics-panel-wave" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="ecg-basics-svg-wrap">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding:0 2px;">
+            <strong style="font-size:13.5px;color:#0F172A;line-height:1.3;">정상 심전도 파형 구성 (P → QRS → T)</strong>
+            <span style="font-size:11px;font-weight:700;color:#BE123C;">작은 1칸 0.04초 · 큰 1칸 0.2초</span>
+          </div>
+          <svg viewBox="0 0 360 198" width="100%" style="display:block;border-radius:8px;background:#FFFFFF;" aria-label="정상 심전도 파형 라벨 그래프">
+            <defs>
+              <pattern id="waveSmall" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#FFE4E6" stroke-width="0.7"/>
+              </pattern>
+              <pattern id="waveLarge" width="50" height="50" patternUnits="userSpaceOnUse">
+                <rect width="50" height="50" fill="url(#waveSmall)"/>
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#FDA4AF" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+            <rect width="360" height="198" fill="url(#waveLarge)"/>
+
+            <line x1="65" y1="102" x2="65" y2="140" stroke="#2563EB" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+            <line x1="118" y1="102" x2="118" y2="172" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.75"/>
+            <line x1="144" y1="102" x2="144" y2="172" stroke="#DC2626" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+
+            <path d="M 10 102 L 65 102 Q 78 78 91 102 L 118 102 L 123 112 L 131 46 L 139 118 L 145 102 L 170 102 Q 190 64 210 102 L 228 102 Q 241 78 254 102 L 268 102 L 273 112 L 281 46 L 289 118 L 295 102 L 320 102 Q 340 64 358 102"
+                  fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <g font-weight="800" text-anchor="middle">
+              <rect x="71" y="61" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="78" y="72" font-size="11.5" fill="#1D4ED8">P</text>
+              <rect x="104" y="114" width="12" height="12" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="110" y="123.5" font-size="9.5" fill="#B91C1C">Q</text>
+              <rect x="124" y="28" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="131" y="39" font-size="11.5" fill="#B91C1C">R</text>
+              <rect x="147" y="114" width="12" height="12" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="153" y="123.5" font-size="9.5" fill="#B91C1C">S</text>
+              <rect x="148" y="84" width="19" height="12" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="157.5" y="93.5" font-size="9" fill="#7C3AED">ST</text>
+              <rect x="183" y="46" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="190" y="57" font-size="11.5" fill="#0F766E">T</text>
+              <rect x="274" y="28" width="14" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+              <text x="281" y="39" font-size="11.5" fill="#B91C1C">R</text>
+            </g>
+
+            <line x1="65" y1="140" x2="118" y2="140" stroke="#2563EB" stroke-width="2.2"/>
+            <line x1="65" y1="135" x2="65" y2="145" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="118" y1="135" x2="118" y2="145" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="46" y="147" width="84" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.94"/>
+            <text x="88" y="157.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1D4ED8">PR 0.12~0.20초</text>
+
+            <line x1="118" y1="172" x2="144" y2="172" stroke="#DC2626" stroke-width="2.2"/>
+            <line x1="118" y1="167" x2="118" y2="177" stroke="#DC2626" stroke-width="1.6"/>
+            <line x1="144" y1="167" x2="144" y2="177" stroke="#DC2626" stroke-width="1.6"/>
+            <rect x="150" y="165" width="76" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.94"/>
+            <text x="188" y="175.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">QRS &lt; 0.10초</text>
+          </svg>
+        </div>
+
+        <div class="panel" style="gap:9px;">
+          <h3 style="margin:0;font-size:14px;color:var(--ink);">파형별 의미 (전기 신호 순서)</h3>
+          <div class="ecg-grid-facts">
+            <div class="ecg-fact"><div class="ecg-fact-label">P파</div><div class="ecg-fact-val">심방 탈분극 (수축 시작)</div></div>
+            <div class="ecg-fact"><div class="ecg-fact-label">QRS파</div><div class="ecg-fact-val">심실 탈분극 (심실 수축)</div></div>
+            <div class="ecg-fact"><div class="ecg-fact-label">ST 분절</div><div class="ecg-fact-val">상승 시 급성 심근경색(MI) 의심</div></div>
+            <div class="ecg-fact"><div class="ecg-fact-label">T파</div><div class="ecg-fact-val">심실 재분극 (뾰족하면 고칼륨혈증)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B: 심박수 계산 (3공식 + 반짝이는 칸 하이라이트) -->
+      <div id="basics-panel-hr" style="display:none;flex-direction:column;gap:10px;">
+        <div class="ecg-basics-svg-wrap">
+          <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding:0 2px;">
+            <strong style="font-size:13.5px;color:#0F172A;line-height:1.3;">심박수(HR) 계산 · 모눈종이 보기</strong>
+            <span style="font-size:11px;font-weight:700;color:#BE123C;" id="hr-svg-sub">작은 1칸 0.04초 · 큰 1칸 0.2초</span>
+          </div>
+          <svg id="ecg-basics-svg" viewBox="0 0 360 156" width="100%" style="display:block;border-radius:8px;background:#FFFFFF;" aria-label="심전도 심박수 계산 그래프"></svg>
+        </div>
+
+        <div class="panel" style="gap:9px;">
+          <h3 style="margin:0;font-size:14px;color:var(--ink);">모눈종이 심박수(HR) 계산 3공식</h3>
+          <p style="margin:-4px 0 0;font-size:12px;color:var(--muted);">공식을 눌러 위 그래프에서 칸 수를 빛나는 선으로 확인해 봐!</p>
+          <div class="hr-calc-grid" id="hr-formula-bar">
+            <button type="button" class="hr-calc-card active" data-hrmode="large"><strong>300 ÷ 큰 칸</strong><span>규칙적일 때<br>제일 빠름!</span></button>
+            <button type="button" class="hr-calc-card" data-hrmode="small"><strong>1500 ÷ 작은 칸</strong><span>규칙적일 때<br>정확한 값</span></button>
+            <button type="button" class="hr-calc-card" data-hrmode="strip"><strong>R개수 × 10</strong><span>불규칙(AFib)<br>6초(큰 30칸)</span></button>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;">
+            <button type="button" class="ctrl-btn" id="hr-box-minus" aria-label="칸 수 줄이기" style="min-width:44px;font-size:17px;">−</button>
+            <div id="hr-box-readout" style="min-width:136px;text-align:center;font-size:14px;font-weight:800;color:#6EE7B7;font-variant-numeric:tabular-nums;">큰 3칸 · 100 bpm</div>
+            <button type="button" class="ctrl-btn" id="hr-box-plus" aria-label="칸 수 늘리기" style="min-width:44px;font-size:17px;">+</button>
+          </div>
+
+          <div class="hr-ref-strip" id="hr-ref-strip" aria-label="큰 칸 수별 심박수">
+            <button type="button" class="hr-ref-pill" data-hrbox="1"><b>300</b>1칸</button>
+            <button type="button" class="hr-ref-pill" data-hrbox="2"><b>150</b>2칸</button>
+            <button type="button" class="hr-ref-pill active" data-hrbox="3"><b>100</b>3칸</button>
+            <button type="button" class="hr-ref-pill" data-hrbox="4"><b>75</b>4칸</button>
+            <button type="button" class="hr-ref-pill" data-hrbox="5"><b>60</b>5칸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Animated Rhythm Monitor -->
+    <div id="ecg-live-box" style="display:none;flex-direction:column;gap:12px;">
+      <div class="ecg-monitor">
+        <div class="ecg-top">
+          <div>
+            <div class="ecg-name" id="ecg-name">정상 동리듬 (NSR)</div>
+            <div class="ecg-avg" id="ecg-avg">평균 참고 범위: 60~100 bpm</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="ecg-badge normal" id="ecg-badge">정상</span>
+            <span class="ecg-hr" id="ecg-hr">70 bpm</span>
+          </div>
+        </div>
+        <canvas id="ecg-canvas" width="800" height="400"></canvas>
+      </div>
+
+      <div class="controls" style="flex-wrap:wrap;gap:10px;justify-content:center;">
+        <div class="ctrl-group" role="group" aria-label="심전도 심박수 조절" style="gap:6px;">
+          <button type="button" class="ctrl-btn" id="ecg-bpm-minus" aria-label="심박수 10 감소" style="min-width:44px;font-size:17px;">−</button>
+          <span id="ecg-bpm-readout" style="min-width:74px;text-align:center;font-weight:800;font-size:14.5px;color:#FDA4AF;font-variant-numeric:tabular-nums;">70 bpm</span>
+          <button type="button" class="ctrl-btn" id="ecg-bpm-plus" aria-label="심박수 10 증가" style="min-width:44px;font-size:17px;">+</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="심전도 속도 조절">
+          <button type="button" class="ctrl-btn ecg-speed-btn" data-ecgspeed="0.45">천천히</button>
+          <button type="button" class="ctrl-btn ecg-speed-btn active" data-ecgspeed="0.85">보통</button>
+        </div>
+      </div>
+
+      <div class="panel" style="gap:10px;">
+        <p class="summary-text" id="ecg-summary" style="margin:0;"></p>
+        <div class="ecg-grid-facts" id="ecg-facts"></div>
+      </div>
+
+      <div class="tip-box" id="ecg-tip"></div>
+    </div>
+  </section>
+
+  <section id="view-abe" aria-label="산-염기와 전해질">
+    <div class="abe-subbar" role="tablist" aria-label="산-염기 및 전해질 세부 선택">
+      <button type="button" class="subcat-btn active" data-abesub="abg" style="font-size:12px;padding:6px 13px;">산·염기 불균형 (ABGA)</button>
+      <button type="button" class="subcat-btn" data-abesub="elyte" style="font-size:12px;padding:6px 13px;">전해질 핵심 (K⁺ · Na⁺ · Ca²⁺)</button>
+    </div>
+
+    <div id="abe-abg-panel" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="rhythm-bar" role="tablist" aria-label="산-염기 불균형 선택">
+        <button type="button" class="rhythm-btn active" data-abg="resp_acid">호흡성 산증</button>
+        <button type="button" class="rhythm-btn" data-abg="resp_alk">호흡성 알칼리증</button>
+        <button type="button" class="rhythm-btn" data-abg="met_acid">대사성 산증</button>
+        <button type="button" class="rhythm-btn" data-abg="met_alk">대사성 알칼리증</button>
+      </div>
+
+      <div class="abg-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="abg-title" style="font-size:15px;color:var(--ink);">호흡성 산증</strong>
+          <span class="ecg-badge shock" id="abg-rome">CO₂ ↑ → 산성</span>
+        </div>
+
+        <div class="abg-row">
+          <div class="abg-label">pH<small>7.35~7.45</small></div>
+          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-ph"></div></div>
+          <div class="abg-state" id="st-ph" style="color:#FCA5A5;">↓ 감소</div>
+        </div>
+        <div class="abg-row">
+          <div class="abg-label">PaCO₂<small>35~45</small></div>
+          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-co2"></div></div>
+          <div class="abg-state" id="st-co2" style="color:#FCA5A5;">↑ 증가</div>
+        </div>
+        <div class="abg-row">
+          <div class="abg-label">HCO₃⁻<small>22~26</small></div>
+          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-hco3"></div></div>
+          <div class="abg-state" id="st-hco3" style="color:#6EE7B7;">정상</div>
+        </div>
+      </div>
+
+      <div class="panel" style="gap:9px;">
+        <p class="summary-text" id="abg-summary" style="margin:0;"></p>
+        <div class="ecg-grid-facts" id="abg-facts"></div>
+      </div>
+
+      <div class="tip-box">
+        <strong>국시 초간단 판독법 ROME!</strong><br>
+        <strong>R</strong>espiratory <strong>O</strong>pposite (호흡성: pH와 PaCO₂가 <strong>반대</strong> 방향)<br>
+        <strong>M</strong>etabolic <strong>E</strong>qual (대사성: pH와 HCO₃⁻가 <strong>같은</strong> 방향)
+      </div>
+    </div>
+
+    <div id="abe-elyte-panel" style="display:none;flex-direction:column;gap:10px;">
+      <div class="elyte-grid">
+        <div class="elyte-card">
+          <div class="elyte-head">
+            <span class="elyte-title">칼륨 (K⁺)</span>
+            <span class="elyte-norm">정상 3.5 ~ 5.0 mEq/L</span>
+          </div>
+          <div class="elyte-cols">
+            <div class="elyte-col low">
+              <b>↓ 저칼륨혈증</b>
+              구토·설사·이뇨제(푸로세미드)<br>
+              ECG: <strong>평탄한 T파 · U파</strong><br>
+              근력 약화 · 장마비 · <strong>디곡신 독성↑</strong>
+            </div>
+            <div class="elyte-col high">
+              <b>↑ 고칼륨혈증</b>
+              신부전·산증·스피로놀락톤<br>
+              ECG: <strong>뾰족한(높은) T파</strong><br>
+              치명적 부정맥(VF) 위험!
+            </div>
+          </div>
+        </div>
+
+        <div class="elyte-card">
+          <div class="elyte-head">
+            <span class="elyte-title">나트륨 (Na⁺)</span>
+            <span class="elyte-norm">정상 135 ~ 145 mEq/L</span>
+          </div>
+          <div class="elyte-cols">
+            <div class="elyte-col low">
+              <b>↓ 저나트륨혈증</b>
+              수분 과다 · SIADH · 구토/설사<br>
+              뇌부종 → <strong>두통·혼동·경련</strong><br>
+              급속 교정 시 탈수초 증후군 주의
+            </div>
+            <div class="elyte-col high">
+              <b>↑ 고나트륨혈증</b>
+              탈수 · 수분 섭취 부족 · 요붕증<br>
+              <strong>극심한 갈증</strong> · 점막 건조<br>
+              신경학적 흥분 · 의식 저하
+            </div>
+          </div>
+        </div>
+
+        <div class="elyte-card">
+          <div class="elyte-head">
+            <span class="elyte-title">칼슘 (Ca²⁺)</span>
+            <span class="elyte-norm">정상 8.5 ~ 10.5 mg/dL</span>
+          </div>
+          <div class="elyte-cols">
+            <div class="elyte-col low">
+              <b>↓ 저칼슘혈증</b>
+              갑상선절제술·급성 췌장염(비누화)<br>
+              <strong>트루소 · 크보스텍 징후</strong> (+)<br>
+              강직(테타니) · QT 간격 연장
+            </div>
+            <div class="elyte-col high">
+              <b>↑ 고칼슘혈증</b>
+              부갑상선기능항진 · 악성종양<br>
+              근력 저하 · 변비 · 신장결석<br>
+              QT 간격 단축
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="action-note">샘플 버전 · 마음에 들면 소화기/담즙 길이나 신장 흐름도도 같은 방식으로 추가할 수 있어요.</div>
+  </div>
+
+  <section id="subject-psych" style="display:none;flex-direction:column;gap:14px;" aria-label="정신간호학">
+    <nav id="psych-cat-bar" class="cat-bar" role="tablist" aria-label="정신간호학 파트">
+      <button type="button" class="cat-btn active" data-psychcat="defense">방어기전</button>
+      <button type="button" class="cat-btn" data-psychcat="comm">치료적 의사소통</button>
+      <button type="button" class="cat-btn" data-psychcat="meds">정신약물</button>
+      <button type="button" class="cat-btn" data-psychcat="disorders">주요 질환 · 증상</button>
+    </nav>
+
+    <div id="psych-view-defense" class="psych-view" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="panel" style="gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:16px;font-weight:800;color:var(--ink);">방어기전 (15)</div>
+          <span style="font-size:12px;color:var(--muted);">예시는 눌러서 펼쳐 보기</span>
+        </div>
+        <div id="psych-defense-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div id="psych-view-comm" class="psych-view" style="display:none;flex-direction:column;gap:12px;">
+      <div class="panel" style="gap:10px;">
+        <div style="font-size:16px;font-weight:800;color:var(--ink);">치료적 의사소통 · 기법 비교</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.55;">
+          치료 vs 비치료 비교보다, 비슷한 기법끼리 <b>어떤 차이가 있는지</b> 한눈에 비교할 자리야.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:13px;color:var(--ink);line-height:1.45;">
+            <b>재진술 (Restating)</b> <span style="color:var(--muted);">· 환자가 한 말의 핵심을 거의 그대로 되돌려 말하기</span>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:13px;color:var(--ink);line-height:1.45;">
+            <b>바꾸어 말하기 (Paraphrasing)</b> <span style="color:var(--muted);">· 환자의 말 뜻을 간호사의 표현으로 바꿔 확인하기</span>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:13px;color:var(--ink);line-height:1.45;">
+            <b>명료화 (Clarifying)</b> <span style="color:var(--muted);">· 모호하거나 이해 안 되는 부분을 질문으로 분명히 하기</span>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:13px;color:var(--ink);line-height:1.45;">
+            <b>반영 (Reflecting)</b> <span style="color:var(--muted);">· 말 속에 담긴 감정·느낌을 되비춰 주기</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted);">특강에서 강조한 예문이나 헷갈린 기법 보내 주면 바로 채워 넣을게!</p>
+      </div>
+    </div>
+
+    <div id="psych-view-meds" class="psych-view" style="display:none;flex-direction:column;gap:12px;">
+      <div class="panel" style="gap:10px;">
+        <div style="font-size:16px;font-weight:800;color:var(--ink);">정신약물 (단독 정리)</div>
+        <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.55;">
+          계열별 작용 · 대표 약물 · 핵심 부작용 · 주의사항을 모아 둘 자리야.<br>
+          예: 항정신병(EPS · NMS) / 항우울제(SSRI · TCA · MAOI) / 기분안정제(리튬 농도) / 항불안제
+        </p>
+      </div>
+    </div>
+
+    <div id="psych-view-disorders" class="psych-view" style="display:none;flex-direction:column;gap:12px;">
+      <div id="psych-disorder-bar" class="subcat-bar" role="tablist" aria-label="주요 질환 선택">
+        <button type="button" class="subcat-btn active" data-disorder="schizo">조현병</button>
+        <button type="button" class="subcat-btn" data-disorder="mood">기분장애 (우울·양극성)</button>
+        <button type="button" class="subcat-btn" data-disorder="anxiety">불안 · 강박</button>
+        <button type="button" class="subcat-btn" data-disorder="delirium">섬망 · 치매</button>
+        <button type="button" class="subcat-btn" data-disorder="substance">물질사용장애</button>
+        <button type="button" class="subcat-btn" data-disorder="personality">인격장애</button>
+      </div>
+      <div class="panel" id="psych-disorder-panel" style="gap:10px;">
+        <div id="psych-disorder-title" style="font-size:16px;font-weight:800;color:var(--ink);">조현병</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);">
+            <div style="font-size:12px;font-weight:800;color:#FCA5A5;margin-bottom:3px;">증상</div>
+            <div id="psych-disorder-symptom" style="font-size:13px;color:var(--muted);line-height:1.45;">핵심 증상 정리할 자리</div>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);">
+            <div style="font-size:12px;font-weight:800;color:#93C5FD;margin-bottom:3px;">약물</div>
+            <div id="psych-disorder-med" style="font-size:13px;color:var(--muted);line-height:1.45;">주요 약물 · 주의사항 정리할 자리</div>
+          </div>
+          <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.03);">
+            <div style="font-size:12px;font-weight:800;color:#86EFAC;margin-bottom:3px;">간호중재</div>
+            <div id="psych-disorder-care" style="font-size:13px;color:var(--muted);line-height:1.45;">핵심 간호중재 정리할 자리</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const modeData = {
+    normal: {
+      heading: "정상 순환 한눈에 보기",
+      pill: "정상 흐름",
+      pillClass: "normal",
+      summary: "파란 피(산소 적음)는 우심에서 폐로 가서 산소를 채우고, 빨간 피(산소 많음)는 좌심에서 전신으로 힘차게 나가는 한 바퀴 길이에요.",
+      chain: [
+        { text: "전신", cls: "" },
+        { text: "우심", cls: "blue" },
+        { text: "폐", cls: "red" },
+        { text: "좌심", cls: "red" },
+        { text: "전신", cls: "" }
+      ],
+      symptoms: [
+        { title: "핵심 규칙 1", desc: "심장으로 들어오면 정맥, 나가면 동맥" },
+        { title: "핵심 규칙 2", desc: "어느 쪽이 약해지든 ‘바로 뒤’에 피가 고임" }
+      ]
+    },
+    lhf: {
+      heading: "좌심부전 = 폐울혈",
+      pill: "폐로 역류",
+      pillClass: "lhf",
+      summary: "좌심실이 전신으로 피를 못 밀어내면, 바로 뒤쪽인 폐정맥과 폐에 피가 꽉 차서 물과 혈액이 폐포로 새어 나와요.",
+      chain: [
+        { text: "좌심실 약화", cls: "warn" },
+        { text: "좌심방 정체", cls: "red" },
+        { text: "폐정맥 역류", cls: "warn" },
+        { text: "폐울혈!", cls: "warn" }
+      ],
+      symptoms: [
+        { title: "호흡곤란 · 기좌호흡", desc: "누우면 폐로 피가 더 몰려 숨참" },
+        { title: "폐수포음(crackles)", desc: "폐포에 찬 물 사이로 나는 소리" },
+        { title: "분홍색 거품 가래", desc: "혈액과 체액이 폐포로 새어 나옴" },
+        { title: "피로 · 어지럼증", desc: "전신으로 나가는 피(심박출량) 감소" }
+      ]
+    },
+    rhf: {
+      heading: "우심부전 = 전신울혈",
+      pill: "전신으로 역류",
+      pillClass: "rhf",
+      summary: "우심실이 폐로 피를 못 밀어내면, 바로 뒤쪽인 우심방 → 대정맥 → 목·간·배·다리에 피가 정체돼 몸이 부어요.",
+      chain: [
+        { text: "우심실 약화", cls: "warn" },
+        { text: "우심방 정체", cls: "blue" },
+        { text: "대정맥 역류", cls: "warn" },
+        { text: "전신울혈!", cls: "warn" }
+      ],
+      symptoms: [
+        { title: "경정맥 팽대(JVD)", desc: "심장으로 못 들어간 피가 목에 고임" },
+        { title: "간비대 · 우상복부 통증", desc: "간으로 가는 정맥 피가 정체됨" },
+        { title: "복수 · 체중 증가", desc: "혈관 압력 상승으로 물이 배에 참" },
+        { title: "하지 함요부종", desc: "중력 따라 발·종아리부터 부음" }
+      ]
+    }
+  };
+
+  const nodeNotes = {
+    lungs: "<strong>폐</strong>: 파란 피에서 CO₂를 빼고 산소(O₂)를 채워 빨간 피로 바꿔 주는 충전소예요. 좌심부전이면 바로 여기에 물이 차요!",
+    ra: "<strong>우심방</strong>: 전신에서 산소를 다 쓴 파란 피가 대정맥을 타고 처음 돌아오는 입구예요.",
+    rv: "<strong>우심실</strong>: 파란 피를 폐동맥으로 펌프질해 폐로 보내요. 여기가 약해지면(우심부전) 뒤쪽 전신에 피가 고여요!",
+    la: "<strong>좌심방</strong>: 폐에서 산소를 가득 채운 빨간 피가 폐정맥을 타고 처음 들어오는 곳이에요.",
+    lv: "<strong>좌심실</strong>: 빨간 피를 대동맥으로 힘차게 전신에 쏘는 메인 펌프예요. 여기가 약해지면(좌심부전) 뒤쪽 폐에 피가 고여요!",
+    body: "<strong>전신(복부·다리)</strong>: 빨간 피의 산소를 쓰고 다시 파란 피로 돌려보내는 곳이에요. 우심부전이면 여기에 부종·복수가 생겨요!",
+    preload: "<strong>전부하 (Preload)</strong>: 수축 전 심장으로 돌아오는 피의 양이에요.<br><span style='color:#7DD3FC;font-weight:700;'>→ 이뇨제·니트로글리세린으로 줄인다!</span>",
+    afterload: "<strong>후부하 (Afterload)</strong>: 심실이 피를 뿜을 때 이겨야 하는 저항이에요.<br><span style='color:#FDBA74;font-weight:700;'>→ 고혈압, 혈관 협착이면 후부하 증가!</span><br><button type='button' id='btn-reduce-afterload' class='ctrl-btn' style='margin-top:8px;min-height:36px;padding:0 12px;font-size:12.5px;border-color:rgba(251,146,60,0.45);background:rgba(251,146,60,0.14);color:#FED7AA;'>후부하 줄이는 방법</button><span id='afterload-tip' style='display:none;margin-top:8px;font-size:13.5px;color:#F8FAFC;font-weight:700;'>→ 혈관확장제·ACEi로 줄인다!</span>"
+  };
+
+  // Single continuous closed loop for unbroken blood-cell circulation
+  const fullLoop = document.getElementById("full-loop");
+  const loopLen = fullLoop.getTotalLength();
+  const particlesG = document.getElementById("particles");
+  const svgNS = "http://www.w3.org/2000/svg";
+  const CELL_COUNT = 28;
+  const allParticles = [];
+
+  for (let i = 0; i < CELL_COUNT; i++) {
+    const c = document.createElementNS(svgNS, "circle");
+    c.setAttribute("r", "5");
+    c.setAttribute("stroke", "#FFFFFF");
+    c.setAttribute("stroke-width", "1.1");
+    c.setAttribute("stroke-opacity", "0.78");
+    particlesG.appendChild(c);
+    allParticles.push({
+      el: c,
+      t: i / CELL_COUNT,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  // Smooth RGB color helper
+  function lerp(a, b, f) { return Math.round(a + (b - a) * f); }
+  function rgb(c1, c2, f) {
+    const k = Math.max(0, Math.min(1, f));
+    return `rgb(${lerp(c1[0], c2[0], k)}, ${lerp(c1[1], c2[1], k)}, ${lerp(c1[2], c2[2], k)})`;
+  }
+  const BLUE = [56, 189, 248];
+  const RED = [248, 113, 113];
+  const WARN = [251, 191, 36];
+
+  // Loop approximate fractions:
+  // 0.00 -> 0.25 : 전신 -> 대정맥 -> 우심방
+  // 0.25 -> 0.34 : 우심방 -> 삼첨판 -> 우심실
+  // 0.34 -> 0.50 : 우심실 -> 폐동맥 -> 폐(입구)
+  // 0.50 -> 0.55 : 폐 내부 (산소 충전! 파랑 -> 빨강)
+  // 0.55 -> 0.70 : 폐 -> 폐정맥 -> 좌심방
+  // 0.70 -> 0.78 : 좌심방 -> 승모판 -> 좌심실
+  // 0.78 -> 0.96 : 좌심실 -> 대동맥 -> 전신
+  // 0.96 -> 1.00 : 전신 내부 (산소 사용! 빨강 -> 파랑)
+  function cellColorAt(t, mode) {
+    let base;
+    if (t < 0.47) {
+      base = BLUE;
+    } else if (t < 0.55) {
+      const f = (t - 0.47) / 0.08;
+      base = [lerp(BLUE[0], RED[0], f), lerp(BLUE[1], RED[1], f), lerp(BLUE[2], RED[2], f)];
+    } else if (t < 0.94) {
+      base = RED;
+    } else {
+      const f = (t - 0.94) / 0.06;
+      base = [lerp(RED[0], BLUE[0], f), lerp(RED[1], BLUE[1], f), lerp(RED[2], BLUE[2], f)];
+    }
+    if (mode === "lhf" && t >= 0.48 && t <= 0.79) {
+      return rgb(base, WARN, 0.85);
+    }
+    if (mode === "rhf" && (t <= 0.35 || t >= 0.95)) {
+      return rgb(base, WARN, 0.85);
+    }
+    return `rgb(${base[0]}, ${base[1]}, ${base[2]})`;
+  }
+
+  let mode = "normal";
+  let playing = true;
+  let speedMul = 1;
+  let lastTime = performance.now();
+
+  const backupLhf = document.getElementById("backup-lhf");
+  const backupRhf = document.getElementById("backup-rhf");
+  const badgeLhf = document.getElementById("badge-lhf");
+  const badgeRhf = document.getElementById("badge-rhf");
+  const lungBox = document.getElementById("lung-box");
+  const bodyBox = document.getElementById("body-box");
+  const lvRim = document.getElementById("lv-rim");
+  const rvRim = document.getElementById("rv-rim");
+
+  function renderPanel() {
+    const d = modeData[mode];
+    document.getElementById("detail-heading").textContent = d.heading;
+    const pill = document.getElementById("detail-pill");
+    pill.textContent = d.pill;
+    pill.className = "status-pill " + d.pillClass;
+    document.getElementById("detail-summary").textContent = d.summary;
+
+    const chainEl = document.getElementById("detail-chain");
+    chainEl.innerHTML = d.chain.map((item, idx) => {
+      const chip = `<span class="flow-chip ${item.cls}">${item.text}</span>`;
+      return idx < d.chain.length - 1 ? chip + `<span class="flow-arrow">→</span>` : chip;
+    }).join("");
+
+    const symEl = document.getElementById("detail-symptoms");
+    symEl.innerHTML = d.symptoms.map(s =>
+      `<div class="symptom-box"><strong>${s.title}</strong><span>${s.desc}</span></div>`
+    ).join("");
+
+    backupLhf.classList.toggle("on", mode === "lhf");
+    backupRhf.classList.toggle("on", mode === "rhf");
+    badgeLhf.classList.toggle("on", mode === "lhf");
+    badgeRhf.classList.toggle("on", mode === "rhf");
+    const normalBanner = document.getElementById("normal-flow-banner");
+    if (normalBanner) normalBanner.classList.toggle("on", mode === "normal");
+
+    lungBox.setAttribute("stroke", mode === "lhf" ? "#FBBF24" : "#64748B");
+    lungBox.setAttribute("stroke-width", mode === "lhf" ? "3" : "2");
+    lungBox.setAttribute("fill", mode === "lhf" ? "#3A2218" : "#17253B");
+
+    bodyBox.setAttribute("stroke", mode === "rhf" ? "#FBBF24" : "#64748B");
+    bodyBox.setAttribute("stroke-width", mode === "rhf" ? "3" : "2");
+    bodyBox.setAttribute("fill", mode === "rhf" ? "#1E2D3A" : "#17253B");
+
+    lvRim.setAttribute("stroke", mode === "lhf" ? "#FBBF24" : "#F87171");
+    lvRim.setAttribute("stroke-width", mode === "lhf" ? "5.2" : "4.2");
+    rvRim.setAttribute("stroke", mode === "rhf" ? "#FBBF24" : "#38BDF8");
+    rvRim.setAttribute("stroke-width", mode === "rhf" ? "5.2" : "3.2");
+  }
+
+  const heartClipPath = document.getElementById("heart-clip-path");
+  const heartBg = document.getElementById("heart-bg");
+  const heartBorder = document.getElementById("heart-border");
+  const bpmPill = document.getElementById("bpm-pill");
+  const bpmReadout = document.getElementById("bpm-readout");
+  const bpmMinus = document.getElementById("bpm-minus");
+  const bpmPlus = document.getElementById("bpm-plus");
+
+  let bpm = 70;
+  let beatPhase = 0; // 0..1 at current bpm
+  let prevBeatPhase = 0;
+
+  // --- Audio Engine (A: Auscultation lub-dub + 2: Soft switch click) ---
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  let soundOn = false;
+  const soundBtn = document.getElementById("toggle-sound");
+
+  function ensureAudio() {
+    if (!AudioCtx) return null;
+    if (!audioCtx) {
+      try { audioCtx = new AudioCtx(); } catch (e) { return null; }
+    }
+    if (audioCtx.state === "suspended") {
+      try { audioCtx.resume(); } catch (e) {}
+    }
+    return audioCtx;
+  }
+
+  function playThump(f0, f1, len, peakGain) {
+    if (!soundOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc1.type = "sine";
+    osc2.type = "sine";
+    osc1.frequency.setValueAtTime(f0, t);
+    osc1.frequency.exponentialRampToValueAtTime(f1, t + len);
+    osc2.frequency.setValueAtTime(f0 * 1.9, t);
+    osc2.frequency.exponentialRampToValueAtTime(f1 * 1.9, t + len);
+
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+    g1.gain.setValueAtTime(0.8, t);
+    g2.gain.setValueAtTime(0.2, t);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peakGain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+
+    osc1.connect(g1).connect(g);
+    osc2.connect(g2).connect(g);
+    g.connect(ctx.destination);
+    osc1.start(t); osc2.start(t);
+    osc1.stop(t + len + 0.02); osc2.stop(t + len + 0.02);
+  }
+
+  function isPulmVisible() {
+    const adult = document.getElementById("subject-adult");
+    const circ = document.getElementById("view-circulation");
+    if (!adult || !circ) return false;
+    return getComputedStyle(adult).display !== "none" && getComputedStyle(circ).display !== "none";
+  }
+
+  function playS1() { if (!isPulmVisible()) return; playThump(66, 38, 0.14, mode === "lhf" || mode === "rhf" ? 0.52 : 0.65); }
+  function playS2() { if (!isPulmVisible()) return; playThump(92, 54, 0.10, mode === "lhf" || mode === "rhf" ? 0.36 : 0.46); }
+
+  function playClick(force = false) {
+    if (!isPulmVisible()) return;
+    if (!soundOn && !force) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g = ctx.createGain();
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+    osc1.type = "sine"; osc1.frequency.setValueAtTime(1250, t);
+    osc2.type = "sine"; osc2.frequency.setValueAtTime(240, t);
+    g1.gain.setValueAtTime(0.65, t);
+    g2.gain.setValueAtTime(0.35, t);
+    g.gain.setValueAtTime(0.18, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.052);
+    osc1.connect(g1).connect(g);
+    osc2.connect(g2).connect(g);
+    g.connect(ctx.destination);
+    osc1.start(t); osc2.start(t);
+    osc1.stop(t + 0.06); osc2.stop(t + 0.06);
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundOn = !soundOn;
+      soundBtn.setAttribute("aria-pressed", String(soundOn));
+      soundBtn.classList.toggle("active", soundOn);
+      soundBtn.textContent = soundOn ? "🔊 소리" : "🔇 소리";
+      if (soundOn) {
+        ensureAudio();
+        playClick(true);
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("button, .node-hit");
+    if (!target || target.id === "toggle-sound" || !target.closest("#view-circulation")) return;
+    playClick();
+  }, true);
+  let relaxTimer = 0; // seconds of gentle re-spacing when switching between any modes
+
+  function updateBpmUI() {
+    const isNormal = bpm >= 60 && bpm <= 100;
+    const label = `${bpm} bpm`;
+    if (bpmReadout) {
+      bpmReadout.textContent = label;
+      bpmReadout.style.color = isNormal ? "#FCA5A5" : "#FDE68A";
+    }
+    if (bpmPill) {
+      bpmPill.textContent = `♥ ${label}`;
+      bpmPill.style.color = isNormal ? "#FCA5A5" : "#FDE68A";
+    }
+    if (bpmMinus) bpmMinus.disabled = bpm <= 10;
+    if (bpmPlus) bpmPlus.disabled = bpm >= 150;
+  }
+
+  if (bpmMinus) {
+    bpmMinus.addEventListener("click", () => {
+      bpm = Math.max(10, bpm - 10);
+      updateBpmUI();
+    });
+  }
+  if (bpmPlus) {
+    bpmPlus.addEventListener("click", () => {
+      bpm = Math.min(150, bpm + 10);
+      updateBpmUI();
+    });
+  }
+  updateBpmUI();
+
+  function bell(x, center, width) {
+    const d = (x - center) / width;
+    return Math.exp(-d * d);
+  }
+
+  function tick(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (playing) {
+      prevBeatPhase = beatPhase;
+      beatPhase = (beatPhase + (bpm / 60) * dt) % 1;
+      if (relaxTimer > 0) relaxTimer = Math.max(0, relaxTimer - dt);
+
+      // Trigger A (auscultation lub-dub) precisely on visual systole & valve closure
+      const crossed = (p) => (prevBeatPhase <= beatPhase ? (prevBeatPhase < p && beatPhase >= p) : (prevBeatPhase < p || beatPhase >= p));
+      if (crossed(0.22)) playS1();
+      if (crossed(0.46)) playS2();
+    }
+
+    // TRUE SEQUENTIAL ATRIA -> VENTRICLES cardiac wave!
+    // 1) Atrial systole (~0.10): upper outer lobes squeeze inward FIRST while ventricles fill slightly
+    // 2) Ventricular systole (~0.34): lower outer walls squeeze powerfully inward SECOND
+    // 3) Diastole (~0.72): both relax outward smoothly
+    const atrialSqueeze = bell(beatPhase, 0.11, 0.068);
+    const ventSqueeze = bell(beatPhase, 0.34, 0.090);
+    const diastoleFill = bell(beatPhase, 0.72, 0.18);
+
+    // Side-specific contractility: LHF weakens LEFT side ONLY; RHF weakens RIGHT side ONLY
+    const rightAmp = mode === "rhf" ? 0.24 : 1.0;
+    const leftAmp = mode === "lhf" ? 0.24 : 1.0;
+
+    // Right side horizontal outer displacement (positive = expand outward LEFT, negative = squeeze inward toward septum)
+    const raMove = (diastoleFill * 4.5 - atrialSqueeze * 13.5 + ventSqueeze * 2.5) * rightAmp;
+    const rvMove = (diastoleFill * 5.0 + atrialSqueeze * 4.0 - ventSqueeze * 16.5) * rightAmp;
+    const raTopY = (-diastoleFill * 3.0 + atrialSqueeze * 8.0) * rightAmp;
+    const rApexLift = (ventSqueeze * 4.5) * rightAmp;
+
+    // Left side horizontal outer displacement (positive = expand outward RIGHT, negative = squeeze inward toward septum)
+    const laMove = (diastoleFill * 4.5 - atrialSqueeze * 13.5 + ventSqueeze * 2.5) * leftAmp;
+    const lvMove = (diastoleFill * 5.0 + atrialSqueeze * 4.0 - ventSqueeze * 16.5) * leftAmp;
+    const laTopY = (-diastoleFill * 3.0 + atrialSqueeze * 8.0) * leftAmp;
+    const lApexLift = (ventSqueeze * 4.5) * leftAmp;
+
+    // Shared locked center vertices (ZERO gap or seam at top notch or bottom apex!)
+    const apexY = 318 - Math.max(rApexLift, lApexLift) * 0.7;
+    const rMidX = 89 - (raMove * 0.52 + rvMove * 0.48);
+    const lMidX = 290 + (laMove * 0.52 + lvMove * 0.48);
+
+    // Seamless closed anatomical heart contour passing directly through atria -> valve line -> ventricles -> apex
+    const heartD =
+      `M 190 176 ` +
+      `C 172 ${ (150 + raTopY).toFixed(1) }, ${ (104 - raMove).toFixed(1) } ${ (150 + raTopY).toFixed(1) }, ${ (92 - raMove * 0.9).toFixed(1) } 204 ` +
+      `C ${ (88 - raMove * 0.5).toFixed(1) } 218, ${ (88 - rvMove * 0.3).toFixed(1) } 226, ${ rMidX.toFixed(1) } 232 ` +
+      `C ${ (80 - rvMove).toFixed(1) } 266, ${ (124 - rvMove * 0.5).toFixed(1) } ${ (296 - rApexLift * 0.4).toFixed(1) }, 194 ${ apexY.toFixed(1) } ` +
+      `C ${ (262 + lvMove * 0.5).toFixed(1) } ${ (292 - lApexLift * 0.4).toFixed(1) }, ${ (298 + lvMove).toFixed(1) } 264, ${ lMidX.toFixed(1) } 232 ` +
+      `C ${ (292 + lvMove * 0.3).toFixed(1) } 224, ${ (292 + laMove * 0.5).toFixed(1) } 216, ${ (288 + laMove * 0.9).toFixed(1) } 202 ` +
+      `C ${ (276 + laMove).toFixed(1) } ${ (150 + laTopY).toFixed(1) }, 208 ${ (150 + laTopY).toFixed(1) }, 190 176 Z`;
+
+    heartClipPath.setAttribute("d", heartD);
+    heartBg.setAttribute("d", heartD);
+    heartBorder.setAttribute("d", heartD);
+
+    rvRim.setAttribute(
+      "d",
+      `M ${ rMidX.toFixed(1) } 232 C ${ (82 - rvMove).toFixed(1) } 266, ${ (124 - rvMove * 0.5).toFixed(1) } ${ (296 - rApexLift * 0.4).toFixed(1) }, 194 ${ apexY.toFixed(1) }`
+    );
+    lvRim.setAttribute(
+      "d",
+      `M 194 ${ apexY.toFixed(1) } C ${ (262 + lvMove * 0.5).toFixed(1) } ${ (292 - lApexLift * 0.4).toFixed(1) }, ${ (298 + lvMove).toFixed(1) } 264, ${ lMidX.toFixed(1) } 232`
+    );
+
+    // Pulsing BPM badge synced to ventricular contraction
+    if (bpmPill) {
+      const heartScale = 1 + ventSqueeze * 0.16;
+      bpmPill.style.transform = `scale(${heartScale.toFixed(3)})`;
+      bpmPill.style.display = "inline-block";
+    }
+
+    const anchorT = allParticles[0].t;
+    const bpmFactor = Math.max(0.28, bpm / 70);
+    const baseStep = 0.068 * speedMul * bpmFactor;
+
+    allParticles.forEach((p, idx) => {
+      // Heartbeat-driven rhythmic blood surge
+      let beatBoost = 0.72 + ventSqueeze * 0.35;
+      if ((p.t >= 0.22 && p.t <= 0.35) || (p.t >= 0.67 && p.t <= 0.79)) {
+        // Atria -> Ventricles pushed by atrial contraction
+        const strength = (p.t < 0.5 ? rightAmp : leftAmp);
+        beatBoost = 0.55 + atrialSqueeze * 1.25 * strength;
+      } else if (p.t > 0.35 && p.t <= 0.50) {
+        // RV -> Pulmonary artery pushed by right ventricular contraction
+        beatBoost = 0.48 + ventSqueeze * 1.45 * rightAmp;
+      } else if (p.t > 0.79 && p.t <= 0.96) {
+        // LV -> Aorta pushed by left ventricular contraction
+        beatBoost = 0.48 + ventSqueeze * 1.45 * leftAmp;
+      }
+
+      let localSpeed = baseStep * beatBoost;
+      let r = 5.1;
+      let jitter = 0;
+
+      if (mode === "lhf") {
+        // Domino backup from LEFT VENTRICLE -> LA -> Pulmonary vein -> Lungs
+        if (p.t >= 0.48 && p.t <= 0.79) {
+          localSpeed *= 0.28;
+          r = 5.8;
+          jitter = Math.sin(now / 150 + p.phase) * 0.004;
+        } else if (p.t > 0.79 && p.t < 0.96) {
+          localSpeed *= 0.58;
+          r = 4.3;
+        }
+      } else if (mode === "rhf") {
+        // Domino backup from RIGHT VENTRICLE -> RA -> Vena cava -> Body
+        if (p.t <= 0.35 || p.t >= 0.95) {
+          localSpeed *= 0.28;
+          r = 5.8;
+          jitter = Math.sin(now / 150 + p.phase) * 0.004;
+        } else if (p.t > 0.35 && p.t < 0.50) {
+          localSpeed *= 0.58;
+          r = 4.3;
+        }
+      }
+
+      if (playing) {
+        let nextStep = localSpeed * dt;
+
+        // Enforce choke-gate RIGHT AT VENTRICULAR OUTFLOW (just before ejection into Aorta / Pulmonary artery!)
+        if (mode === "lhf" && p.t >= 0.74 && p.t <= 0.84) {
+          const minOutGap = 0.078;
+          let blocked = false;
+          for (let j = 0; j < CELL_COUNT; j++) {
+            if (j === idx) continue;
+            const d = (allParticles[j].t - p.t + 1) % 1;
+            if (d > 0.002 && d < minOutGap) { blocked = true; break; }
+          }
+          if (blocked) nextStep *= 0.08;
+        } else if (mode === "rhf" && p.t >= 0.31 && p.t <= 0.40) {
+          const minOutGap = 0.078;
+          let blocked = false;
+          for (let j = 0; j < CELL_COUNT; j++) {
+            if (j === idx) continue;
+            const d = (allParticles[j].t - p.t + 1) % 1;
+            if (d > 0.002 && d < minOutGap) { blocked = true; break; }
+          }
+          if (blocked) nextStep *= 0.08;
+        }
+
+        // Prevent cells in the congested backlog from collapsing onto one exact pixel
+        if ((mode === "lhf" && p.t >= 0.48 && p.t <= 0.79) || (mode === "rhf" && (p.t <= 0.35 || p.t >= 0.95))) {
+          const minBackGap = 0.015;
+          for (let j = 0; j < CELL_COUNT; j++) {
+            if (j === idx) continue;
+            const d = (allParticles[j].t - p.t + 1) % 1;
+            if (d > 0.001 && d < minBackGap) { nextStep *= 0.25; break; }
+          }
+        }
+
+        p.t = (p.t + nextStep) % 1;
+        // Slow, gentle re-spacing in normal mode AND during mode transitions (LHF <-> RHF)
+        const shouldRelax = (mode === "normal") || (relaxTimer > 0);
+        if (shouldRelax && idx > 0) {
+          const relaxRate = mode === "normal" ? 0.72 : 0.65;
+          const targetT = (anchorT + baseStep * dt + idx / CELL_COUNT) % 1;
+          const diff = ((targetT - p.t + 1.5) % 1) - 0.5;
+          p.t = (p.t + diff * Math.min(1, dt * relaxRate) + 1) % 1;
+        }
+      }
+      const posT = (p.t + jitter + 1) % 1;
+      const pt = fullLoop.getPointAtLength(posT * loopLen);
+      p.el.setAttribute("cx", pt.x.toFixed(1));
+      p.el.setAttribute("cy", pt.y.toFixed(1));
+      p.el.setAttribute("fill", cellColorAt(posT, mode));
+      p.el.setAttribute("r", r.toFixed(1));
+    });
+
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.mode;
+      if (next !== mode) {
+        mode = next;
+        relaxTimer = 3.2; // gently un-bunch & re-space on every mode change
+      }
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderPanel();
+    });
+  });
+
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      speedMul = parseFloat(btn.dataset.speed);
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  const nodeInfo = document.getElementById("node-info");
+  const popEl = document.getElementById("concept-popover");
+  const popTitle = document.getElementById("pop-title");
+  const popBody = document.getElementById("pop-body");
+  const popClose = document.getElementById("pop-close");
+  let activePopover = null;
+
+  const popoverData = {
+    preload: {
+      title: "전부하 (Preload)",
+      cls: "preload",
+      html: "수축 전 심장으로 돌아오는 피의 양이에요.<div style='margin-top:6px;color:#7DD3FC;font-weight:700;line-height:1.45;'>→ 수액 과다·신부전·정맥환류 증가<br>(혈액량 증가)면 전부하 증가!</div><button type='button' id='pop-reduce-preload' class='ctrl-btn' style='margin-top:10px;min-height:36px;width:100%;justify-content:center;padding:0 12px;font-size:12.5px;border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.16);color:#BAE6FD;'>전부하 줄이는 방법</button><div id='pop-preload-tip' style='display:none;margin-top:8px;font-size:13px;color:#F8FAFC;font-weight:700;'>→ 이뇨제·니트로글리세린으로 줄인다!</div>"
+    },
+    cvp: {
+      title: "중심정맥압 (CVP)",
+      cls: "cvp",
+      html: "우심방에서 측정.<br>순환혈류량을 나타내는 지표.<br>우심실의 전부하 상태와 기능을 나타내요.<button type='button' id='pop-cvp-normal' class='ctrl-btn' style='margin-top:10px;min-height:36px;width:100%;justify-content:center;padding:0 12px;font-size:12.5px;border-color:rgba(45,212,191,0.45);background:rgba(45,212,191,0.16);color:#99F6E4;'>정상수치는?</button><div id='pop-cvp-tip' style='display:none;margin-top:8px;font-size:13.5px;color:#F8FAFC;font-weight:800;'>→ 5~12 cmH<sub>2</sub>O (2~8 mmHg)</div>"
+    },
+    pawp: {
+      title: "폐동맥쐐기압 (PAWP / PCWP)",
+      cls: "pawp",
+      html: "<div style='line-height:1.5;'><strong style='color:#7DD3FC;'>측정 방법</strong><br><span style='color:#E2E8F0;'>스완-간츠 카테터로 폐동맥 끝에서<br>풍선을 부풀려 잠시 막아 측정해요.<br>(폐울혈 여부 및 좌심장 기능 평가)</span></div><div style='margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.22);line-height:1.5;'>정상 범위: <strong style='color:#BAE6FD;'>5~12 mmHg</strong><br><span style='color:#94A3B8;font-size:12px;'>(중심정맥압과 단위는 다르지만<br>숫자는 같음)</span><div style='margin-top:7px;color:#FCD34D;font-weight:800;line-height:1.45;'>→ 25 mmHg 이상 증가 시<br>급성 폐수종 의심!</div></div>"
+    },
+    afterload: {
+      title: "후부하 (Afterload)",
+      cls: "afterload",
+      html: "심실이 피를 뿜을 때 이겨야 하는 저항이에요.<div style='margin-top:6px;color:#FDBA74;font-weight:700;'>→ 고혈압, 혈관 협착이면 후부하 증가!</div><button type='button' id='pop-reduce-afterload' class='ctrl-btn' style='margin-top:10px;min-height:36px;width:100%;justify-content:center;padding:0 12px;font-size:12.5px;border-color:rgba(251,146,60,0.45);background:rgba(251,146,60,0.16);color:#FED7AA;'>후부하 줄이는 방법</button><div id='pop-afterload-tip' style='display:none;margin-top:8px;font-size:13px;color:#F8FAFC;font-weight:700;'>→ 혈관확장제·ACEi로 줄인다!</div>"
+    },
+    ef: {
+      title: "좌심실 박출률 (EF)",
+      cls: "ef",
+      html: "<div style='line-height:1.55;'>정상수치: <strong style='color:#DDD6FE;font-size:14px;'>55~75%</strong><br><span style='color:#C4B5FD;font-weight:700;'>(심초음파검사로 측정 가능!)</span><div style='margin-top:8px;color:#F8FAFC;font-weight:700;line-height:1.45;'>→ 정상수치보다 감소한다면<br>좌심부전 의심해 볼 수 있겠죠?</div></div>"
+    },
+    "lhf-symptoms": {
+      title: "좌심부전 증상",
+      cls: "lhf-symptoms",
+      html: "<div style='line-height:1.5;'><strong style='color:#FCD34D;'>폐울혈</strong><br>발작성 야간 호흡곤란,<br>거품 섞인 분홍색 객담</div><div style='margin-top:8px;line-height:1.5;'><strong style='color:#FCD34D;'>심박출량 감소</strong><br>차가운 사지,<br>신장 혈류 감소로 인한 신부전</div>"
+    },
+    "rhf-symptoms": {
+      title: "우심부전 증상",
+      cls: "rhf-symptoms",
+      html: "<div style='line-height:1.55;'><strong style='color:#7DD3FC;'>전신 울혈</strong><br>경정맥 확장,<br>간비대 (간문맥 상승),<br>복수, 말초부종</div>"
+    }
+  };
+
+  function closePopover() {
+    activePopover = null;
+    popEl.classList.remove("open", "preload", "cvp", "pawp", "ef", "afterload", "lhf-symptoms", "rhf-symptoms");
+  }
+
+  function openPopover(id) {
+    if (activePopover === id) {
+      closePopover();
+      return;
+    }
+    const data = popoverData[id];
+    if (!data) return;
+    activePopover = id;
+    popTitle.textContent = data.title;
+    popBody.innerHTML = data.html;
+    popEl.className = "concept-popover open " + data.cls;
+
+    // Position neatly beside/over the heart depending on which badge was tapped
+    popEl.style.bottom = "auto";
+    if (id === "preload") {
+      popEl.style.left = "8%";
+      popEl.style.right = "auto";
+      popEl.style.top = "36%";
+    } else if (id === "cvp") {
+      popEl.style.left = "8%";
+      popEl.style.right = "auto";
+      popEl.style.top = "44%";
+    } else if (id === "pawp") {
+      popEl.style.left = "8%";
+      popEl.style.right = "auto";
+      popEl.style.top = "27%";
+    } else if (id === "ef") {
+      popEl.style.left = "auto";
+      popEl.style.right = "8%";
+      popEl.style.top = "38%";
+    } else if (id === "lhf-symptoms") {
+      popEl.style.left = "8%";
+      popEl.style.right = "8%";
+      popEl.style.top = "14%";
+    } else if (id === "rhf-symptoms") {
+      popEl.style.left = "8%";
+      popEl.style.right = "8%";
+      popEl.style.top = "auto";
+      popEl.style.bottom = "14%";
+    } else {
+      popEl.style.left = "auto";
+      popEl.style.right = "8%";
+      popEl.style.top = "44%";
+    }
+
+    const bindReveal = (btnId, tipId) => {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const tip = document.getElementById(tipId);
+        if (tip) {
+          tip.style.display = "block";
+          btn.style.display = "none";
+        }
+      });
+    };
+    bindReveal("pop-reduce-preload", "pop-preload-tip");
+    bindReveal("pop-cvp-normal", "pop-cvp-tip");
+    bindReveal("pop-reduce-afterload", "pop-afterload-tip");
+  }
+
+  popClose.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closePopover();
+  });
+
+  popEl.addEventListener("click", (e) => e.stopPropagation());
+
+  document.addEventListener("click", () => {
+    if (activePopover) closePopover();
+  });
+
+  document.querySelectorAll(".node-hit").forEach(g => {
+    g.addEventListener("click", (e) => {
+      const id = g.dataset.node;
+      if (id === "preload" || id === "cvp" || id === "pawp" || id === "ef" || id === "afterload" || id === "lhf-symptoms" || id === "rhf-symptoms") {
+        e.stopPropagation();
+        openPopover(id);
+        return;
+      }
+      closePopover();
+      if (!nodeNotes[id]) return;
+      if (nodeInfo) nodeInfo.innerHTML = nodeNotes[id];
+    });
+  });
+
+  // Two-finger pinch zoom + 1-finger pan (when zoomed) + double-tap reset
+  const svgWrap = document.querySelector(".svg-wrap");
+  const svgEl = document.getElementById("diagram");
+  let zScale = 1, zTx = 0, zTy = 0;
+  let pinchStartDist = 0, pinchStartScale = 1, pinchMidX = 0, pinchMidY = 0;
+  let panStartX = 0, panStartY = 0, panStartTx = 0, panStartTy = 0;
+  let isPinching = false, isPanning = false;
+  let lastTapTime = 0;
+
+  function clampPan() {
+    const rect = svgWrap.getBoundingClientRect();
+    const minTx = rect.width * (1 - zScale);
+    const minTy = rect.height * (1 - zScale);
+    if (zScale <= 1.01) {
+      zScale = 1;
+      zTx = 0;
+      zTy = 0;
+    } else {
+      zTx = Math.max(minTx, Math.min(0, zTx));
+      zTy = Math.max(minTy, Math.min(0, zTy));
+    }
+  }
+
+  function applyZoom(smooth) {
+    clampPan();
+    svgEl.style.transition = smooth ? "transform 0.2s ease-out" : "none";
+    svgEl.style.transform = `translate3d(${zTx.toFixed(1)}px, ${zTy.toFixed(1)}px, 0) scale(${zScale.toFixed(3)})`;
+    svgWrap.classList.toggle("zoomed", zScale > 1.02);
+  }
+
+  function touchDist(t1, t2) {
+    const dx = t2.clientX - t1.clientX;
+    const dy = t2.clientY - t1.clientY;
+    return Math.hypot(dx, dy);
+  }
+
+  svgWrap.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      isPinching = true;
+      isPanning = false;
+      const rect = svgWrap.getBoundingClientRect();
+      pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+      pinchStartScale = zScale;
+      pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      panStartTx = zTx;
+      panStartTy = zTy;
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTapTime < 260) {
+        if (zScale > 1.05) {
+          zScale = 1;
+          zTx = 0;
+          zTy = 0;
+          applyZoom(true);
+        }
+        lastTapTime = 0;
+        return;
+      }
+      lastTapTime = now;
+      if (zScale > 1.02) {
+        isPanning = true;
+        panStartX = e.touches[0].clientX;
+        panStartY = e.touches[0].clientY;
+        panStartTx = zTx;
+        panStartTy = zTy;
+      }
+    }
+  }, { passive: false });
+
+  svgWrap.addEventListener("touchmove", (e) => {
+    if (isPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const rect = svgWrap.getBoundingClientRect();
+      const dist = touchDist(e.touches[0], e.touches[1]);
+      const nextScale = Math.max(1, Math.min(3.5, pinchStartScale * (dist / Math.max(1, pinchStartDist))));
+      const curMidX = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const curMidY = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      const contentX = (pinchMidX - panStartTx) / pinchStartScale;
+      const contentY = (pinchMidY - panStartTy) / pinchStartScale;
+      zScale = nextScale;
+      zTx = curMidX - contentX * zScale;
+      zTy = curMidY - contentY * zScale;
+      applyZoom(false);
+    } else if (isPanning && e.touches.length === 1 && zScale > 1.02) {
+      e.preventDefault();
+      zTx = panStartTx + (e.touches[0].clientX - panStartX);
+      zTy = panStartTy + (e.touches[0].clientY - panStartY);
+      applyZoom(false);
+    }
+  }, { passive: false });
+
+  svgWrap.addEventListener("touchend", (e) => {
+    if (e.touches.length < 2) isPinching = false;
+    if (e.touches.length === 0) {
+      isPanning = false;
+      if (zScale < 1.04) {
+        zScale = 1;
+        zTx = 0;
+        zTy = 0;
+        applyZoom(true);
+      }
+    }
+  });
+
+  // --- 5-choice Quiz Engine (starter original study questions) ---
+  const quizItems = [
+    {
+      q: "좌심부전 환자에게서 가장 먼저 나타나기 쉬운 증상 조합은?",
+      opts: [
+        "경정맥 확장, 말초부종",
+        "발작성 야간 호흡곤란, 거품 섞인 분홍색 객담",
+        "간비대, 복수",
+        "체중 증가, 발목 함요부종",
+        "중심정맥압(CVP) 단독 상승"
+      ],
+      ans: 1,
+      explain: "좌심실이 피를 못 뿜으면 바로 뒤쪽 폐정맥·폐에 피가 고여 <strong>폐울혈 증상</strong>(발작성 야간 호흡곤란, 거품 섞인 분홍색 객담)이 나타나요.<br><span style='color:#94A3B8;'>※ ①·③·④·⑤는 우심부전(전신 울혈) 대표 증상이에요.</span>"
+    },
+    {
+      q: "폐동맥쐐기압(PAWP / PCWP)에 대한 설명으로 옳은 것은?",
+      opts: [
+        "정상 범위는 18~25 mmHg이다.",
+        "우심방 내 압력을 직접 측정한 값이다.",
+        "정상 범위는 5~12 mmHg이며, 25 mmHg 이상이면 급성 폐수종을 의심한다.",
+        "중심정맥압(CVP)과 단위까지 완전히 같다.",
+        "좌심장 기능과는 관련이 없다."
+      ],
+      ans: 2,
+      explain: "폐동맥쐐기압(PAWP/PCWP)은 스완-간츠 카테터로 측정하며 정상 <strong>5~12 mmHg</strong>예요. <strong>25 mmHg 이상</strong>이면 급성 폐수종을 의심해요.<br><span style='color:#94A3B8;'>※ CVP는 5~12 cmH₂O(숫자는 같고 단위가 다름), 폐울혈 여부·좌심장 기능 평가 지표예요.</span>"
+    },
+    {
+      q: "정상 폐순환에서 산소가 적은 정맥혈이 흐르는 혈관은?",
+      opts: [
+        "폐정맥",
+        "대동맥",
+        "폐동맥",
+        "관상동맥",
+        "경동맥"
+      ],
+      ans: 2,
+      explain: "<strong>폐동맥</strong>은 ‘동맥’이지만 우심실에서 폐로 가는 <strong>정맥혈(파란 피)</strong>이 흘러요.<br><span style='color:#94A3B8;'>※ 폐정맥은 폐에서 산소를 채워 좌심방으로 돌아오는 동맥혈(빨간 피)이에요.</span>"
+    },
+    {
+      q: "중심정맥압(CVP) 감소 시 나타날 수 있는 현상은?",
+      opts: [
+        "부종",
+        "복부팽만",
+        "체중 증가",
+        "경정맥 확대",
+        "정맥혈관 이완"
+      ],
+      ans: 4,
+      explain: "<strong>정맥혈관이 이완</strong>되면 피가 말초 정맥에 고여 심장으로 돌아오는 양(정맥환류·전부하)이 줄어들어 <strong>중심정맥압(CVP)이 감소</strong>해요.<br><span style='color:#94A3B8;'>※ ① 부종 · ② 복부팽만 · ③ 체중 증가 · ④ 경정맥 확대는 모두 CVP 상승(체액 과다·우심부전) 증상이에요.</span>"
+    },
+    {
+      q: "다음과 같은 문제로 입원한 환자를 위한 간호중재는?",
+      source: "26년 국시 1교시 39번",
+      box: [
+        "일주일 동안 체중이 4kg 증가함",
+        "숨이 차서 자주 깸",
+        "거품이 있는 분홍빛 가래를 배출함",
+        "심장 박출률(EF)이 35%임"
+      ],
+      opts: [
+        "압박스타킹 적용",
+        "퓨로세마이드 투여",
+        "고칼로리식이 제공",
+        "혈장 증량제 정맥 주입",
+        "다리를 올린 자세 적용"
+      ],
+      ans: 1,
+      explain: "체중 급증(체액 과다) · 발작성 야간 호흡곤란 · 거품 섞인 분홍빛 객담 · EF 35%(정상 55~75%)는 전형적인 <strong>좌심부전(급성 폐부종)</strong> 소견이에요. 고리(loop)이뇨제인 <strong>퓨로세마이드</strong>로 체액·전부하를 줄여 폐울혈을 먼저 해소해야 해요.<br><span style='color:#94A3B8;'>※ ①·⑤는 정맥환류(전부하)를 늘려 폐울혈을 악화시키고, ④ 혈장 증량제는 체액 과다를 더 심하게 해요. ③ 고칼로리식이는 대사 부담을 높여 부적절해요.</span>"
+    }
+  ];
+
+  let qIdx = 0;
+  let qAnswered = new Array(quizItems.length).fill(null);
+  const qProg = document.getElementById("quiz-progress");
+  const qSource = document.getElementById("quiz-source");
+  const qText = document.getElementById("quiz-question");
+  const qBox = document.getElementById("quiz-box");
+  const qOpts = document.getElementById("quiz-options");
+  const qFb = document.getElementById("quiz-feedback");
+  const qVerdict = document.getElementById("quiz-verdict");
+  const qExplain = document.getElementById("quiz-explain");
+  const qPrev = document.getElementById("quiz-prev");
+  const qNext = document.getElementById("quiz-next");
+
+  function renderQuiz() {
+    if (!qProg) return;
+    const item = quizItems[qIdx];
+    const picked = qAnswered[qIdx];
+    qProg.textContent = `${qIdx + 1} / ${quizItems.length}`;
+    if (qSource) qSource.textContent = item.source || "";
+    qText.textContent = item.q;
+    if (qBox) {
+      if (item.box && item.box.length) {
+        qBox.style.display = "flex";
+        qBox.innerHTML = item.box.map(line =>
+          `<div class="quiz-box-item"><span class="quiz-box-dot">•</span><span>${line}</span></div>`
+        ).join("");
+      } else {
+        qBox.style.display = "none";
+        qBox.innerHTML = "";
+      }
+    }
+    qOpts.innerHTML = "";
+
+    item.opts.forEach((label, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "quiz-opt";
+      btn.innerHTML = `<span class="quiz-num">${i + 1}</span><span>${label}</span>`;
+      if (picked !== null) {
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add("correct");
+        else if (i === picked) btn.classList.add("wrong");
+      } else {
+        btn.addEventListener("click", () => {
+          qAnswered[qIdx] = i;
+          renderQuiz();
+        });
+      }
+      qOpts.appendChild(btn);
+    });
+
+    if (picked !== null) {
+      const ok = picked === item.ans;
+      qFb.className = "quiz-feedback show " + (ok ? "ok" : "bad");
+      qVerdict.textContent = ok
+        ? "정답이에요! 👍"
+        : `오답이에요! 정답은 ${item.ans + 1}번이에요.`;
+      qExplain.innerHTML = item.explain;
+    } else {
+      qFb.className = "quiz-feedback";
+      qVerdict.textContent = "";
+      qExplain.innerHTML = "";
+    }
+
+    qPrev.disabled = qIdx === 0;
+    qPrev.style.opacity = qIdx === 0 ? "0.45" : "1";
+    qNext.textContent = qIdx === quizItems.length - 1 ? "처음으로" : "다음 문제";
+  }
+
+  if (qPrev && qNext) {
+    qPrev.addEventListener("click", () => {
+      if (qIdx > 0) { qIdx--; renderQuiz(); }
+    });
+    qNext.addEventListener("click", () => {
+      if (qIdx < quizItems.length - 1) qIdx++;
+      else { qIdx = 0; qAnswered = new Array(quizItems.length).fill(null); }
+      renderQuiz();
+    });
+    renderQuiz();
+  }
+
+  // --- Subcat Tab Switch & Live ECG Monitor ---
+  const viewCirc = document.getElementById("view-circulation");
+  const viewArr  = document.getElementById("view-arrhythmia");
+  const subBtns  = document.querySelectorAll("#heart-subcat-bar .subcat-btn");
+
+  const rhythms = {
+    nsr: {
+      name: "정상 동리듬 (NSR)",
+      avgLabel: "평균 참고 수치: 60~100 bpm",
+      defaultBpm: 70,
+      badge: "정상",
+      badgeCls: "normal",
+      color: "#0F172A",
+      summary: "동방결절(SA node)에서 규칙적으로 신호가 출발해 심방 → 심실 순서로 깔끔하게 수축하는 정상 파형이에요.",
+      facts: [
+        ["P파", "모든 QRS 앞에 규칙적으로 존재"],
+        ["R-R 간격", "규칙적 (60~100 bpm)"],
+        ["QRS 폭", "좁음 (0.06~0.10초)"],
+        ["1차 처치", "정상 · 경과 관찰"]
+      ],
+      tip: "<strong>국시 기본 기준선!</strong><br>먼저 <strong>① P파 있는지 → ② R-R 규칙적인지 → ③ QRS 좁은지</strong> 이 3가지만 보면 나머지 부정맥이 훨씬 쉽게 구분돼요."
+    },
+    afib: {
+      name: "심방세동 (AFib)",
+      avgLabel: "평균 참고 수치: 약 110~140 bpm (불규칙)",
+      defaultBpm: 120,
+      badge: "혈전 주의",
+      badgeCls: "warn",
+      color: "#B45309",
+      summary: "심방이 제대로 수축 못 하고 미세하게 파르르 떨어서, 심방 안에 피가 고여 <strong>혈전(뇌졸중 위험)</strong>이 잘 생기는 리듬이에요.",
+      facts: [
+        ["P파", "없음 (자잘한 f파 잔물결)"],
+        ["R-R 간격", "완전 불규칙"],
+        ["QRS 폭", "대부분 좁음 (정상)"],
+        ["핵심 약물", "항응고제(와파린·NOAC) + 맥박수 조절"]
+      ],
+      tip: "<strong>왜 헤파린, 와파린 등 항응고제를 쓸까?</strong><br>심방이 힘차게 안 짜주니까 혈액이 고이는 부분이 있어 <strong>혈전</strong>이 생길 수 있기 때문!<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;'><button type='button' class='tap-badge rose' data-ecgpop='heparin' aria-expanded='false'>💊 헤파린 ▾</button><button type='button' class='tap-badge amber' data-ecgpop='warfarin' aria-expanded='false'>💊 와파린 ▾</button><button type='button' class='tap-badge' data-ecgpop='afib-cv' aria-expanded='false'>⚡ 동기화 심장율동전환술 (Cardioversion) ▾</button></div><div id='ecg-pop-heparin' class='ecg-speech-bubble rose' style='display:none;--tail-x:36px;'><div class='ecg-speech-head'><strong style='color:#FDA4AF;font-size:13.5px;'>헤파린 (Heparin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='heparin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>aPTT (정상 25~35초)</b>, <b>PTT (정상 60~70초)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 치료 목표는 보통 정상치의 1.5~2.5배</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDA4AF;'>프로타민</b> 투여</div></div><div id='ecg-pop-warfarin' class='ecg-speech-bubble amber' style='display:none;--tail-x:132px;'><div class='ecg-speech-head'><strong style='color:#FDE047;font-size:13.5px;'>와파린 (Warfarin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='warfarin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>PT (정상 11~13초)</b> / <b>INR (정상 0.8~1.2)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 항응고 치료 목표 INR은 보통 2.0~3.0</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDE047;'>Vita K</b> 투여</div></div><div id='ecg-pop-afib-cv' class='ecg-speech-bubble' style='display:none;--tail-x:84px;'><div class='ecg-speech-head'><strong style='color:#7DD3FC;font-size:13.5px;'>동기화 심장율동전환술 (Cardioversion)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='afib-cv' aria-label='닫기'>×</button></div><div>심장 주기의 <b>R파에 맞추어</b> 전기적 자극을 주는 것</div><img src='defib-sync.jpg' alt='제세동기 sync 버튼' style='display:block;width:100%;max-width:340px;height:auto;border-radius:8px;margin:8px auto;border:1px solid rgba(148,163,184,0.35);background:#FFFFFF;'><div style='font-size:12px;color:#E0F2FE;'>적용 시 제세동기의 <b>synchronizing(Sync) 버튼</b>을 눌러 <b>ON 상태</b>로 변경해야 함.</div><div style='margin-top:6px;font-size:11.5px;color:#94A3B8;'>※ 심방세동이 48시간 이상 지속됐다면 혈전 위험 때문에 항응고 치료 또는 경식도심초음파(TEE) 확인 후 시행!</div></div>"
+    },
+    aflutter: {
+      name: "심방조동 (Atrial Flutter)",
+      avgLabel: "평균 참고 수치: 심방 250~350 · 심실 약 75~150 bpm (3:1/4:1 전도)",
+      defaultBpm: 100,
+      badge: "톱니 F파 · 혈전 주의",
+      badgeCls: "warn",
+      color: "#D97706",
+      summary: "심방이 일정한 속도로 빠르게 빙글빙글 돌면서(재진입) <strong>규칙적인 톱니 모양(F파)</strong>을 그리는 리듬이에요. 심실로는 보통 2:1~4:1 비율로만 전달돼요.",
+      facts: [
+        ["P파", "없음 (규칙적인 톱니 모양 F파)"],
+        ["R-R 간격", "규칙적 (전도 비율 일정할 때)"],
+        ["QRS 폭", "정상 (좁음, < 0.10초)"],
+        ["1차 처치", "맥박수 조절 · 항응고제 · (불안정 시) 동기화 심장율동전환술"]
+      ],
+      tip: "<strong>심방조동 vs 심방세동 한눈에!</strong><div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px;'><div style='padding:8px 10px;border-radius:9px;background:rgba(217,119,6,0.16);border:1px solid rgba(251,191,36,0.45);'><div style='font-size:12px;font-weight:800;color:#FDE68A;'>심방조동 (AFlutter)</div><div style='font-size:11.8px;color:#FEF3C7;margin-top:3px;line-height:1.4;'><b>톱니 모양 F파</b><br>R-R 대체로 규칙적</div></div><div style='padding:8px 10px;border-radius:9px;background:rgba(180,83,9,0.16);border:1px solid rgba(245,158,11,0.38);'><div style='font-size:12px;font-weight:800;color:#FCD34D;'>심방세동 (AFib)</div><div style='font-size:11.8px;color:#FEF3C7;margin-top:3px;line-height:1.4;'><b>자잘한 f파</b><br>R-R 완전 불규칙</div></div></div><div style='margin-top:7px;font-size:12px;color:#FEF3C7;'>※ 둘 다 심방 수축이 약해 <b>혈전 위험</b>이 있으므로 항응고제 예방이 중요해요!</div>"
+    },
+    pvc: {
+      name: "조기심실수축 (PVC)",
+      avgLabel: "평균 참고 수치: 정상 박동 + 조기 박동 (6회/분↑ 주의)",
+      defaultBpm: 80,
+      badge: "연속 시 주의",
+      badgeCls: "warn",
+      color: "#7C3AED",
+      summary: "정상 동리듬 사이에 심실에서 신호가 <strong>미리(조기)</strong> 튀어나와, 넓고 기이한 QRS가 찍힌 뒤 <strong>잠시 쉬어 가는(보상성 휴지)</strong> 리듬이에요.",
+      facts: [
+        ["P파", "조기 박동 앞에는 없음"],
+        ["R-R 간격", "조기 박동으로 불규칙 + 뒤 휴지기"],
+        ["QRS 폭", "조기 박동만 넓고 기이함 (> 0.12초)"],
+        ["1차 처치", "무증상 경과 관찰 · 위험 시 보고/항부정맥제"]
+      ],
+      tip: "<strong>국시 단골! 위험한 PVC 4가지</strong><br>① <strong>1분에 6회 이상</strong> ② <strong>다형성</strong>(모양 제각각) ③ <strong>연속 2~3회 이상</strong>(→ VT 진행 위험!) ④ <strong>R-on-T 현상</strong>(T파 위에 QRS가 겹침 → VF 위험!)."
+    },
+    vt: {
+      name: "심실빈맥 (VT)",
+      avgLabel: "평균 참고 수치: 약 150~200 bpm",
+      defaultBpm: 160,
+      badge: "⚡ 무맥 시 제세동",
+      badgeCls: "shock",
+      color: "#BE123C",
+      summary: "심실에서 너무 빠르게 신호가 터져 나와 심실이 피를 채울 시간도 없이 헛도는 응급 리듬이에요.",
+      facts: [
+        ["P파", "안 보이거나 QRS와 따로 놂"],
+        ["R-R 간격", "대체로 규칙적 (빠름)"],
+        ["QRS 폭", "넓고 기이함 (> 0.12초)"],
+        ["1차 처치", "무맥이면 즉시 제세동 + CPR"]
+      ],
+      tip: "<strong>심실빈맥(VT) 2가지 구분</strong><div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;'><div style='padding:9px 10px;border-radius:10px;background:rgba(220,38,38,0.14);border:1px solid rgba(248,113,113,0.4);'><div style='font-size:12px;font-weight:800;color:#FCA5A5;'>무맥성 심실빈맥</div><div style='font-size:12px;color:#FEF2F2;margin-top:5px;line-height:1.4;'>즉시 <b>제세동</b><br>(비동기)</div></div><div style='padding:9px 10px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(125,211,252,0.4);display:flex;flex-direction:column;gap:6px;'><div style='font-size:12px;font-weight:800;color:#7DD3FC;'>유맥성 심실빈맥</div><button type='button' class='tap-badge' data-ecgpop='cardioversion' aria-expanded='false' style='align-self:flex-start;text-align:left;border-radius:12px;font-size:11.2px;padding:6px 9px;'><span>동기화 심장율동전환술<br>(Cardioversion) ▾</span></button><div style='font-size:11px;color:#BAE6FD;'>(맥박 있음)</div></div></div><div id='ecg-pop-cardioversion' class='ecg-speech-bubble' style='display:none;--tail-x:72%;'><div class='ecg-speech-head'><strong style='color:#7DD3FC;font-size:13.5px;'>동기화 심장율동전환술 (Cardioversion)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='cardioversion' aria-label='닫기'>×</button></div><div>심장 주기의 <b>R파에 맞추어</b> 전기적 자극을 주는 것</div><img src='defib-sync.jpg' alt='제세동기 sync 버튼' style='display:block;width:100%;max-width:340px;height:auto;border-radius:8px;margin:8px auto;border:1px solid rgba(148,163,184,0.35);background:#FFFFFF;'><div style='font-size:12px;color:#E0F2FE;'>적용 시 제세동기의 <b>synchronizing(Sync) 버튼</b>을 눌러 <b>ON 상태</b>로 변경해야 함.</div></div>"
+    },
+    vf: {
+      name: "심실세동 (VF)",
+      avgLabel: "평균 참고 수치: 측정 불가 (심박출량 0)",
+      defaultBpm: 0,
+      badge: "⚡ 즉시 제세동",
+      badgeCls: "shock",
+      color: "#DC2626",
+      summary: "심실이 펌프질을 전혀 못 하고 제멋대로 꿈틀거리기만 해서 <strong>심박출량이 0</strong>인 초응급 심정지 리듬이에요.",
+      facts: [
+        ["P파", "없음"],
+        ["R-R 간격", "완전 불규칙 (톱니/출렁임)"],
+        ["QRS 폭", "구분 불가"],
+        ["1차 처치", "즉시 제세동 + CPR"]
+      ],
+      tip: "<strong>AMI 초기 사망 원인 1위!</strong><br>제세동 가능 리듬 2가지는 딱 <strong>① 무맥성 심실빈맥(pVT) ② 심실세동(VF)</strong>!"
+    },
+    asystole: {
+      name: "심실무수축 (Asystole)",
+      avgLabel: "평균 참고 수치: 0 bpm (평탄선)",
+      defaultBpm: 0,
+      badge: "제세동 금지",
+      badgeCls: "no-shock",
+      color: "#334155",
+      summary: "심장의 전기 활동이 아예 멈춘 일직선 상태예요. 전기 충격을 줘도 되살릴 리듬이 없어요.",
+      facts: [
+        ["P파", "없음"],
+        ["R-R 간격", "없음 (평탄선)"],
+        ["QRS 폭", "없음"],
+        ["1차 처치", "CPR + 에피네프린 (제세동 X)"]
+      ],
+      tip: "<strong>제세동 절대 금지!</strong><br>제세동기는 ‘제멋대로 뛰는 심장을 리셋’하는 기계지, 멈춘 심장을 억지로 깨우는 기계가 아니에요. <strong>가슴압박 + 에피네프린</strong>이 먼저!"
+    }
+  };
+
+  let curRhythm = "basics";
+  let ecgBpm = 70;
+  let ecgSpeed = 0.85;
+  const ecgBasicsBox = document.getElementById("ecg-basics-box");
+  const ecgLiveBox   = document.getElementById("ecg-live-box");
+  const ecgCanvas    = document.getElementById("ecg-canvas");
+  const ecgCtx       = ecgCanvas ? ecgCanvas.getContext("2d") : null;
+  const ecgName      = document.getElementById("ecg-name");
+  const ecgAvg       = document.getElementById("ecg-avg");
+  const ecgHr        = document.getElementById("ecg-hr");
+  const ecgBpmRead   = document.getElementById("ecg-bpm-readout");
+  const ecgBadge     = document.getElementById("ecg-badge");
+  const ecgSum       = document.getElementById("ecg-summary");
+  const ecgFacts     = document.getElementById("ecg-facts");
+  const ecgTip       = document.getElementById("ecg-tip");
+
+  function syncEcgBpmUI() {
+    if (ecgBpmRead) ecgBpmRead.textContent = `${ecgBpm} bpm`;
+    if (ecgHr) ecgHr.textContent = curRhythm === "vf" ? "측정 불가" : `${ecgBpm} bpm`;
+  }
+
+  function renderRhythmMeta() {
+    if (curRhythm === "basics") {
+      if (ecgBasicsBox) ecgBasicsBox.classList.add("active");
+      if (ecgLiveBox) ecgLiveBox.style.display = "none";
+      return;
+    }
+    if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
+    if (ecgLiveBox) ecgLiveBox.style.display = "flex";
+    const r = rhythms[curRhythm];
+    if (!ecgName || !r) return;
+    ecgName.textContent = r.name;
+    if (ecgAvg) ecgAvg.textContent = r.avgLabel;
+    ecgHr.style.color   = r.color;
+    ecgBadge.textContent = r.badge;
+    ecgBadge.className  = "ecg-badge " + r.badgeCls;
+    ecgSum.innerHTML    = r.summary;
+    ecgFacts.innerHTML  = r.facts.map(([k, v]) =>
+      `<div class="ecg-fact"><div class="ecg-fact-label">${k}</div><div class="ecg-fact-val">${v}</div></div>`
+    ).join("");
+    ecgTip.innerHTML    = r.tip;
+    syncEcgBpmUI();
+  }
+
+  function ecgSample(type, t) {
+    const hz = Math.max(0.0, ecgBpm) / 60;
+    if (type === "nsr") {
+      if (hz <= 0.001) return 0;
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
+      if (p >= 0.18 && p < 0.21) return 0.12 * Math.sin(Math.PI * (p - 0.18) / 0.03);
+      if (p >= 0.21 && p < 0.26) return -0.92 * Math.sin(Math.PI * (p - 0.21) / 0.05);
+      if (p >= 0.26 && p < 0.30) return 0.26 * Math.sin(Math.PI * (p - 0.26) / 0.04);
+      if (p >= 0.42 && p < 0.58) return -0.26 * Math.sin(Math.PI * (p - 0.42) / 0.16);
+      return 0;
+    }
+    if (type === "afib") {
+      const fib = 0.06 * Math.sin(t * 36) + 0.04 * Math.sin(t * 53 + 1.3) + 0.03 * Math.cos(t * 71);
+      if (hz <= 0.001) return fib * 0.2;
+      const scale = hz / 2.0; // relative to ~120 bpm
+      const beats = [0.22, 0.71, 1.08, 1.69, 2.02, 2.54, 3.11, 3.55];
+      const modT = (((t * scale) % 4.0) + 4.0) % 4.0;
+      for (let i = 0; i < beats.length; i++) {
+        const d = (modT - beats[i]) / Math.max(0.35, scale);
+        if (d >= 0 && d < 0.045) return fib - 0.85 * Math.sin(Math.PI * d / 0.045);
+        if (d >= 0.045 && d < 0.075) return fib + 0.22 * Math.sin(Math.PI * (d - 0.045) / 0.03);
+        if (d >= 0.14 && d < 0.25) return fib - 0.18 * Math.sin(Math.PI * (d - 0.14) / 0.11);
+      }
+      return fib;
+    }
+    if (type === "aflutter") {
+      // Smooth rounded clinical sawtooth F-waves (3:1 conduction ratio) + regular narrow QRS
+      const fHz = Math.max(0.5, hz * 3.0);
+      const fp = ((t * fHz) % 1 + 1) % 1;
+      const th = fp * Math.PI * 2;
+      const saw = -0.11 * Math.sin(th) - 0.04 * Math.sin(2 * th) - 0.014 * Math.sin(3 * th);
+      if (hz <= 0.001) return saw * 0.4;
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p >= 0.18 && p < 0.21) return saw + 0.11 * Math.sin(Math.PI * (p - 0.18) / 0.03);
+      if (p >= 0.21 && p < 0.26) return saw - 0.88 * Math.sin(Math.PI * (p - 0.21) / 0.05);
+      if (p >= 0.26 && p < 0.30) return saw + 0.23 * Math.sin(Math.PI * (p - 0.26) / 0.04);
+      return saw;
+    }
+    if (type === "pvc") {
+      // 3 normal sinus beats + 1 premature wide bizarre beat with opposite T wave + compensatory pause
+      if (hz <= 0.001) return 0;
+      const beatLen = 1 / hz;
+      const cycle = 4 * beatLen;
+      const mod = ((t % cycle) + cycle) % cycle;
+      const bIdx = Math.floor(mod / beatLen);
+      // Normal beats at 0, 1, 2; PVC fires early inside slot 2.65 then leaves a compensatory pause
+      const pvcStart = 2.62 * beatLen;
+      if (mod >= pvcStart && mod < pvcStart + 0.56 * beatLen) {
+        const dp = (mod - pvcStart) / (0.56 * beatLen);
+        if (dp < 0.34) return -0.96 * Math.sin(Math.PI * dp / 0.34); // wide tall bizarre QRS
+        if (dp >= 0.34 && dp < 0.58) return 0.52 * Math.sin(Math.PI * (dp - 0.34) / 0.24); // opposite deep S/T
+        return 0;
+      }
+      if (bIdx === 0 || bIdx === 1 || (bIdx === 2 && mod < pvcStart)) {
+        const p = (mod - bIdx * beatLen) / beatLen;
+        if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
+        if (p >= 0.18 && p < 0.21) return 0.12 * Math.sin(Math.PI * (p - 0.18) / 0.03);
+        if (p >= 0.21 && p < 0.26) return -0.90 * Math.sin(Math.PI * (p - 0.21) / 0.05);
+        if (p >= 0.26 && p < 0.30) return 0.26 * Math.sin(Math.PI * (p - 0.26) / 0.04);
+        if (p >= 0.42 && p < 0.58) return -0.25 * Math.sin(Math.PI * (p - 0.42) / 0.16);
+      }
+      return 0;
+    }
+    if (type === "vt") {
+      if (hz <= 0.001) return 0;
+      const p = ((t * hz) % 1 + 1) % 1;
+      return -0.78 * Math.sin(p * Math.PI * 2) - 0.18 * Math.sin(p * Math.PI * 4);
+    }
+    if (type === "vf") {
+      return (
+        0.09 * Math.sin(t * 14.5) +
+        0.07 * Math.sin(t * 23.2 + 0.7) +
+        0.05 * Math.cos(t * 31.8 + 1.9) +
+        0.03 * Math.sin(t * 47.0 + 0.2)
+      );
+    }
+    // asystole
+    if (hz > 0.001) {
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p >= 0.21 && p < 0.25) return -0.18 * Math.sin(Math.PI * (p - 0.21) / 0.04);
+    }
+    return 0.01 * Math.sin(t * 9.0);
+  }
+
+  let ecgActive = false;
+  let ecgScroll = 0;
+  let ecgLast = performance.now();
+
+  function drawEcg(now) {
+    const dt = Math.min(0.05, (now - ecgLast) / 1000);
+    ecgLast = now;
+    if (ecgActive && curRhythm !== "basics" && ecgCtx) {
+      ecgScroll += dt * ecgSpeed;
+      // Logical 400x200 coordinate space rendered at 2x (800x400) for razor-sharp Retina lines
+      const w = 400;
+      const h = 200;
+      const mid = h * 0.59;
+      const amp = h * 0.30;
+
+      ecgCtx.save();
+      ecgCtx.setTransform(2, 0, 0, 2, 0, 0);
+
+      // White hospital ECG paper background
+      ecgCtx.fillStyle = "#FFFFFF";
+      ecgCtx.fillRect(0, 0, w, h);
+
+      // Small grid (pink)
+      ecgCtx.strokeStyle = "#FFE4E6";
+      ecgCtx.lineWidth = 1;
+      ecgCtx.beginPath();
+      for (let x = 0; x <= w; x += 10) { ecgCtx.moveTo(x, 0); ecgCtx.lineTo(x, h); }
+      for (let y = 0; y <= h; y += 10) { ecgCtx.moveTo(0, y); ecgCtx.lineTo(w, y); }
+      ecgCtx.stroke();
+
+      // Large grid (rose)
+      ecgCtx.strokeStyle = "#FDA4AF";
+      ecgCtx.lineWidth = 1.25;
+      ecgCtx.beginPath();
+      for (let x = 0; x <= w; x += 50) { ecgCtx.moveTo(x, 0); ecgCtx.lineTo(x, h); }
+      for (let y = 0; y <= h; y += 50) { ecgCtx.moveTo(0, y); ecgCtx.lineTo(w, y); }
+      ecgCtx.stroke();
+
+      // Real bedside monitor sweep: NO dot marker, crisp 2x smooth trace + tiny blank gap ONLY to the right of sweep tip
+      const color = rhythms[curRhythm].color;
+      const timeScale = 125;
+      const cursorX = ((ecgScroll * timeScale) % w + w) % w;
+      const gapR = 6;
+
+      ecgCtx.strokeStyle = color;
+      ecgCtx.lineWidth = 2.3;
+      ecgCtx.lineJoin = "round";
+      ecgCtx.lineCap = "round";
+
+      function isPvcAbnormal(t) {
+        const hz = Math.max(0.0, ecgBpm) / 60;
+        if (hz <= 0.001) return false;
+        const beatLen = 1 / hz;
+        const cycle = 4 * beatLen;
+        const mod = ((t % cycle) + cycle) % cycle;
+        const pvcStart = 2.62 * beatLen;
+        return mod >= pvcStart && mod < pvcStart + 0.56 * beatLen;
+      }
+
+      function traceSegment(xStart, xEnd) {
+        if (xEnd <= xStart) return;
+        if (curRhythm !== "pvc") {
+          ecgCtx.strokeStyle = color;
+          ecgCtx.beginPath();
+          let started = false;
+          for (let x = xStart; x <= xEnd; x += 0.5) {
+            const y = mid + ecgSample(curRhythm, x / timeScale) * amp;
+            if (!started) { ecgCtx.moveTo(x, y); started = true; }
+            else ecgCtx.lineTo(x, y);
+          }
+          const yEnd = mid + ecgSample(curRhythm, xEnd / timeScale) * amp;
+          ecgCtx.lineTo(xEnd, yEnd);
+          ecgCtx.stroke();
+          return;
+        }
+        // PVC: black (#0F172A) for normal beats, purple (#7C3AED) ONLY for abnormal premature beat
+        let curCol = isPvcAbnormal(xStart / timeScale) ? "#7C3AED" : "#0F172A";
+        ecgCtx.strokeStyle = curCol;
+        ecgCtx.beginPath();
+        let px = xStart;
+        let py = mid + ecgSample(curRhythm, px / timeScale) * amp;
+        ecgCtx.moveTo(px, py);
+        for (let x = xStart + 0.5; x <= xEnd; x += 0.5) {
+          const col = isPvcAbnormal(x / timeScale) ? "#7C3AED" : "#0F172A";
+          const y = mid + ecgSample(curRhythm, x / timeScale) * amp;
+          if (col !== curCol) {
+            ecgCtx.lineTo(x, y);
+            ecgCtx.stroke();
+            curCol = col;
+            ecgCtx.strokeStyle = curCol;
+            ecgCtx.beginPath();
+            ecgCtx.moveTo(x, y);
+          } else {
+            ecgCtx.lineTo(x, y);
+          }
+          px = x; py = y;
+        }
+        const yEnd = mid + ecgSample(curRhythm, xEnd / timeScale) * amp;
+        ecgCtx.lineTo(xEnd, yEnd);
+        ecgCtx.stroke();
+      }
+
+      // Draw up to cursorX cleanly, leave tiny blank erase gap ONLY on the right side (cursorX .. cursorX + gapR)
+      if (cursorX > 0) traceSegment(0, Math.min(w, cursorX));
+      const cutB = cursorX + gapR;
+      if (cutB < w) traceSegment(cutB, w);
+
+      ecgCtx.restore();
+    }
+    requestAnimationFrame(drawEcg);
+  }
+
+  subBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      subBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.getAttribute("data-subcat");
+      if (target === "arrhythmia") {
+        viewCirc.style.display = "none";
+        viewArr.classList.add("active");
+        ecgActive = true;
+        renderRhythmMeta();
+      } else {
+        viewArr.classList.remove("active");
+        viewCirc.style.display = "";
+        ecgActive = false;
+      }
+    });
+  });
+
+  document.querySelectorAll("#view-arrhythmia .rhythm-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#view-arrhythmia .rhythm-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curRhythm = btn.getAttribute("data-rhythm");
+      if (curRhythm !== "basics" && rhythms[curRhythm]) {
+        ecgBpm = rhythms[curRhythm].defaultBpm;
+      }
+      renderRhythmMeta();
+    });
+  });
+
+  const ecgMinus = document.getElementById("ecg-bpm-minus");
+  const ecgPlus  = document.getElementById("ecg-bpm-plus");
+  if (ecgMinus && ecgPlus) {
+    ecgMinus.addEventListener("click", () => {
+      ecgBpm = Math.max(0, ecgBpm - 10);
+      syncEcgBpmUI();
+    });
+    ecgPlus.addEventListener("click", () => {
+      ecgBpm = Math.min(200, ecgBpm + 10);
+      syncEcgBpmUI();
+    });
+  }
+
+  document.querySelectorAll(".ecg-speed-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ecg-speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ecgSpeed = parseFloat(btn.getAttribute("data-ecgspeed")) || 0.85;
+    });
+  });
+
+  // --- Interactive HR Calculation Basics SVG ---
+  let hrMode = "large"; // "large" | "small" | "strip"
+  let hrBoxes = 3;      // 1..6 large boxes (default 3 = 100 bpm)
+  const hrSvg = document.getElementById("ecg-basics-svg");
+  const hrSub = document.getElementById("hr-svg-sub");
+  const hrBoxRead = document.getElementById("hr-box-readout");
+  const hrBoxMinus = document.getElementById("hr-box-minus");
+  const hrBoxPlus = document.getElementById("hr-box-plus");
+
+  function beatPath(rx, baseY, boxPx) {
+    const s = Math.min(1, Math.max(0.62, boxPx / 50));
+    const pw = 13 * s;
+    return [
+      `L ${(rx - 44 * s).toFixed(1)} ${baseY}`,
+      `Q ${(rx - 32 * s).toFixed(1)} ${(baseY - 22 * s).toFixed(1)} ${(rx - 19 * s).toFixed(1)} ${baseY}`,
+      `L ${(rx - 11 * s).toFixed(1)} ${baseY}`,
+      `L ${(rx - 6 * s).toFixed(1)} ${(baseY + 9 * s).toFixed(1)}`,
+      `L ${rx.toFixed(1)} ${(baseY - 52 * s).toFixed(1)}`,
+      `L ${(rx + 7 * s).toFixed(1)} ${(baseY + 14 * s).toFixed(1)}`,
+      `L ${(rx + 12 * s).toFixed(1)} ${baseY}`,
+      `L ${(rx + 26 * s).toFixed(1)} ${baseY}`,
+      `Q ${(rx + 42 * s).toFixed(1)} ${(baseY - 30 * s).toFixed(1)} ${(rx + 56 * s).toFixed(1)} ${baseY}`
+    ].join(" ");
+  }
+
+  function renderBasicsSvg() {
+    if (!hrSvg) return;
+    const bpm = Math.round(300 / hrBoxes);
+    const smallCount = hrBoxes * 5;
+    if (hrBoxRead) {
+      hrBoxRead.textContent = hrMode === "small"
+        ? `작은 ${smallCount}칸 · ${bpm} bpm`
+        : hrMode === "strip"
+          ? `R파 ${Math.round(bpm / 10)}개 × 10 = ${Math.round(bpm / 10) * 10} bpm`
+          : `큰 ${hrBoxes}칸 · ${bpm} bpm`;
+    }
+    document.querySelectorAll("#hr-ref-strip .hr-ref-pill").forEach(p => {
+      p.classList.toggle("active", parseInt(p.getAttribute("data-hrbox"), 10) === hrBoxes);
+    });
+    document.querySelectorAll("#hr-formula-bar .hr-calc-card").forEach(c => {
+      c.classList.toggle("active", c.getAttribute("data-hrmode") === hrMode);
+    });
+
+    if (hrMode === "strip") {
+      if (hrSub) hrSub.textContent = "6초 스트립 (큰 30칸) · R파 개수를 세어 × 10";
+      const rCount = Math.max(3, Math.min(18, Math.round(bpm / 10)));
+      const W = 360, H = 156, baseY = 104;
+      const startX = 15, endX = 345; // 330px = 30 large boxes (11px each = 6 seconds!)
+      const span = endX - startX;
+      const rXs = [];
+      for (let i = 0; i < rCount; i++) {
+        rXs.push(startX + ((i + 0.5) / rCount) * span);
+      }
+      let stripGrid = `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
+      // Horizontal grid lines (large boxes 11px)
+      for (let y = 0; y <= H; y += 11) {
+        stripGrid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#FFE4E6" stroke-width="0.8"/>`;
+      }
+      // Vertical grid lines: 1 large box = 11px, bold border every 5 large boxes (= 1 second!)
+      for (let i = 0; i <= 30; i++) {
+        const x = startX + i * 11;
+        const is5 = i % 5 === 0;
+        stripGrid += `<line x1="${x}" y1="${is5 ? 28 : 30}" x2="${x}" y2="136" stroke="${is5 ? "#E11D48" : "#FDA4AF"}" stroke-width="${is5 ? 1.55 : 0.75}" opacity="${is5 ? 0.9 : 0.75}"/>`;
+      }
+      // Faint outer seconds ticks under the strip (0s..6s)
+      let secLabels = "";
+      for (let sIdx = 0; sIdx <= 6; sIdx++) {
+        const sx = startX + sIdx * 55;
+        secLabels += `<text x="${sx}" y="148" text-anchor="middle" font-size="8" font-weight="700" fill="#BE123C">${sIdx}초</text>`;
+      }
+      let d = `M 6 ${baseY}`;
+      rXs.forEach(rx => {
+        d += ` L ${(rx - 7).toFixed(1)} ${baseY} L ${(rx - 3).toFixed(1)} ${baseY + 7} L ${rx.toFixed(1)} ${baseY - 40} L ${(rx + 3.5).toFixed(1)} ${baseY + 10} L ${(rx + 7).toFixed(1)} ${baseY}`;
+      });
+      d += ` L 354 ${baseY}`;
+      const markers = rXs.map((rx, i) => `
+        <g class="hr-glow">
+          <line x1="${rx.toFixed(1)}" y1="40" x2="${rx.toFixed(1)}" y2="${baseY - 40}" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="2 2"/>
+          <circle cx="${rx.toFixed(1)}" cy="42" r="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+          <text x="${rx.toFixed(1)}" y="45.2" text-anchor="middle" font-size="8.5" font-weight="800" fill="#B45309">${i + 1}</text>
+        </g>
+      `).join("");
+      hrSvg.innerHTML = `
+        ${stripGrid}
+        <rect x="44" y="6" width="272" height="18" rx="5" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+        <text x="180" y="18.5" text-anchor="middle" font-size="10.2" font-weight="800" fill="#B45309">6초(큰 30칸) · R파 ${rCount}개 × 10 = ${rCount * 10} bpm</text>
+        <path d="${d}" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        ${markers}
+        <line x1="${startX}" y1="136" x2="${endX}" y2="136" stroke="#D97706" stroke-width="1.6"/>
+        ${secLabels}
+      `;
+      return;
+    }
+
+    // Regular grid view ("large" or "small")
+    if (hrSub) hrSub.textContent = "작은 1칸 0.04초 · 큰 1칸 0.2초 (큰 1칸 = 작은 5칸)";
+    const boxPx = hrBoxes >= 6 ? 40 : hrBoxes === 5 ? 45 : 50; // exact multiples of 5 -> exact integer smallPx!
+    const smallPx = boxPx / 5; // 10, 9, or 8 exact integer pixels
+    const baseY = 104;
+    const sWave = Math.min(1, Math.max(0.62, boxPx / 50));
+    const rPeakY = baseY - 52 * sWave;
+    const spanPx = hrBoxes * boxPx;
+    const r1 = Math.round(Math.max(66, (360 - spanPx) / 2));
+    const r2 = r1 + spanPx;
+
+    // Anchor grid Y so a horizontal small-grid line sits right at the R peak row!
+    const yRowTop = Math.round(rPeakY / smallPx) * smallPx;
+    const yOrigin = ((rPeakY - Math.floor(rPeakY / boxPx) * boxPx));
+    const gridOffsetY = ((yRowTop - Math.floor(yRowTop / boxPx) * boxPx) + boxPx) % boxPx;
+
+    // Build exact manual grid lines (EXACTLY 5 small boxes inside every 1 large box, zero pattern drift!)
+    let gridSvg = `<rect width="360" height="156" fill="#FFFFFF"/>`;
+    // Small vertical lines
+    for (let x = r1 - Math.ceil(r1 / smallPx) * smallPx; x <= 360; x += smallPx) {
+      const idx = Math.round((x - r1) / smallPx);
+      if (idx % 5 === 0) continue;
+      gridSvg += `<line x1="${x}" y1="0" x2="${x}" y2="156" stroke="#FFE4E6" stroke-width="0.75"/>`;
+    }
+    // Small horizontal lines
+    for (let y = gridOffsetY - Math.ceil(gridOffsetY / smallPx) * smallPx; y <= 156; y += smallPx) {
+      const idx = Math.round((y - gridOffsetY) / smallPx);
+      if (idx % 5 === 0) continue;
+      gridSvg += `<line x1="0" y1="${y}" x2="360" y2="${y}" stroke="#FFE4E6" stroke-width="0.75"/>`;
+    }
+    // Large vertical lines (every 5 small boxes EXACTLY)
+    for (let x = r1 - Math.ceil(r1 / boxPx) * boxPx; x <= 360; x += boxPx) {
+      gridSvg += `<line x1="${x}" y1="0" x2="${x}" y2="156" stroke="#FDA4AF" stroke-width="1.25"/>`;
+    }
+    // Large horizontal lines (every 5 small boxes EXACTLY)
+    for (let y = gridOffsetY - Math.ceil(gridOffsetY / boxPx) * boxPx; y <= 156; y += boxPx) {
+      gridSvg += `<line x1="0" y1="${y}" x2="360" y2="${y}" stroke="#FDA4AF" stroke-width="1.25"/>`;
+    }
+
+    // Glowing highlight between R1 and R2
+    let highlights = "";
+    if (hrMode === "large") {
+      for (let i = 0; i < hrBoxes; i++) {
+        const bx = r1 + i * boxPx;
+        const fill = i % 2 === 0 ? "rgba(16,185,129,0.20)" : "rgba(52,211,153,0.12)";
+        highlights += `
+          <rect class="hr-glow" x="${bx}" y="${yRowTop}" width="${boxPx}" height="${Math.min(boxPx * 2, 130 - yRowTop)}" fill="${fill}" style="animation-delay:${(i * 0.14).toFixed(2)}s"/>
+          <line class="hr-glow" x1="${bx}" y1="${yRowTop}" x2="${bx}" y2="130" stroke="#10B981" stroke-width="2" style="animation-delay:${(i * 0.14).toFixed(2)}s"/>
+          <circle cx="${bx + boxPx / 2}" cy="141" r="8.5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
+          <text x="${bx + boxPx / 2}" y="144.3" text-anchor="middle" font-size="9.5" font-weight="800" fill="#047857">${i + 1}</text>
+        `;
+      }
+      highlights += `<line class="hr-glow" x1="${r2}" y1="${yRowTop}" x2="${r2}" y2="130" stroke="#10B981" stroke-width="2"/>`;
+    } else {
+      // small boxes highlight + crisp outlined square box around EVERY small box RIGHT ON THE R-PEAK ROW!
+      highlights += `<rect class="hr-glow" x="${r1}" y="${yRowTop}" width="${spanPx}" height="${130 - yRowTop}" fill="rgba(56,189,248,0.10)"/>`;
+      for (let i = 0; i < smallCount; i++) {
+        const sx = r1 + i * smallPx;
+        const fillTop = i % 2 === 0 ? "rgba(56,189,248,0.34)" : "rgba(125,211,252,0.20)";
+        highlights += `<rect class="hr-glow" x="${sx}" y="${yRowTop}" width="${smallPx}" height="${smallPx}" fill="${fillTop}" stroke="#0284C7" stroke-width="1.2"/>`;
+      }
+      for (let i = 0; i <= smallCount; i++) {
+        const sx = r1 + i * smallPx;
+        const major = i % 5 === 0;
+        highlights += `<line class="hr-glow" x1="${sx}" y1="${major ? yRowTop : yRowTop + smallPx}" x2="${sx}" y2="132" stroke="${major ? "#0284C7" : "#38BDF8"}" stroke-width="${major ? 1.8 : 0.95}" opacity="${major ? 1 : 0.7}"/>`;
+      }
+      highlights += `
+        <rect x="${(r1 + r2) / 2 - 44}" y="135" width="88" height="16" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+        <text x="${(r1 + r2) / 2}" y="146.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">작은 ${smallCount}칸</text>
+      `;
+    }
+
+    const accent = hrMode === "large" ? "#059669" : "#0284C7";
+    const accentDark = hrMode === "large" ? "#047857" : "#0369A1";
+    const formulaText = hrMode === "large"
+      ? `R-R 큰 ${hrBoxes}칸 · 300 ÷ ${hrBoxes} = ${bpm} bpm`
+      : `R-R 작은 ${smallCount}칸 · 1500 ÷ ${smallCount} = ${bpm} bpm`;
+
+    const waveD = `M 6 ${baseY} ${beatPath(r1, baseY, boxPx)} ${beatPath(r2, baseY, boxPx)} L 354 ${baseY}`;
+
+    hrSvg.innerHTML = `
+      ${gridSvg}
+      ${highlights}
+      <rect x="64" y="6" width="232" height="17" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="${accent}" stroke-width="1"/>
+      <text x="180" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="${accentDark}">${formulaText}</text>
+      <line x1="${r1}" y1="29" x2="${r2}" y2="29" stroke="${accent}" stroke-width="2.1"/>
+      <polygon points="${r1},29 ${r1 + 7},25.5 ${r1 + 7},32.5" fill="${accent}"/>
+      <polygon points="${r2},29 ${r2 - 7},25.5 ${r2 - 7},32.5" fill="${accent}"/>
+      <path d="${waveD}" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-weight="800" text-anchor="middle">
+        <rect x="${r1 - 7}" y="${Math.max(32, rPeakY - 17)}" width="14" height="13" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+        <text x="${r1}" y="${Math.max(42, rPeakY - 7)}" font-size="10.5" fill="#B91C1C">R</text>
+        <rect x="${r2 - 7}" y="${Math.max(32, rPeakY - 17)}" width="14" height="13" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+        <text x="${r2}" y="${Math.max(42, rPeakY - 7)}" font-size="10.5" fill="#B91C1C">R</text>
+      </g>
+    `;
+  }
+
+  document.querySelectorAll("#hr-formula-bar .hr-calc-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      hrMode = btn.getAttribute("data-hrmode") || "large";
+      renderBasicsSvg();
+    });
+  });
+  document.querySelectorAll("#hr-ref-strip .hr-ref-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      hrBoxes = parseInt(btn.getAttribute("data-hrbox"), 10) || 3;
+      renderBasicsSvg();
+    });
+  });
+  if (hrBoxMinus) {
+    hrBoxMinus.addEventListener("click", () => {
+      hrBoxes = Math.max(1, hrBoxes - 1);
+      renderBasicsSvg();
+    });
+  }
+  if (hrBoxPlus) {
+    hrBoxPlus.addEventListener("click", () => {
+      hrBoxes = Math.min(6, hrBoxes + 1);
+      renderBasicsSvg();
+    });
+  }
+  renderBasicsSvg();
+
+  // --- Basics Toggle: 정상 심전도 파형 vs 심박수 계산 ---
+  const bPanelWave = document.getElementById("basics-panel-wave");
+  const bPanelHr = document.getElementById("basics-panel-hr");
+  const bModeBtns = document.querySelectorAll("#basics-mode-bar [data-bmode]");
+  bModeBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const m = btn.getAttribute("data-bmode");
+      bModeBtns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.style.opacity = active ? "1" : "0.62";
+      });
+      if (bPanelWave) bPanelWave.style.display = m === "wave" ? "flex" : "none";
+      if (bPanelHr) bPanelHr.style.display = m === "hr" ? "flex" : "none";
+      if (m === "hr") renderBasicsSvg();
+    });
+  });
+  const initHrBtn = document.getElementById("bmode-hr");
+  if (initHrBtn) initHrBtn.style.opacity = "0.62";
+
+  if (ecgTip) {
+    ecgTip.addEventListener("click", (e) => {
+      const closeBtn = e.target.closest("[data-ecgpop-close]");
+      if (closeBtn) {
+        const key = closeBtn.getAttribute("data-ecgpop-close");
+        const box = document.getElementById("ecg-pop-" + key);
+        const trig = ecgTip.querySelector(`[data-ecgpop="${key}"]`);
+        if (box) box.style.display = "none";
+        if (trig) {
+          trig.setAttribute("aria-expanded", "false");
+          trig.innerHTML = trig.innerHTML.replace("▴", "▾");
+        }
+        return;
+      }
+      const btn = e.target.closest("[data-ecgpop]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-ecgpop");
+      const target = document.getElementById("ecg-pop-" + key);
+      if (!target) return;
+      const wasOpen = target.style.display === "block";
+      ecgTip.querySelectorAll(".ecg-speech-bubble").forEach(el => { el.style.display = "none"; });
+      ecgTip.querySelectorAll("[data-ecgpop]").forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        b.innerHTML = b.innerHTML.replace("▴", "▾");
+      });
+      if (!wasOpen) {
+        target.style.display = "block";
+        btn.setAttribute("aria-expanded", "true");
+        btn.innerHTML = btn.innerHTML.replace("▾", "▴");
+      }
+    });
+  }
+
+  renderRhythmMeta();
+  requestAnimationFrame(drawEcg);
+
+  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질) ---
+  const catBtns = document.querySelectorAll(".cat-btn");
+  const heartSubBar = document.getElementById("heart-subcat-bar");
+  const viewAbe = document.getElementById("view-abe");
+
+  catBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      catBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.getAttribute("data-cat");
+      if (cat === "abe") {
+        heartSubBar.style.display = "none";
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        ecgActive = false;
+        viewAbe.classList.add("active");
+      } else {
+        viewAbe.classList.remove("active");
+        heartSubBar.style.display = "";
+        const activeSub = heartSubBar.querySelector(".subcat-btn.active");
+        if (activeSub && activeSub.getAttribute("data-subcat") === "arrhythmia") {
+          viewArr.classList.add("active");
+          viewCirc.style.display = "none";
+          ecgActive = true;
+        } else {
+          viewArr.classList.remove("active");
+          viewCirc.style.display = "";
+          ecgActive = false;
+        }
+      }
+    });
+  });
+
+  // --- Acid-Base & Electrolyte Sub-tabs + ABG Simulator ---
+  const abeSubBtns = document.querySelectorAll("[data-abesub]");
+  const abgPanel   = document.getElementById("abe-abg-panel");
+  const elytePanel = document.getElementById("abe-elyte-panel");
+
+  abeSubBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      abeSubBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const sub = btn.getAttribute("data-abesub");
+      if (sub === "elyte") {
+        abgPanel.style.display = "none";
+        elytePanel.style.display = "flex";
+      } else {
+        elytePanel.style.display = "none";
+        abgPanel.style.display = "flex";
+      }
+    });
+  });
+
+  const abgData = {
+    resp_acid: {
+      title: "호흡성 산증",
+      rome: "Opposite · CO₂ ↑ → 산성",
+      romeCls: "shock",
+      ph: [20, "↓ 감소", "#FCA5A5"],
+      co2: [80, "↑ 증가", "#FCA5A5"],
+      hco3: [50, "정상", "#6EE7B7"],
+      summary: "CO₂(산성 가스)가 몸 밖으로 잘 안 빠져나가서 혈액이 산성으로 기우는 상태예요.",
+      facts: [
+        ["대표 원인", "COPD, 천식 발작, 호흡 억제(마약성 진통제)"],
+        ["신장 보상", "HCO₃⁻ 재흡수 증가 (천천히 며칠 걸림)"],
+        ["핵심 증상", "두통, 기면, 졸림, 혼동, 호흡 저하"],
+        ["우선 간호", "환기 촉진 · 기도 유지 · 반좌위"]
+      ]
+    },
+    resp_alk: {
+      title: "호흡성 알칼리증",
+      rome: "Opposite · CO₂ ↓ → 알칼리",
+      romeCls: "warn",
+      ph: [80, "↑ 증가", "#7DD3FC"],
+      co2: [20, "↓ 감소", "#7DD3FC"],
+      hco3: [50, "정상", "#6EE7B7"],
+      summary: "숨을 너무 빨리/깊게 내쉬어서 CO₂를 지나치게 날려 버려 혈액이 알칼리성이 된 상태예요.",
+      facts: [
+        ["대표 원인", "과호흡 증후군(불안·공황), 통증, 고열"],
+        ["신장 보상", "HCO₃⁻ 배설 증가"],
+        ["핵심 증상", "손발 저림, 입 주위 감각 이상, 어지러움"],
+        ["우선 간호", "천천히 호흡 유도 · 안정시키기"]
+      ]
+    },
+    met_acid: {
+      title: "대사성 산증",
+      rome: "Equal · HCO₃⁻ ↓ → 산성",
+      romeCls: "shock",
+      ph: [20, "↓ 감소", "#FCA5A5"],
+      co2: [50, "정상", "#6EE7B7"],
+      hco3: [20, "↓ 감소", "#FCA5A5"],
+      summary: "산이 너무 많이 쌓이거나(DKA·신부전) 염기(HCO₃⁻)가 빠져나가서(설사) 혈액이 산성이 된 상태예요.",
+      facts: [
+        ["대표 원인", "설사(↓HCO₃⁻), DKA(케톤), 신부전, 쇼크(젖산)"],
+        ["호흡 보상", "쿠스마울 호흡 (깊고 빠르게 CO₂ 배출)"],
+        ["동반 전해질", "고칼륨혈증 (H⁺가 세포 안으로, K⁺는 밖으로)"],
+        ["우선 치료", "원인 교정 · 필요 시 NaHCO₃ 투여"]
+      ]
+    },
+    met_alk: {
+      title: "대사성 알칼리증",
+      rome: "Equal · HCO₃⁻ ↑ → 알칼리",
+      romeCls: "warn",
+      ph: [80, "↑ 증가", "#7DD3FC"],
+      co2: [50, "정상", "#6EE7B7"],
+      hco3: [80, "↑ 증가", "#7DD3FC"],
+      summary: "위산(H⁺)을 많이 잃거나(구토·비위관 흡인) 염기가 늘어나 혈액이 알칼리성이 된 상태예요.",
+      facts: [
+        ["대표 원인", "심한 구토, 비위관(L-tube) 흡인, 이뇨제"],
+        ["호흡 보상", "얕고 느린 호흡 (CO₂ 보존)"],
+        ["동반 전해질", "저칼륨혈증 (H⁺와 K⁺ 함께 손실)"],
+        ["우선 치료", "생리식염수 · K⁺ 보충 · 구토 조절"]
+      ]
+    }
+  };
+
+  function renderAbg(key) {
+    const d = abgData[key];
+    if (!d) return;
+    document.getElementById("abg-title").textContent = d.title;
+    const badge = document.getElementById("abg-rome");
+    badge.textContent = d.rome;
+    badge.className = "ecg-badge " + d.romeCls;
+
+    const setRow = (idMk, idSt, arr) => {
+      const mk = document.getElementById(idMk);
+      const st = document.getElementById(idSt);
+      mk.style.left = arr[0] + "%";
+      mk.style.background = arr[2];
+      st.textContent = arr[1];
+      st.style.color = arr[2];
+    };
+    setRow("mk-ph", "st-ph", d.ph);
+    setRow("mk-co2", "st-co2", d.co2);
+    setRow("mk-hco3", "st-hco3", d.hco3);
+
+    document.getElementById("abg-summary").textContent = d.summary;
+    document.getElementById("abg-facts").innerHTML = d.facts.map(([k, v]) =>
+      `<div class="ecg-fact"><div class="ecg-fact-label">${k}</div><div class="ecg-fact-val">${v}</div></div>`
+    ).join("");
+  }
+
+  document.querySelectorAll("#view-abe [data-abg]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#view-abe [data-abg]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAbg(btn.getAttribute("data-abg"));
+    });
+  });
+  renderAbg("resp_acid");
+
+  // --- Subject Switch (성인간호학 <-> 정신간호학) ---
+  const subjAdult = document.getElementById("subject-adult");
+  const subjPsych = document.getElementById("subject-psych");
+  document.querySelectorAll(".subject-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".subject-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (btn.getAttribute("data-subject") === "psych") {
+        subjAdult.style.display = "none";
+        subjPsych.style.display = "flex";
+        ecgActive = false;
+      } else {
+        subjPsych.style.display = "none";
+        subjAdult.style.display = "flex";
+        if (viewArr.classList.contains("active")) ecgActive = true;
+      }
+    });
+  });
+
+  // --- 방어기전 15종 (영어 표기 없음, 예시 눌러서 펼치기) ---
+  const defenseItems = [
+    {
+      name: "억제",
+      lines: [
+        "의식적으로 잊으려고 노력하는 방어기제",
+        "유일하게 의식적으로 사용됨(다른 방어기제들은 무의식적인 방어기제)"
+      ],
+      example: "화가 났을 때 참으려 노력함"
+    },
+    {
+      name: "승화",
+      lines: [
+        "본능적 욕구나 참기 어려운 충동 에너지를 사회적으로 용납할 수 있는 형태로 바꾸어 사용하는 가장 건전하고 건설적인 방어기제"
+      ],
+      example: "폭력적 공격 충동의 승화 - 권투선수"
+    },
+    {
+      name: "동일시",
+      lines: [
+        "타인의 바람직한 태도와 행동을 닮아 가는 것"
+      ],
+      example: "연예인의 행동을 따라하는 청소년, 엄마의 화장을 따라하는 여자 아이"
+    },
+    {
+      name: "함입",
+      lines: [
+        "외부의 대상을 자기 나름대로 느끼고 생각하여, 자기의 자아 속에 받아들이는 것, 외부 대상에게 주었던 사랑이나 증오가 자기 내면 세계 속의 대상으로 자리 잡게 함, ‘자기’와 ‘자기 아닌 것’을 구분하는 시기에 발생하는 원시적 동일화의 형태"
+      ],
+      example: "모두 내 탓이야"
+    },
+    {
+      name: "퇴행",
+      lines: [
+        "좌절을 심하게 당했을 때 또는 아주 심한 스트레스를 받았을 때 초기 발달 수준으로 후퇴하는 현상"
+      ],
+      example: "동생이 태어나자 대소변을 잘 가리던 4살짜리 아이가 오줌을 싸는 것"
+    },
+    {
+      name: "투사",
+      lines: [
+        "자신의 특성들을 외부 세계의 다른 사람이나 사물 탓으로 돌리는 것"
+      ],
+      example: "교사 자신이 학급에서 아이들을 좋아하지 않는다는 것을 인정하기 싫기 때문에, 그 대신 아이들이 자신을 좋아하지 않는다고 말하는 것"
+    },
+    {
+      name: "부정",
+      lines: [
+        "현실의 불쾌한 측면들에 직면하지 않고자 불안 유발 자극들을 지각하지 않으려는 것"
+      ],
+      example: "학업성취도가 낮은 아동들은 “일이 잘 진행되고 있어요. 나의 성적은 이번에 더 오를 거예요”"
+    },
+    {
+      name: "억압",
+      lines: [
+        "불안에 대한 일차적 방어기제, 가장 많이 사용하는 방어기제",
+        "의식 중의 위험한 기억, 갈등, 생각, 또는 지각을 억지로 무의식 속으로 들어가도록 하여 억눌려진 요인이 다시 나오지 못하도록 규제하는 것"
+      ],
+      example: "어린 시절 따돌림 당한 사실을 기억하지 못함"
+    },
+    {
+      name: "반동형성",
+      lines: [
+        "겉으로 나타나는 태도나 언행이 마음속의 생각이나 욕구와는 정반대인 경우의 방어기제"
+      ],
+      example: "좋아하는 친구를 오히려 괴롭힘, 미운 상대일수록 오히려 잘 대함"
+    },
+    {
+      name: "취소",
+      lines: [
+        "자신의 욕구와 행동(상상 속의 행동 포함)으로 인하여 타인에게 피해를 주었다고 느낄 때 그 피해적 행동을 중지하고 원상 복구시키려는 일종의 속죄 행위"
+      ],
+      example: "부인을 때린 남편이 꽃을 사다 주는 것"
+    },
+    {
+      name: "전치",
+      lines: [
+        "의식적으로 불특정 대상에게 주었던 것인데 자기의 감정을 주어도 덜 위험한 대상에게로 옮김"
+      ],
+      example: "언니를 미워하는 동생이 언니의 공책을 찢어버리는 행위"
+    },
+    {
+      name: "격리",
+      lines: [
+        "과거의 고통스러운 사실은 기억하지만, 그 사실과 관련되었던 감정을 의식에서 격리함, 무의식 속으로 감정을 억압하여 의식적으로는 느끼지 못하는 것",
+        "강박장애에서 흔히 볼 수 있음"
+      ],
+      example: "사랑하는 사람의 죽음을 감정 없이 얘기하는 것"
+    },
+    {
+      name: "합리화",
+      lines: [
+        "자기보호와 체면 유지를 위해서 우리가 가장 많이 사용하는 방어기제",
+        "인식하지 못하고 있는 어떤 동기에서 나온 자신의 행동을, 나름대로의 이론체계를 들어 설명하는 것"
+      ],
+      example: "친구가 “살이 좀 찐 것 같네”라고 말할 때 “옷 때문에 쪄 보이는 거야”라고 말함"
+    },
+    {
+      name: "주지화",
+      lines: [
+        "상당히 궤변적인 것으로 느낌보다는 사고로 정서적 불편을 제거하려는 것"
+      ],
+      example: "자신을 괴롭히는 사람이 있을 때 모든 상황과 자료를 수집하여 그 원인을 분석함"
+    },
+    {
+      name: "보상",
+      lines: [
+        "실제적인 것이든 상상의 것이든 간에 자신의 성격, 외모, 지능 등의 결함을 보완하기 위해서 취하게 되는 무의식적인 노력"
+      ],
+      example: "작은 고추가 맵다"
+    }
+  ];
+
+  const defenseListEl = document.getElementById("psych-defense-list");
+  if (defenseListEl) {
+    defenseListEl.innerHTML = defenseItems.map((item, idx) => `
+      <div style="padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:14.5px;font-weight:800;color:#FCA5A5;">${idx + 1}. ${item.name}</div>
+        <div style="font-size:13px;color:var(--ink);line-height:1.5;display:flex;flex-direction:column;gap:3px;">
+          ${item.lines.map(l => `<div>· ${l}</div>`).join("")}
+        </div>
+        <button type="button" class="defense-ex-toggle" data-ex-idx="${idx}" aria-expanded="false"
+          style="align-self:flex-start;margin-top:2px;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:#CBD5E1;font-family:inherit;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;min-height:32px;">
+          예시 보기 ▾
+        </button>
+        <div id="defense-ex-${idx}" style="display:none;margin-top:2px;padding:8px 10px;border-radius:9px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);font-size:12.5px;color:#E0F2FE;line-height:1.45;">
+          <b>예</b> ${item.example}
+        </div>
+      </div>
+    `).join("");
+
+    defenseListEl.querySelectorAll(".defense-ex-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.getAttribute("data-ex-idx");
+        const box = document.getElementById("defense-ex-" + i);
+        if (!box) return;
+        const open = box.style.display === "block";
+        box.style.display = open ? "none" : "block";
+        btn.setAttribute("aria-expanded", String(!open));
+        btn.textContent = open ? "예시 보기 ▾" : "예시 숨기기 ▴";
+      });
+    });
+  }
+
+  // --- 정신간호학 2단계·3단계 틀 전환 ---
+  const psychCatBtns = document.querySelectorAll("#psych-cat-bar .cat-btn");
+  const psychViews = document.querySelectorAll("#subject-psych .psych-view");
+  psychCatBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      psychCatBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-psychcat");
+      psychViews.forEach(v => { v.style.display = "none"; });
+      const target = document.getElementById("psych-view-" + key);
+      if (target) target.style.display = "flex";
+    });
+  });
+
+  const disorderMeta = {
+    schizo: {
+      title: "조현병",
+      symptom: "양성 증상(망상·환각) / 음성 증상(무의욕·정서둔마) 채워 넣을 자리",
+      med: "항정신병 약물(정형·비정형, EPS·NMS) 채워 넣을 자리",
+      care: "환각·망상 대응 및 안전 중재 채워 넣을 자리"
+    },
+    mood: {
+      title: "기분장애 (우울·양극성)",
+      symptom: "주요우울삽화 · 조증/경조증 특징 채워 넣을 자리",
+      med: "항우울제(SSRI·TCA·MAOI) · 기분안정제(리튬) 채워 넣을 자리",
+      care: "자살 위험 사정 · 활동/수면 조절 중재 채워 넣을 자리"
+    },
+    anxiety: {
+      title: "불안 · 강박",
+      symptom: "범불안 · 공황 · 공포 · 강박 · PTSD 채워 넣을 자리",
+      med: "벤조디아제핀 · SSRI · 부스피론 채워 넣을 자리",
+      care: "불안 수준별 간호중재 · 강박행동 대응 채워 넣을 자리"
+    },
+    delirium: {
+      title: "섬망 · 치매",
+      symptom: "급성/가역(섬망) vs 만성/진행(치매) 비교 채워 넣을 자리",
+      med: "콜린에스터라제 억제제 등 채워 넣을 자리",
+      care: "환경 조절 · 지남력 유지 · 안전 중재 채워 넣을 자리"
+    },
+    substance: {
+      title: "물질사용장애",
+      symptom: "알코올 금단(진전섬망) · 중독 증상 채워 넣을 자리",
+      med: "티아민 · 벤조디아제핀 · 디설피람 등 채워 넣을 자리",
+      care: "금단 모니터링 · 안전 및 재활 중재 채워 넣을 자리"
+    },
+    personality: {
+      title: "인격장애",
+      symptom: "A군 · B군(경계선·반사회) · C군 특징 채워 넣을 자리",
+      med: "증상 조절용 약물 정리할 자리",
+      care: "경계 설정 · 일관성 유지 중재 채워 넣을 자리"
+    }
+  };
+  const disorderBtns = document.querySelectorAll("#psych-disorder-bar .subcat-btn");
+  const dTitle = document.getElementById("psych-disorder-title");
+  const dSym = document.getElementById("psych-disorder-symptom");
+  const dMed = document.getElementById("psych-disorder-med");
+  const dCare = document.getElementById("psych-disorder-care");
+  disorderBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      disorderBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const meta = disorderMeta[btn.getAttribute("data-disorder")];
+      if (!meta) return;
+      dTitle.textContent = meta.title;
+      dSym.textContent = meta.symptom;
+      dMed.textContent = meta.med;
+      dCare.textContent = meta.care;
+    });
+  });
+
+  renderPanel();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
