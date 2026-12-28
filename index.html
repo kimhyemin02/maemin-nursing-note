@@ -3805,10 +3805,13 @@
     const compOn = comp !== "none";
 
     // Hidden anatomical motion paths (stroke="none" fill="none" so paths stay invisible!)
+    // Left half uses translate(-62,-16) scale(1.12) clipped at x=496 so stomach->duodenum fills nicely!
     const pathDefs = `
       <defs>
-        <path id="p-airway-out" d="M 340 342 C 334 300 310 268 300 226 C 294 188 302 156 322 146 L 386 144 C 414 140 442 126 476 112" fill="none" stroke="none"/>
-        <path id="p-vomit-out" d="M 346 436 C 314 422 296 382 292 328 C 288 264 290 212 304 166 C 310 150 326 146 384 144 C 414 140 442 130 474 122" fill="none" stroke="none"/>
+        <clipPath id="abg-left-clip"><rect x="0" y="0" width="496" height="562"/></clipPath>
+        <clipPath id="abg-right-clip"><rect x="496" y="0" width="504" height="562"/></clipPath>
+        <path id="p-airway-out" d="M 319 367 C 312 320 286 284 274 237 C 268 195 278 159 298 148 L 370 145 C 402 140 434 126 472 110" fill="none" stroke="none"/>
+        <path id="p-vomit-out" d="M 326 472 C 290 456 270 412 265 351 C 260 280 264 222 280 170 C 288 152 306 148 370 145 C 402 140 434 130 472 120" fill="none" stroke="none"/>
         <path id="p-kidney-out" d="M 638 268 C 668 272 682 296 683 340 L 683 438" fill="none" stroke="none"/>
         <path id="p-kidney-in" d="M 683 426 L 683 340 C 682 296 668 272 624 268" fill="none" stroke="none"/>
         <path id="p-colon-out" d="M 818 228 C 878 228 906 238 908 292 C 908 338 892 356 844 362 C 824 366 816 378 815 412 L 815 478" fill="none" stroke="none"/>
@@ -3838,13 +3841,13 @@
       // Many CO2 blood-cell beads trapped pulsing inside the large lung
       overlays += `
         <g class="abg-anim-trap">
-          <g transform="translate(330, 326)">${bead("CO₂", "#EF4444", "#FECACA", "#FFFFFF", 18, 11.5)}</g>
-          <g transform="translate(358, 358)">${bead("CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 17, 11)}</g>
-          <g transform="translate(324, 368)">${bead("CO₂", "#F87171", "#FFFFFF", "#0F172A", 16, 10.5)}</g>
-          <g transform="translate(352, 304)">${bead("CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 15, 9.8)}</g>
+          <g transform="translate(308, 349)">${bead("CO₂", "#EF4444", "#FECACA", "#FFFFFF", 18, 11.5)}</g>
+          <g transform="translate(339, 385)">${bead("CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 17, 11)}</g>
+          <g transform="translate(301, 396)">${bead("CO₂", "#F87171", "#FFFFFF", "#0F172A", 16, 10.5)}</g>
+          <g transform="translate(332, 324)">${bead("CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 15, 9.8)}</g>
         </g>
-        <rect x="372" y="88" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
-        <text x="420" y="109" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
+        <rect x="358" y="88" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
+        <text x="406" y="109" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
       `;
       if (compOn) {
         overlays += `
@@ -3917,13 +3920,13 @@
       if (compOn) {
         overlays += `
           <g class="abg-anim-trap">
-            <g transform="translate(340, 344)">${bead("CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 11)}</g>
+            <g transform="translate(319, 367)">${bead("CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 11)}</g>
           </g>
-          <rect x="20" y="488" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
-          <text x="138" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
+          <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
+          <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
         `;
       } else {
-        overlays += `<text x="138" y="510" text-anchor="middle" font-size="14.5" font-weight="700" fill="#94A3B8">폐: 보상 대기 중</text>`;
+        overlays += `<text x="138" y="534" text-anchor="middle" font-size="14.5" font-weight="700" fill="#94A3B8">폐: 보상 대기 중</text>`;
       }
     }
 
@@ -3934,9 +3937,15 @@
 
     svg.innerHTML = `
       ${pathDefs}
-      <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
-      <text x="244" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="${isResp ? badgeColor : "#CBD5E1"}">상반신 (폐 · 위장)</text>
-      <text x="748" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="${!isResp ? badgeColor : "#CBD5E1"}">하반신 (콩팥 · 소장·대장)</text>
+      <g clip-path="url(#abg-left-clip)">
+        <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" transform="translate(-62, -16) scale(1.12)" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+      <g clip-path="url(#abg-right-clip)">
+        <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+      <line x1="496" y1="22" x2="496" y2="540" stroke="rgba(148,163,184,0.3)" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="200" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${isResp ? badgeColor : "#CBD5E1"}">상반신 (폐 · 위장)</text>
+      <text x="748" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${!isResp ? badgeColor : "#CBD5E1"}">하반신 (콩팥 · 소장·대장)</text>
       ${overlays}
     `;
   }
