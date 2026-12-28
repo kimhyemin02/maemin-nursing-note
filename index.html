@@ -3825,7 +3825,7 @@
         <path id="p-vomit-out" d="M 236 464 C 204 448 186 408 182 356 C 178 292 182 238 196 194 C 204 178 220 174 276 172 C 322 166 382 152 466 138" fill="none" stroke="none"/>
         <path id="p-kidney-out" d="M 628 268 C 658 272 672 296 673 340 L 673 438" fill="none" stroke="none"/>
         <path id="p-kidney-in" d="M 673 426 L 673 340 C 672 296 658 272 614 268" fill="none" stroke="none"/>
-        <path id="p-colon-out" d="M 850 228 C 910 228 938 238 940 292 C 940 338 924 356 876 362 C 856 366 848 378 847 412 L 847 478" fill="none" stroke="none"/>
+        <path id="p-colon-out" d="M 756 358 L 756 232 C 756 208 768 198 792 198 L 912 198 C 930 198 938 210 938 232 L 938 326 C 938 352 922 362 894 364 L 866 368 C 848 372 844 388 844 416 L 844 474" fill="none" stroke="none"/>
       </defs>
     `;
 
@@ -3943,15 +3943,15 @@
         <text x="381" y="117" text-anchor="middle" font-size="15" font-weight="800" fill="#BAE6FD">과배출 ↑</text>
       `;
       if (compOn) {
-        // 3 sky-blue HCO3- beads appear gently in kidney -> descend down ureter ONE BY ONE & vanish -> regenerate all 3! (6.6s cycle)
-        const hcoCycle = 6.6;
+        // 3 sky-blue HCO3- beads appear gently in kidney -> descend down funnel/ureter ONE BY ONE & vanish -> regenerate! (faster 3.9s cycle)
+        const hcoCycle = 3.9;
         const hcoStarts = [
-          { x: 604, y: 228, wait: 1.2, end: 3.1 },
-          { x: 626, y: 266, wait: 2.6, end: 4.5 },
-          { x: 604, y: 304, wait: 4.0, end: 5.9 }
+          { x: 604, y: 228, wait: 0.65, end: 1.85 },
+          { x: 626, y: 266, wait: 1.50, end: 2.70 },
+          { x: 604, y: 304, wait: 2.35, end: 3.55 }
         ];
         const hcoExcreteSvg = hcoStarts.map(h => {
-          const tFadeIn = (0.8 / hcoCycle).toFixed(3);
+          const tFadeIn = (0.45 / hcoCycle).toFixed(3);
           const tWait = (h.wait / hcoCycle).toFixed(3);
           const tFunnel = ((h.wait + (h.end - h.wait) * 0.28) / hcoCycle).toFixed(3);
           const tBend = ((h.wait + (h.end - h.wait) * 0.52) / hcoCycle).toFixed(3);
@@ -3979,11 +3979,14 @@
     } else if (key === "met_acid") {
       badgeText = compOn ? "설사 HCO₃⁻↓ · 폐 쿠스마울 호흡!" : "H⁺ 축적 · 장으로 HCO₃⁻ 소실";
       badgeColor = "#FCA5A5";
+      // 8 evenly spaced HCO3- beads spawn smoothly in cecum -> glide around ENTIRE colon loop -> exit rectum!
+      const colonTrainSvg = [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
+        movingBead("p-colon-out", "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 5.6, (i * 0.7).toFixed(2), 14.5, 8.2)
+      ).join("");
       overlays += `
         ${staticBead(608, 268, "H⁺", "#EF4444", "#FECACA", "#FFFFFF", 16, 11.5, 0)}
         ${staticBead(628, 306, "H⁺", "#DC2626", "#FCA5A5", "#FFFFFF", 15, 11, 0.6)}
-        ${movingBead("p-colon-out", "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 2.6, 0, 17, 9.2)}
-        ${movingBead("p-colon-out", "HCO₃⁻", "#7DD3FC", "#FFFFFF", "#0F172A", 2.6, 1.3, 17, 9.2)}
+        ${colonTrainSvg}
         <rect x="768" y="488" width="194" height="36" rx="10" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
         <text x="865" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">설사: HCO₃⁻ 소실 ↓</text>
       `;
