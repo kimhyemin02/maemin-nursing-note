@@ -3805,18 +3805,14 @@
     const compOn = comp !== "none";
 
     // Hidden anatomical motion paths (stroke="none" fill="none" so paths stay invisible!)
-    // Left half uses translate(-112, 22) scale(1.04) clipped at x=496:
-    //   head below y=34 header, full stomach bottom visible, shifted far left with wide mouth exit room!
+    // abg-body.jpg is now ONE spotless pre-composed image (zero clipPath hacks, zero ghost edges, ONE center dashed line!).
     const pathDefs = `
       <defs>
-        <clipPath id="abg-left-clip"><rect x="0" y="0" width="496" height="562"/></clipPath>
-        <clipPath id="abg-kidney-clip"><rect x="496" y="0" width="210" height="562"/></clipPath>
-        <clipPath id="abg-colon-clip"><rect x="706" y="0" width="294" height="562"/></clipPath>
-        <path id="p-airway-out" d="M 242 378 C 235 332 211 299 200 257 C 194 218 203 184 222 174 L 289 172 C 334 166 390 148 466 128" fill="none" stroke="none"/>
-        <path id="p-vomit-out" d="M 248 475 C 215 458 197 418 192 363 C 187 297 191 241 205 194 C 213 178 230 174 289 172 C 334 166 390 152 466 138" fill="none" stroke="none"/>
-        <path id="p-kidney-out" d="M 638 268 C 668 272 682 296 683 340 L 683 438" fill="none" stroke="none"/>
-        <path id="p-kidney-in" d="M 683 426 L 683 340 C 682 296 668 272 624 268" fill="none" stroke="none"/>
-        <path id="p-colon-out" d="M 854 228 C 914 228 942 238 944 292 C 944 338 928 356 880 362 C 860 366 852 378 851 412 L 851 478" fill="none" stroke="none"/>
+        <path id="p-airway-out" d="M 230 370 C 223 324 200 294 190 254 C 184 216 193 184 212 174 L 276 172 C 322 166 382 148 466 128" fill="none" stroke="none"/>
+        <path id="p-vomit-out" d="M 236 464 C 204 448 186 408 182 356 C 178 292 182 238 196 194 C 204 178 220 174 276 172 C 322 166 382 152 466 138" fill="none" stroke="none"/>
+        <path id="p-kidney-out" d="M 628 268 C 658 272 672 296 673 340 L 673 438" fill="none" stroke="none"/>
+        <path id="p-kidney-in" d="M 673 426 L 673 340 C 672 296 658 272 614 268" fill="none" stroke="none"/>
+        <path id="p-colon-out" d="M 850 228 C 910 228 938 238 940 292 C 940 338 924 356 876 362 C 856 366 848 378 847 412 L 847 478" fill="none" stroke="none"/>
       </defs>
     `;
 
@@ -3843,13 +3839,13 @@
       // Many CO2 blood-cell beads trapped pulsing inside the large lung
       overlays += `
         <g class="abg-anim-trap">
-          <g transform="translate(232, 360)">${bead("CO₂", "#EF4444", "#FECACA", "#FFFFFF", 18, 11.5)}</g>
-          <g transform="translate(260, 394)">${bead("CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 17, 11)}</g>
-          <g transform="translate(226, 404)">${bead("CO₂", "#F87171", "#FFFFFF", "#0F172A", 16, 10.5)}</g>
-          <g transform="translate(254, 336)">${bead("CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 15, 9.8)}</g>
+          <g transform="translate(222, 352)">${bead("CO₂", "#EF4444", "#FECACA", "#FFFFFF", 18, 11.5)}</g>
+          <g transform="translate(250, 386)">${bead("CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 17, 11)}</g>
+          <g transform="translate(216, 396)">${bead("CO₂", "#F87171", "#FFFFFF", "#0F172A", 16, 10.5)}</g>
+          <g transform="translate(244, 328)">${bead("CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 15, 9.8)}</g>
         </g>
-        <rect x="330" y="110" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
-        <text x="378" y="131" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
+        <rect x="320" y="110" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
+        <text x="368" y="131" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
       `;
       if (compOn) {
         overlays += `
@@ -3922,7 +3918,7 @@
       if (compOn) {
         overlays += `
           <g class="abg-anim-trap">
-            <g transform="translate(242, 378)">${bead("CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 11)}</g>
+            <g transform="translate(230, 370)">${bead("CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 11)}</g>
           </g>
           <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
@@ -3939,15 +3935,7 @@
 
     svg.innerHTML = `
       ${pathDefs}
-      <g clip-path="url(#abg-left-clip)">
-        <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" transform="translate(-112, 22) scale(1.04)" preserveAspectRatio="xMidYMid meet"/>
-      </g>
-      <g clip-path="url(#abg-kidney-clip)">
-        <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
-      </g>
-      <g clip-path="url(#abg-colon-clip)">
-        <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" transform="translate(36, 0)" preserveAspectRatio="xMidYMid meet"/>
-      </g>
+      <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
       <text x="248" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${isResp ? badgeColor : "#CBD5E1"}">상반신 (폐 · 위장)</text>
       <text x="748" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${!isResp ? badgeColor : "#CBD5E1"}">하반신 (콩팥 · 소장·대장)</text>
       ${overlays}
