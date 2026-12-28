@@ -3934,9 +3934,9 @@
       badgeText = compOn ? "과호흡 CO₂↓ · 콩팥 HCO₃⁻ 배출!" : "입·코로 CO₂ 과배출 (과호흡)";
       badgeColor = "#7DD3FC";
       overlays += `
-        ${movingBead("p-airway-out", "CO₂", "#38BDF8", "#E0F2FE", "#0F172A", 1.8, 0, 17, 11)}
-        ${movingBead("p-airway-out", "CO₂", "#0EA5E9", "#BAE6FD", "#FFFFFF", 1.8, 0.6, 17, 11)}
-        ${movingBead("p-airway-out", "CO₂", "#7DD3FC", "#FFFFFF", "#0F172A", 1.8, 1.2, 16, 10.5)}
+        ${movingBead("p-airway-out", "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 1.8, 0, 17, 11)}
+        ${movingBead("p-airway-out", "CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 1.8, 0.6, 17, 11)}
+        ${movingBead("p-airway-out", "CO₂", "#F87171", "#FFFFFF", "#0F172A", 1.8, 1.2, 16, 10.5)}
         <rect x="326" y="96" width="110" height="32" rx="10" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
         <text x="381" y="117" text-anchor="middle" font-size="15" font-weight="800" fill="#BAE6FD">과배출 ↑</text>
       `;
@@ -3985,8 +3985,8 @@
       `;
       if (compOn) {
         overlays += `
-          ${movingBead("p-airway-out", "CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 1.7, 0, 17, 11)}
-          ${movingBead("p-airway-out", "CO₂", "#FDE68A", "#FFFFFF", "#0F172A", 1.7, 0.85, 16, 10.5)}
+          ${movingBead("p-airway-out", "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 1.7, 0, 17, 11)}
+          ${movingBead("p-airway-out", "CO₂", "#F87171", "#FFFFFF", "#0F172A", 1.7, 0.85, 16, 10.5)}
           <rect x="20" y="488" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 쿠스마울 호흡 ↑</text>
         `;
@@ -4005,7 +4005,7 @@
       `;
       if (compOn) {
         overlays += `
-          ${staticBead(232, 364, "CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 10.6, 0)}
+          ${staticBead(232, 364, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 17, 10.6, 0)}
           <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
         `;
