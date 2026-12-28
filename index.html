@@ -3941,11 +3941,35 @@
         <text x="381" y="117" text-anchor="middle" font-size="15" font-weight="800" fill="#BAE6FD">과배출 ↑</text>
       `;
       if (compOn) {
+        // 3 sky-blue HCO3- beads appear gently in kidney -> descend down ureter ONE BY ONE & vanish -> regenerate all 3! (6.6s cycle)
+        const hcoCycle = 6.6;
+        const hcoStarts = [
+          { x: 604, y: 228, wait: 1.2, end: 3.1 },
+          { x: 626, y: 266, wait: 2.6, end: 4.5 },
+          { x: 604, y: 304, wait: 4.0, end: 5.9 }
+        ];
+        const hcoExcreteSvg = hcoStarts.map(h => {
+          const tFadeIn = (0.8 / hcoCycle).toFixed(3);
+          const tWait = (h.wait / hcoCycle).toFixed(3);
+          const tMid = (((h.wait + h.end) / 2) / hcoCycle).toFixed(3);
+          const tEnd = (h.end / hcoCycle).toFixed(3);
+          const tDis = ((h.end + 0.05) / hcoCycle).toFixed(3);
+          return `
+            <g>
+              ${bead("HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 16.5, 9.0)}
+              <animateTransform attributeName="transform" type="translate"
+                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};673,340;673,428;${h.x},${h.y}"
+                keyTimes="0;${tFadeIn};${tWait};${tMid};${tEnd};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
+              <animate attributeName="opacity"
+                values="0;1;1;1;0;0"
+                keyTimes="0;${tFadeIn};${tWait};${tMid};${tDis};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
+            </g>
+          `;
+        }).join("");
         overlays += `
-          ${movingBead("p-kidney-out", "HCO₃⁻", "#FBBF24", "#FEF3C7", "#0F172A", 2.4, 0, 17, 9.2)}
-          ${movingBead("p-kidney-out", "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 2.4, 1.2, 17, 9.2)}
-          <rect x="546" y="454" width="212" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
-          <text x="652" y="477" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻ 소변 배출 ↓</text>
+          ${hcoExcreteSvg}
+          <rect x="536" y="454" width="232" height="36" rx="10" fill="rgba(56,189,248,0.20)" stroke="#38BDF8" stroke-width="2"/>
+          <text x="652" y="477" text-anchor="middle" font-size="15" font-weight="800" fill="#BAE6FD">콩팥 : HCO₃⁻ 소변 배출</text>
         `;
       }
     } else if (key === "met_acid") {
