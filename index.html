@@ -4010,7 +4010,10 @@
       `;
       if (compOn) {
         overlays += `
-          ${staticBead(232, 364, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 17, 10.6, 0)}
+          ${staticBead(222, 340, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 16, 10.2, 0)}
+          ${staticBead(248, 366, "CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 16, 10.2, 0.5)}
+          ${staticBead(224, 394, "CO₂", "#F87171", "#FFFFFF", "#0F172A", 15, 9.8, 1.0)}
+          ${movingBead("p-airway-out", "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 4.0, 0, 14.5, 9.4)}
           <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
         `;
