@@ -1069,7 +1069,106 @@
     border-radius: 999px;
     background: rgba(148, 163, 184, 0.22);
     overflow: visible;
+    margin-bottom: 14px;
   }
+  .abg-ticks {
+    position: relative;
+    height: 12px;
+    margin-top: -11px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #6EE7B7;
+    font-variant-numeric: tabular-nums;
+  }
+  .abg-ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .abg-mid-line {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: 50%;
+    width: 1.5px;
+    background: rgba(255, 255, 255, 0.55);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .abg-comp-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .abg-comp-btn {
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.65);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .abg-comp-btn.active {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: #34D399;
+    color: #ECFDF5;
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25);
+  }
+  .abg-model-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.78));
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @keyframes abgOutRight {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(34px, -6px); opacity: 0; }
+  }
+  @keyframes abgOutUp {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(20px, -22px); opacity: 0; }
+  }
+  @keyframes abgDownOut {
+    0% { transform: translate(0, 0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translate(0, 26px); opacity: 0; }
+  }
+  @keyframes abgTrapPulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.16); opacity: 1; }
+  }
+  @keyframes abgLungFast {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+  }
+  @keyframes abgLungSlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  @keyframes abgKidneyGlow {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.35)); }
+    50% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95)); }
+  }
+  .abg-anim-out-r { animation: abgOutRight 1.3s linear infinite; }
+  .abg-anim-out-r2 { animation: abgOutRight 1.3s linear infinite 0.45s; }
+  .abg-anim-out-r3 { animation: abgOutRight 1.3s linear infinite 0.9s; }
+  .abg-anim-out-up { animation: abgOutUp 1.5s linear infinite; }
+  .abg-anim-out-up2 { animation: abgOutUp 1.5s linear infinite 0.75s; }
+  .abg-anim-down { animation: abgDownOut 1.4s linear infinite; }
+  .abg-anim-down2 { animation: abgDownOut 1.4s linear infinite 0.7s; }
+  .abg-anim-trap { animation: abgTrapPulse 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .abg-lung-fast { animation: abgLungFast 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .abg-lung-slow { animation: abgLungSlow 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .abg-kidney-glow { animation: abgKidneyGlow 1.5s ease-in-out infinite; }
   .abg-normal-band {
     position: absolute;
     top: 0;
@@ -1735,38 +1834,59 @@
         <button type="button" class="rhythm-btn" data-abg="met_alk">대사성 알칼리증</button>
       </div>
 
+      <div class="abg-comp-bar" role="tablist" aria-label="보상 단계 선택">
+        <button type="button" class="abg-comp-btn active" data-comp="none">미보상</button>
+        <button type="button" class="abg-comp-btn" data-comp="partial">부분보상</button>
+        <button type="button" class="abg-comp-btn" data-comp="full">완전보상</button>
+      </div>
+
       <div class="abg-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong id="abg-title" style="font-size:15px;color:var(--ink);">호흡성 산증</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong id="abg-title" style="font-size:15px;color:var(--ink);">호흡성 산증 · 미보상</strong>
           <span class="ecg-badge shock" id="abg-rome">CO₂ ↑ → 산성</span>
+        </div>
+        <div id="abg-example" style="font-size:11.5px;font-weight:700;color:#CBD5E1;font-variant-numeric:tabular-nums;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 10px;">
+          예시 수치: pH 7.28 · PaCO₂ 55 · HCO₃⁻ 24
         </div>
 
         <div class="abg-row">
-          <div class="abg-label">pH<small>7.35~7.45</small></div>
-          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-ph"></div></div>
+          <div class="abg-label">pH<small>정상</small></div>
+          <div>
+            <div class="abg-track"><div class="abg-normal-band"><div class="abg-mid-line"></div></div><div class="abg-marker" id="mk-ph"></div></div>
+            <div class="abg-ticks"><span style="left:38%;">7.35</span><span style="left:50%;color:#E2E8F0;font-size:8.5px;">7.40</span><span style="left:62%;">7.45</span></div>
+          </div>
           <div class="abg-state" id="st-ph" style="color:#FCA5A5;">↓ 감소</div>
         </div>
         <div class="abg-row">
-          <div class="abg-label">PaCO₂<small>35~45</small></div>
-          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-co2"></div></div>
+          <div class="abg-label">PaCO₂<small>mmHg</small></div>
+          <div>
+            <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-co2"></div></div>
+            <div class="abg-ticks"><span style="left:38%;">35</span><span style="left:62%;">45</span></div>
+          </div>
           <div class="abg-state" id="st-co2" style="color:#FCA5A5;">↑ 증가</div>
         </div>
         <div class="abg-row">
-          <div class="abg-label">HCO₃⁻<small>22~26</small></div>
-          <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-hco3"></div></div>
+          <div class="abg-label">HCO₃⁻<small>mEq/L</small></div>
+          <div>
+            <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-hco3"></div></div>
+            <div class="abg-ticks"><span style="left:38%;">22</span><span style="left:62%;">26</span></div>
+          </div>
           <div class="abg-state" id="st-hco3" style="color:#6EE7B7;">정상</div>
         </div>
+      </div>
+
+      <div class="abg-model-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:13px;color:var(--ink);">몸속 기전 모형 (폐 · 콩팥)</strong>
+          <span id="abg-model-tag" style="font-size:10.5px;font-weight:700;color:#FCA5A5;">폐에 CO₂ 정체!</span>
+        </div>
+        <svg id="abg-body-svg" viewBox="0 0 360 198" width="100%" style="display:block;border-radius:10px;background:#0F172A;" aria-label="호흡성 및 대사성 기전 모형"></svg>
+        <div id="abg-comp-note" style="font-size:11.5px;line-height:1.45;color:#CBD5E1;background:rgba(30,41,59,0.72);border-radius:8px;padding:7px 10px;"></div>
       </div>
 
       <div class="panel" style="gap:9px;">
         <p class="summary-text" id="abg-summary" style="margin:0;"></p>
         <div class="ecg-grid-facts" id="abg-facts"></div>
-      </div>
-
-      <div class="tip-box">
-        <strong>국시 초간단 판독법 ROME!</strong><br>
-        <strong>R</strong>espiratory <strong>O</strong>pposite (호흡성: pH와 PaCO₂가 <strong>반대</strong> 방향)<br>
-        <strong>M</strong>etabolic <strong>E</strong>qual (대사성: pH와 HCO₃⁻가 <strong>같은</strong> 방향)
       </div>
     </div>
 
@@ -3648,13 +3768,205 @@
     }
   };
 
-  function renderAbg(key) {
-    const d = abgData[key];
-    if (!d) return;
-    document.getElementById("abg-title").textContent = d.title;
+  let curAbg = "resp_acid";
+  let curComp = "none";
+
+  const abgCompValues = {
+    resp_acid: {
+      none:    { ex: "예시: pH 7.28 · PaCO₂ 55 · HCO₃⁻ 24", ph: [18, "↓ 감소", "#FCA5A5"], co2: [80, "↑ 증가", "#FCA5A5"], hco3: [50, "정상", "#6EE7B7"], note: "미보상: 콩팥이 아직 본격 보상을 시작하기 전이라 HCO₃⁻는 정상(22~26)이고, pH는 7.35 아래로 뚝 떨어져 있어." },
+      partial: { ex: "예시: pH 7.33 · PaCO₂ 55 · HCO₃⁻ 29", ph: [31, "↓ 약간 감소", "#FDBA74"], co2: [80, "↑ 증가", "#FCA5A5"], hco3: [74, "↑ 보상", "#FBBF24"], note: "부분보상: 콩팥이 HCO₃⁻(염기)를 붙잡아 pH를 7.35 코앞까지 끌어올렸지만, 아직 정상 범위 바깥이야!" },
+      full:    { ex: "예시: pH 7.37 · PaCO₂ 55 · HCO₃⁻ 32", ph: [43, "정상(↓기움)", "#6EE7B7"], co2: [80, "↑ 증가", "#FCA5A5"], hco3: [84, "↑ 보상", "#FBBF24"], note: "완전보상: pH가 초록 바 안으로 쏙 들어왔지만 7.40보다 왼쪽(7.37)! 원래 원인이 산증(PaCO₂↑)이라는 힌트야!" }
+    },
+    resp_alk: {
+      none:    { ex: "예시: pH 7.52 · PaCO₂ 28 · HCO₃⁻ 24", ph: [82, "↑ 증가", "#7DD3FC"], co2: [20, "↓ 감소", "#7DD3FC"], hco3: [50, "정상", "#6EE7B7"], note: "미보상: 과호흡으로 CO₂만 훅 빠져나가고 HCO₃⁻는 아직 정상(22~26)이라 pH가 7.45 위로 크게 올라가 있어." },
+      partial: { ex: "예시: pH 7.47 · PaCO₂ 28 · HCO₃⁻ 19", ph: [69, "↑ 약간 증가", "#FDBA74"], co2: [20, "↓ 감소", "#7DD3FC"], hco3: [26, "↓ 보상", "#FBBF24"], note: "부분보상: 콩팥이 HCO₃⁻(염기)를 소변으로 버려 pH를 7.45 바로 옆까지 내렸지만, 아직 완전히 들어오진 못했어!" },
+      full:    { ex: "예시: pH 7.43 · PaCO₂ 28 · HCO₃⁻ 17", ph: [57, "정상(↑기움)", "#6EE7B7"], co2: [20, "↓ 감소", "#7DD3FC"], hco3: [16, "↓ 보상", "#FBBF24"], note: "완전보상: pH가 초록 바 안으로 들어왔지만 7.40보다 오른쪽(7.43)! 원래 원인이 알칼리증(PaCO₂↓)이라는 뜻이야!" }
+    },
+    met_acid: {
+      none:    { ex: "예시: pH 7.26 · PaCO₂ 40 · HCO₃⁻ 16", ph: [18, "↓ 감소", "#FCA5A5"], co2: [50, "정상", "#6EE7B7"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "미보상: 산(H⁺)이 쌓이거나 염기(HCO₃⁻)가 빠졌는데 폐의 호흡 보상이 아직 전이라 PaCO₂는 정상이야." },
+      partial: { ex: "예시: pH 7.32 · PaCO₂ 31 · HCO₃⁻ 16", ph: [31, "↓ 약간 감소", "#FDBA74"], co2: [26, "↓ 보상", "#FBBF24"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "부분보상: 폐가 쿠스마울 호흡으로 CO₂를 열심히 내보내 pH를 7.35 코앞까지 올렸지만 아직 살짝 낮아!" },
+      full:    { ex: "예시: pH 7.37 · PaCO₂ 27 · HCO₃⁻ 16", ph: [43, "정상(↓기움)", "#6EE7B7"], co2: [16, "↓ 보상", "#FBBF24"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "완전보상: 폐가 CO₂를 쭉 빼 줘서 pH가 정상 안(7.37)으로 복귀! 그래도 7.40보다 왼쪽에 살짝 기울어 있어!" }
+    },
+    met_alk: {
+      none:    { ex: "예시: pH 7.53 · PaCO₂ 40 · HCO₃⁻ 33", ph: [82, "↑ 증가", "#7DD3FC"], co2: [50, "정상", "#6EE7B7"], hco3: [82, "↑ 증가", "#7DD3FC"], note: "미보상: 구토·흡인으로 산(H⁺)이 빠지고 HCO₃⁻가 높아졌지만 폐가 아직 CO₂를 붙잡기 전이야." },
+      partial: { ex: "예시: pH 7.48 · PaCO₂ 49 · HCO₃⁻ 33", ph: [69, "↑ 약간 증가", "#FDBA74"], co2: [74, "↑ 보상", "#FBBF24"], hco3: [82, "↑ 증가", "#7DD3FC"], note: "부분보상: 폐가 숨을 얕고 느리게 쉬며 CO₂를 모아 pH를 7.45 코앞까지 내렸지만 아직 바깥이야!" },
+      full:    { ex: "예시: pH 7.43 · PaCO₂ 53 · HCO₃⁻ 33", ph: [57, "정상(↑기움)", "#6EE7B7"], co2: [84, "↑ 보상", "#FBBF24"], hco3: [82, "↑ 증가", "#7DD3FC"], note: "완전보상: 폐가 CO₂를 넉넉히 모아 줘서 pH가 정상 안(7.43)으로 복귀! 7.40보다 오른쪽에 살짝 기울어 있어!" }
+    }
+  };
+
+  const compLabelMap = { none: "미보상", partial: "부분보상", full: "완전보상" };
+
+  function renderAbgBodySvg(key, comp) {
+    const svg = document.getElementById("abg-body-svg");
+    const tag = document.getElementById("abg-model-tag");
+    if (!svg) return;
+
+    const isResp = key.startsWith("resp");
+    const compOn = comp !== "none";
+
+    // Lung & Kidney styling based on state
+    let lungCls = "";
+    let lungFill = "rgba(244, 114, 182, 0.28)";
+    let lungStroke = "#F472B6";
+    let kidneyCls = "";
+    let kidneyFill = "rgba(251, 146, 60, 0.30)";
+    let kidneyStroke = "#FB923C";
+    let particles = "";
+    let badgeText = "";
+    let badgeColor = "#FCA5A5";
+
+    if (key === "resp_acid") {
+      badgeText = compOn ? "폐 CO₂ 정체 · 콩팥 HCO₃⁻ 보존!" : "폐에 CO₂ 갇힘 (저환기)";
+      badgeColor = "#FCA5A5";
+      lungFill = "rgba(239, 68, 68, 0.38)";
+      lungStroke = "#F87171";
+      particles += `
+        <g class="abg-anim-trap">
+          <circle cx="96" cy="118" r="7.5" fill="#EF4444"/><text x="96" y="120.8" text-anchor="middle" font-size="6.2" font-weight="800" fill="#FFF">CO₂</text>
+          <circle cx="116" cy="128" r="7" fill="#F87171"/><text x="116" y="130.7" text-anchor="middle" font-size="6" font-weight="800" fill="#FFF">CO₂</text>
+          <circle cx="102" cy="141" r="7" fill="#DC2626"/><text x="102" y="143.7" text-anchor="middle" font-size="6" font-weight="800" fill="#FFF">CO₂</text>
+        </g>
+        <text x="110" y="68" font-size="9" font-weight="800" fill="#FCA5A5">배출 X</text>
+      `;
+      if (compOn) {
+        kidneyCls = "abg-kidney-glow";
+        kidneyFill = "rgba(251, 191, 36, 0.42)";
+        kidneyStroke = "#FBBF24";
+        particles += `
+          <rect x="220" y="102" width="118" height="22" rx="6" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="1"/>
+          <text x="279" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻ ↑ 보존</text>
+          <text x="279" y="136" text-anchor="middle" font-size="8.5" font-weight="700" fill="#CBD5E1">H⁺(산) 소변 배출 ↑</text>
+        `;
+      } else {
+        particles += `<text x="276" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">콩팥: 아직 정상 대기</text>`;
+      }
+    } else if (key === "resp_alk") {
+      badgeText = compOn ? "과호흡 CO₂↓ · 콩팥 HCO₃⁻ 배출!" : "입으로 CO₂ 과배출 (과호흡)";
+      badgeColor = "#7DD3FC";
+      lungCls = "abg-lung-fast";
+      lungFill = "rgba(56, 189, 248, 0.34)";
+      lungStroke = "#38BDF8";
+      particles += `
+        <g class="abg-anim-out-r"><circle cx="102" cy="52" r="7" fill="#38BDF8"/><text x="102" y="54.7" text-anchor="middle" font-size="5.8" font-weight="800" fill="#0F172A">CO₂</text></g>
+        <g class="abg-anim-out-r2"><circle cx="102" cy="58" r="6.5" fill="#7DD3FC"/><text x="102" y="60.6" text-anchor="middle" font-size="5.5" font-weight="800" fill="#0F172A">CO₂</text></g>
+        <g class="abg-anim-out-r3"><circle cx="102" cy="48" r="6.5" fill="#0EA5E9"/><text x="102" y="50.6" text-anchor="middle" font-size="5.5" font-weight="800" fill="#FFF">CO₂</text></g>
+        <text x="116" y="34" font-size="8.5" font-weight="800" fill="#7DD3FC">훅훅 배출 ↑</text>
+      `;
+      if (compOn) {
+        kidneyCls = "abg-kidney-glow";
+        kidneyFill = "rgba(251, 191, 36, 0.42)";
+        kidneyStroke = "#FBBF24";
+        particles += `
+          <rect x="220" y="102" width="118" height="22" rx="6" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="1"/>
+          <text x="279" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻ ↓ 배출</text>
+          <g class="abg-anim-down"><circle cx="248" cy="148" r="6.5" fill="#FBBF24"/><text x="248" y="150.5" text-anchor="middle" font-size="5.5" font-weight="800" fill="#0F172A">OH</text></g>
+          <g class="abg-anim-down2"><circle cx="268" cy="148" r="6.5" fill="#38BDF8"/><text x="268" y="150.5" text-anchor="middle" font-size="5.2" font-weight="800" fill="#0F172A">HCO₃</text></g>
+        `;
+      } else {
+        particles += `<text x="276" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">콩팥: 아직 정상 대기</text>`;
+      }
+    } else if (key === "met_acid") {
+      badgeText = compOn ? "산(H⁺)↑ · 폐 쿠스마울 호흡!" : "산(H⁺) 축적 · HCO₃⁻ 소실";
+      badgeColor = "#FCA5A5";
+      kidneyFill = "rgba(239, 68, 68, 0.40)";
+      kidneyStroke = "#F87171";
+      particles += `
+        <g class="abg-anim-trap">
+          <circle cx="238" cy="126" r="7.5" fill="#EF4444"/><text x="238" y="128.8" text-anchor="middle" font-size="7" font-weight="800" fill="#FFF">H⁺</text>
+          <circle cx="256" cy="138" r="7" fill="#DC2626"/><text x="256" y="140.7" text-anchor="middle" font-size="6.8" font-weight="800" fill="#FFF">H⁺</text>
+        </g>
+        <g class="abg-anim-down"><rect x="276" y="142" width="32" height="14" rx="4" fill="#38BDF8"/><text x="292" y="152" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0F172A">HCO₃⁻</text></g>
+        <text x="279" y="102" text-anchor="middle" font-size="8.8" font-weight="800" fill="#FCA5A5">H⁺ 쌓임 / 설사로 HCO₃⁻↓</text>
+      `;
+      if (compOn) {
+        lungCls = "abg-lung-fast abg-kidney-glow";
+        lungFill = "rgba(251, 191, 36, 0.36)";
+        lungStroke = "#FBBF24";
+        particles += `
+          <g class="abg-anim-out-r"><circle cx="102" cy="52" r="6.8" fill="#FBBF24"/><text x="102" y="54.5" text-anchor="middle" font-size="5.6" font-weight="800" fill="#0F172A">CO₂</text></g>
+          <g class="abg-anim-out-r2"><circle cx="102" cy="56" r="6.2" fill="#FDE68A"/><text x="102" y="58.5" text-anchor="middle" font-size="5.4" font-weight="800" fill="#0F172A">CO₂</text></g>
+          <rect x="14" y="160" width="142" height="22" rx="6" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="1"/>
+          <text x="85" y="174" text-anchor="middle" font-size="9" font-weight="800" fill="#FDE68A">폐 보상: 쿠스마울 호흡 ↑</text>
+        `;
+      } else {
+        particles += `<text x="86" y="174" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">폐: 아직 정상 호흡</text>`;
+      }
+    } else {
+      badgeText = compOn ? "H⁺↓ · 폐 느린 호흡으로 CO₂↑!" : "구토로 H⁺ 소실 · HCO₃⁻ ↑";
+      badgeColor = "#7DD3FC";
+      kidneyFill = "rgba(56, 189, 248, 0.38)";
+      kidneyStroke = "#38BDF8";
+      particles += `
+        <g class="abg-anim-out-up"><circle cx="102" cy="52" r="6.5" fill="#F87171"/><text x="102" y="54.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#FFF">H⁺</text></g>
+        <g class="abg-anim-out-up2"><circle cx="108" cy="56" r="6" fill="#FCA5A5"/><text x="108" y="58.4" text-anchor="middle" font-size="6.2" font-weight="800" fill="#0F172A">H⁺</text></g>
+        <text x="122" y="34" font-size="8.5" font-weight="800" fill="#FCA5A5">구토(H⁺↓)</text>
+        <rect x="220" y="102" width="118" height="22" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1"/>
+        <text x="279" y="116" text-anchor="middle" font-size="9.2" font-weight="800" fill="#BAE6FD">혈액: HCO₃⁻(염기) ↑</text>
+      `;
+      if (compOn) {
+        lungCls = "abg-lung-slow abg-kidney-glow";
+        lungFill = "rgba(251, 191, 36, 0.34)";
+        lungStroke = "#FBBF24";
+        particles += `
+          <rect x="14" y="160" width="142" height="22" rx="6" fill="rgba(251,191,36,0.18)" stroke="#FBBF24" stroke-width="1"/>
+          <text x="85" y="174" text-anchor="middle" font-size="9" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
+        `;
+      } else {
+        particles += `<text x="86" y="174" text-anchor="middle" font-size="9" font-weight="700" fill="#94A3B8">폐: 아직 정상 호흡</text>`;
+      }
+    }
+
+    if (tag) {
+      tag.textContent = badgeText;
+      tag.style.color = badgeColor;
+    }
+
+    svg.innerHTML = `
+      <!-- Subtle vertical divider between Lungs (Respiratory) and Kidney (Metabolic) -->
+      <line x1="184" y1="16" x2="184" y2="184" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3 3"/>
+      <text x="90" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isResp ? badgeColor : "#94A3B8"}">호흡성 (폐 · CO₂)</text>
+      <text x="274" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="${!isResp ? badgeColor : "#94A3B8"}">대사성 (콩팥·위장 · H⁺/HCO₃⁻)</text>
+
+      <!-- Side-profile head + nose/mouth + trachea -->
+      <path d="M 62 32 C 50 32 45 43 46 54 C 46 66 56 72 64 73 L 64 88 L 80 88 L 80 73 L 89 72 C 95 71 97 65 95 60 L 99 54 C 102 51 101 47 96 46 L 94 40 C 92 33 82 32 62 32 Z"
+            fill="rgba(226,232,240,0.16)" stroke="#CBD5E1" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Airway tube -->
+      <path d="M 94 54 L 78 57 L 78 96" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Lungs (left/right lobes) -->
+      <g class="${lungCls}">
+        <path d="M 76 96 C 58 96 48 118 52 142 C 55 153 70 153 75 144 Z" fill="${lungFill}" stroke="${lungStroke}" stroke-width="1.8"/>
+        <path d="M 80 96 C 106 96 130 116 128 140 C 125 152 98 153 84 144 Z" fill="${lungFill}" stroke="${lungStroke}" stroke-width="1.8"/>
+      </g>
+
+      <!-- Kidney bean shape -->
+      <g class="${kidneyCls}">
+        <path d="M 244 48 C 228 46 218 62 222 78 C 225 90 240 94 249 85 C 254 80 254 73 250 70 C 246 68 247 64 252 62 C 257 59 255 49 244 48 Z"
+              fill="${kidneyFill}" stroke="${kidneyStroke}" stroke-width="1.8"/>
+        <path d="M 272 52 C 288 50 298 66 294 82 C 291 94 276 98 267 89 C 262 84 262 77 266 74 C 270 72 269 68 264 66 C 259 63 261 53 272 52 Z"
+              fill="${kidneyFill}" stroke="${kidneyStroke}" stroke-width="1.8"/>
+      </g>
+
+      <!-- Dynamic Arrows & Molecules -->
+      ${particles}
+    `;
+  }
+
+  function renderAbg(key, comp) {
+    if (key) curAbg = key;
+    if (comp) curComp = comp;
+    const d = abgData[curAbg];
+    const c = (abgCompValues[curAbg] || {})[curComp];
+    if (!d || !c) return;
+
+    document.getElementById("abg-title").textContent = `${d.title} · ${compLabelMap[curComp]}`;
     const badge = document.getElementById("abg-rome");
     badge.textContent = d.rome;
     badge.className = "ecg-badge " + d.romeCls;
+    const exEl = document.getElementById("abg-example");
+    if (exEl) exEl.textContent = c.ex;
+    const noteEl = document.getElementById("abg-comp-note");
+    if (noteEl) noteEl.textContent = c.note;
 
     const setRow = (idMk, idSt, arr) => {
       const mk = document.getElementById(idMk);
@@ -3664,9 +3976,11 @@
       st.textContent = arr[1];
       st.style.color = arr[2];
     };
-    setRow("mk-ph", "st-ph", d.ph);
-    setRow("mk-co2", "st-co2", d.co2);
-    setRow("mk-hco3", "st-hco3", d.hco3);
+    setRow("mk-ph", "st-ph", c.ph);
+    setRow("mk-co2", "st-co2", c.co2);
+    setRow("mk-hco3", "st-hco3", c.hco3);
+
+    renderAbgBodySvg(curAbg, curComp);
 
     document.getElementById("abg-summary").textContent = d.summary;
     document.getElementById("abg-facts").innerHTML = d.facts.map(([k, v]) =>
@@ -3678,10 +3992,17 @@
     btn.addEventListener("click", () => {
       document.querySelectorAll("#view-abe [data-abg]").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderAbg(btn.getAttribute("data-abg"));
+      renderAbg(btn.getAttribute("data-abg"), curComp);
     });
   });
-  renderAbg("resp_acid");
+  document.querySelectorAll("#view-abe [data-comp]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#view-abe [data-comp]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAbg(curAbg, btn.getAttribute("data-comp"));
+    });
+  });
+  renderAbg("resp_acid", "none");
 
   // --- Subject Switch (성인간호학 <-> 정신간호학) ---
   const subjAdult = document.getElementById("subject-adult");
