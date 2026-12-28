@@ -3907,18 +3907,20 @@
         const hRegenSvg = hStarts.map(h => {
           const tFadeIn = (0.8 / hCycle).toFixed(3);
           const tWait = (h.wait / hCycle).toFixed(3);
-          const tMid = (((h.wait + h.end) / 2) / hCycle).toFixed(3);
+          const tFunnel = ((h.wait + (h.end - h.wait) * 0.28) / hCycle).toFixed(3);
+          const tBend = ((h.wait + (h.end - h.wait) * 0.52) / hCycle).toFixed(3);
+          const tMid = ((h.wait + (h.end - h.wait) * 0.74) / hCycle).toFixed(3);
           const tEnd = (h.end / hCycle).toFixed(3);
           const tDis = ((h.end + 0.05) / hCycle).toFixed(3);
           return `
             <g>
               ${bead("H⁺", "#EF4444", "#FECACA", "#FFFFFF", 14.5, 10.5)}
               <animateTransform attributeName="transform" type="translate"
-                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};673,340;673,428;${h.x},${h.y}"
-                keyTimes="0;${tFadeIn};${tWait};${tMid};${tEnd};1" dur="${hCycle}s" repeatCount="indefinite"/>
+                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};638,268;660,296;672,340;674,424;${h.x},${h.y}"
+                keyTimes="0;${tFadeIn};${tWait};${tFunnel};${tBend};${tMid};${tEnd};1" dur="${hCycle}s" repeatCount="indefinite"/>
               <animate attributeName="opacity"
-                values="0;1;1;1;0;0"
-                keyTimes="0;${tFadeIn};${tWait};${tMid};${tDis};1" dur="${hCycle}s" repeatCount="indefinite"/>
+                values="0;1;1;1;1;1;0;0"
+                keyTimes="0;${tFadeIn};${tWait};${tFunnel};${tBend};${tMid};${tDis};1" dur="${hCycle}s" repeatCount="indefinite"/>
             </g>
           `;
         }).join("");
@@ -3951,18 +3953,20 @@
         const hcoExcreteSvg = hcoStarts.map(h => {
           const tFadeIn = (0.8 / hcoCycle).toFixed(3);
           const tWait = (h.wait / hcoCycle).toFixed(3);
-          const tMid = (((h.wait + h.end) / 2) / hcoCycle).toFixed(3);
+          const tFunnel = ((h.wait + (h.end - h.wait) * 0.28) / hcoCycle).toFixed(3);
+          const tBend = ((h.wait + (h.end - h.wait) * 0.52) / hcoCycle).toFixed(3);
+          const tMid = ((h.wait + (h.end - h.wait) * 0.74) / hcoCycle).toFixed(3);
           const tEnd = (h.end / hcoCycle).toFixed(3);
           const tDis = ((h.end + 0.05) / hcoCycle).toFixed(3);
           return `
             <g>
               ${bead("HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 16.5, 9.0)}
               <animateTransform attributeName="transform" type="translate"
-                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};673,340;673,428;${h.x},${h.y}"
-                keyTimes="0;${tFadeIn};${tWait};${tMid};${tEnd};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
+                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};638,268;660,296;672,340;674,424;${h.x},${h.y}"
+                keyTimes="0;${tFadeIn};${tWait};${tFunnel};${tBend};${tMid};${tEnd};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
               <animate attributeName="opacity"
-                values="0;1;1;1;0;0"
-                keyTimes="0;${tFadeIn};${tWait};${tMid};${tDis};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
+                values="0;1;1;1;1;1;0;0"
+                keyTimes="0;${tFadeIn};${tWait};${tFunnel};${tBend};${tMid};${tDis};1" dur="${hcoCycle}s" repeatCount="indefinite"/>
             </g>
           `;
         }).join("");
