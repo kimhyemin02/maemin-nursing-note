@@ -3860,24 +3860,62 @@
       badgeText = compOn ? "폐 CO₂ 정체 · 콩팥 HCO₃⁻ 보존!" : "폐 CO₂ 정체 · 배출 감소 (저환기)";
       badgeColor = "#FCA5A5";
       // 4 CO2 blood-cell beads ALWAYS remain inside the pure red lung (x=197..268, y=299..428)
-      // plus 1 slow bead drifts out roughly every 2s (dur 4.0s, staggered 2.0s!)
+      // plus 1 slow bead drifts out every 4 seconds (single path loop, dur 4.0s)
       overlays += `
         ${staticBead(222, 336, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 16, 10.2, 0)}
         ${staticBead(248, 362, "CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 16, 10.2, 0.4)}
         ${staticBead(222, 388, "CO₂", "#F87171", "#FFFFFF", "#0F172A", 15, 9.8, 0.8)}
         ${staticBead(244, 412, "CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 14.5, 9.4, 1.2)}
         ${movingBead("p-airway-out", "CO₂", "#F87171", "#FECACA", "#0F172A", 4.0, 0, 14.5, 9.4)}
-        ${movingBead("p-airway-out", "CO₂", "#F87171", "#FECACA", "#0F172A", 4.0, 2.0, 14.5, 9.4)}
         <rect x="316" y="142" width="106" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
         <text x="369" y="163" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FECACA">배출 감소</text>
       `;
       if (compOn) {
+        // 3 HCO3- beads glide in from left margin (x=514) and STAY retained in kidney (taking turns cleanly!)
+        const hco3Targets = [[588, 232, 0], [608, 270, 2.0], [588, 308, 4.0]];
+        const hco3RetainSvg = hco3Targets.map(([tx, ty, delay], idx) => `
+          <g>
+            ${bead("HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 16.5, 9.0)}
+            <animateTransform attributeName="transform" type="translate"
+              values="516,${ty};${tx},${ty};${tx},${ty};${tx},${ty}"
+              keyTimes="0;0.24;0.90;1" dur="6.0s" begin="${delay}s" repeatCount="indefinite"/>
+            <animate attributeName="opacity"
+              values="0;1;1;0.92;0"
+              keyTimes="0;0.10;0.84;0.95;1" dur="6.0s" begin="${delay}s" repeatCount="indefinite"/>
+          </g>
+        `).join("");
+
+        // 3 H+ beads appear gently in kidney -> descend down ureter ONE BY ONE & vanish -> regenerate all 3! (6.6s cycle)
+        const hCycle = 6.6;
+        const hStarts = [
+          { x: 636, y: 228, wait: 1.2, end: 3.1 },
+          { x: 650, y: 262, wait: 2.6, end: 4.5 },
+          { x: 634, y: 296, wait: 4.0, end: 5.9 }
+        ];
+        const hRegenSvg = hStarts.map(h => {
+          const tFadeIn = (0.8 / hCycle).toFixed(3);
+          const tWait = (h.wait / hCycle).toFixed(3);
+          const tMid = (((h.wait + h.end) / 2) / hCycle).toFixed(3);
+          const tEnd = (h.end / hCycle).toFixed(3);
+          const tDis = ((h.end + 0.05) / hCycle).toFixed(3);
+          return `
+            <g>
+              ${bead("H⁺", "#EF4444", "#FECACA", "#FFFFFF", 14.5, 10.5)}
+              <animateTransform attributeName="transform" type="translate"
+                values="${h.x},${h.y};${h.x},${h.y};${h.x},${h.y};673,340;673,428;${h.x},${h.y}"
+                keyTimes="0;${tFadeIn};${tWait};${tMid};${tEnd};1" dur="${hCycle}s" repeatCount="indefinite"/>
+              <animate attributeName="opacity"
+                values="0;1;1;1;0;0"
+                keyTimes="0;${tFadeIn};${tWait};${tMid};${tDis};1" dur="${hCycle}s" repeatCount="indefinite"/>
+            </g>
+          `;
+        }).join("");
+
         overlays += `
-          ${movingBead("p-kidney-in", "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 2.8, 0, 17, 9.2)}
-          ${movingBead("p-kidney-in", "HCO₃⁻", "#7DD3FC", "#FFFFFF", "#0F172A", 2.8, 1.4, 17, 9.2)}
-          ${movingBead("p-kidney-out", "H⁺", "#EF4444", "#FECACA", "#FFFFFF", 2.5, 0.5, 15, 11)}
-          <rect x="546" y="454" width="212" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
-          <text x="652" y="477" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FDE68A">콩팥: HCO₃⁻↑ 보존 · H⁺↓</text>
+          ${hco3RetainSvg}
+          ${hRegenSvg}
+          <rect x="518" y="454" width="268" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
+          <text x="652" y="477" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FDE68A">콩팥 : HCO₃⁻ 보존(상승) H⁺ 배출</text>
         `;
       }
     } else if (key === "resp_alk") {
