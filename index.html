@@ -3832,6 +3832,16 @@
     const bead = (label, fill, stroke, textColor, r = 17, fs = 11.5) =>
       `<g><circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/><text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${textColor}">${label}</text></g>`;
 
+    // Pure SVG pulse (zero CSS transform-box/scale bugs on Android tablets/Chrome!)
+    const staticBead = (x, y, label, fill, stroke, textColor, r = 16, fs = 10.5, begin = 0) => `
+      <g transform="translate(${x}, ${y})">
+        <circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2.4">
+          <animate attributeName="r" values="${r - 1};${r + 2};${r - 1}" dur="1.7s" begin="${begin}s" repeatCount="indefinite"/>
+        </circle>
+        <text y="${fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${textColor}">${label}</text>
+      </g>
+    `;
+
     const movingBead = (pathId, label, fill, stroke, textColor, dur, begin, r = 16, fs = 10.5) => `
       <g opacity="0">
         ${bead(label, fill, stroke, textColor, r, fs)}
@@ -3849,16 +3859,14 @@
     if (key === "resp_acid") {
       badgeText = compOn ? "폐 CO₂ 정체 · 콩팥 HCO₃⁻ 보존!" : "폐에 CO₂ 갇힘 (저환기)";
       badgeColor = "#FCA5A5";
-      // Many CO2 blood-cell beads trapped pulsing inside the large lung
+      // 4 CO2 blood-cell beads dead-center inside pure red lung (x=197..268, y=299..428)
       overlays += `
-        <g class="abg-anim-trap">
-          <g transform="translate(222, 352)">${bead("CO₂", "#EF4444", "#FECACA", "#FFFFFF", 18, 11.5)}</g>
-          <g transform="translate(250, 386)">${bead("CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 17, 11)}</g>
-          <g transform="translate(216, 396)">${bead("CO₂", "#F87171", "#FFFFFF", "#0F172A", 16, 10.5)}</g>
-          <g transform="translate(244, 328)">${bead("CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 15, 9.8)}</g>
-        </g>
-        <rect x="320" y="110" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
-        <text x="368" y="131" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
+        ${staticBead(222, 336, "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 16, 10.2, 0)}
+        ${staticBead(248, 362, "CO₂", "#DC2626", "#FCA5A5", "#FFFFFF", 16, 10.2, 0.4)}
+        ${staticBead(222, 388, "CO₂", "#F87171", "#FFFFFF", "#0F172A", 15, 9.8, 0.8)}
+        ${staticBead(244, 412, "CO₂", "#B91C1C", "#FCA5A5", "#FFFFFF", 14.5, 9.4, 1.2)}
+        <rect x="316" y="142" width="96" height="32" rx="10" fill="rgba(239,68,68,0.22)" stroke="#F87171" stroke-width="2"/>
+        <text x="364" y="163" text-anchor="middle" font-size="15" font-weight="800" fill="#FECACA">배출 X</text>
       `;
       if (compOn) {
         overlays += `
@@ -3895,10 +3903,8 @@
       badgeText = compOn ? "설사 HCO₃⁻↓ · 폐 쿠스마울 호흡!" : "H⁺ 축적 · 장으로 HCO₃⁻ 소실";
       badgeColor = "#FCA5A5";
       overlays += `
-        <g class="abg-anim-trap">
-          <g transform="translate(612, 266)">${bead("H⁺", "#EF4444", "#FECACA", "#FFFFFF", 17, 12)}</g>
-          <g transform="translate(636, 304)">${bead("H⁺", "#DC2626", "#FCA5A5", "#FFFFFF", 16, 11.5)}</g>
-        </g>
+        ${staticBead(608, 268, "H⁺", "#EF4444", "#FECACA", "#FFFFFF", 16, 11.5, 0)}
+        ${staticBead(628, 306, "H⁺", "#DC2626", "#FCA5A5", "#FFFFFF", 15, 11, 0.6)}
         ${movingBead("p-colon-out", "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 2.6, 0, 17, 9.2)}
         ${movingBead("p-colon-out", "HCO₃⁻", "#7DD3FC", "#FFFFFF", "#0F172A", 2.6, 1.3, 17, 9.2)}
         <rect x="768" y="488" width="194" height="36" rx="10" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
@@ -3920,19 +3926,15 @@
       overlays += `
         ${movingBead("p-vomit-out", "H⁺", "#EF4444", "#FECACA", "#FFFFFF", 2.3, 0, 16, 11.5)}
         ${movingBead("p-vomit-out", "H⁺", "#F87171", "#FFFFFF", "#0F172A", 2.3, 1.15, 16, 11.5)}
-        <rect x="322" y="96" width="122" height="32" rx="10" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
-        <text x="383" y="117" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FECACA">구토 (H⁺↓)</text>
-        <g class="abg-anim-trap">
-          <g transform="translate(612, 268)">${bead("HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 18, 9.5)}</g>
-        </g>
+        <rect x="316" y="102" width="122" height="32" rx="10" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
+        <text x="377" y="123" text-anchor="middle" font-size="14.5" font-weight="800" fill="#FECACA">구토 (H⁺↓)</text>
+        ${staticBead(614, 272, "HCO₃⁻", "#38BDF8", "#E0F2FE", "#0F172A", 18, 9.2, 0)}
         <rect x="546" y="454" width="212" height="36" rx="10" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="2"/>
         <text x="652" y="477" text-anchor="middle" font-size="15" font-weight="800" fill="#BAE6FD">혈액: HCO₃⁻(염기) ↑</text>
       `;
       if (compOn) {
         overlays += `
-          <g class="abg-anim-trap">
-            <g transform="translate(230, 370)">${bead("CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 11)}</g>
-          </g>
+          ${staticBead(232, 364, "CO₂", "#FBBF24", "#FEF3C7", "#0F172A", 17, 10.6, 0)}
           <rect x="20" y="512" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
           <text x="138" y="535" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 얕고 느린 호흡 ↓</text>
         `;
@@ -3948,7 +3950,7 @@
 
     svg.innerHTML = `
       ${pathDefs}
-      <image href="abg-body.jpg" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
+      <image href="abg-body.jpg?v=2" x="0" y="0" width="1000" height="562" preserveAspectRatio="xMidYMid meet"/>
       <text x="248" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${isResp ? badgeColor : "#CBD5E1"}">상반신 (폐 · 위장)</text>
       <text x="748" y="34" text-anchor="middle" font-size="21" font-weight="800" fill="${!isResp ? badgeColor : "#CBD5E1"}">하반신 (콩팥 · 소장·대장)</text>
       ${overlays}
