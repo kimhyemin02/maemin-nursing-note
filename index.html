@@ -2254,7 +2254,7 @@
             <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
           </div>
           <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
-          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <strong>아스피린</strong>, <button type="button" class="tap-badge rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 헤파린 →</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안 아스피린, 클로피도그렐(플라빅스)</strong>을 복용!</div>
+          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="tap-badge amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 아스피린 →</button>, <button type="button" class="tap-badge rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 헤파린 →</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안 아스피린</strong>, <button type="button" class="tap-badge" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 클로피도그렐(플라빅스) →</button>을 복용!</div>
         </div>
         <div id="angina-pop-cabg" class="ecg-speech-bubble rose" style="display:none;flex-direction:column;gap:7px;--tail-x:84px;margin-top:2px;">
           <div class="ecg-speech-head">
@@ -2703,6 +2703,45 @@
             • <strong>스트렙토키나아제 (Streptokinase)</strong>: 항원성 있어 <strong>알레르기 · 저혈압</strong> 주의<br>
             • <strong>절대 금기</strong>: 뇌출혈 기왕력 · 활동성 출혈 · 최근 3개월 내 뇌수술/두부외상 · 중증 고혈압<br>
             • <strong>항응고제(예방) vs 혈전용해제(용해)</strong> 구분 단골!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="adult-meds-antiplatelet" aria-expanded="false">
+        <span>항혈소판제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">혈소판 응집 <strong style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">억제</strong> (동맥 혈전 예방)</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+
+      <div id="adult-meds-antiplatelet" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+        <div id="med-card-aspirin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">1. COX 억제제</strong>
+            <span style="font-size:11px;font-weight:700;color:#7DD3FC;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:2px 8px;">PO · 저용량 항혈소판</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            아스피린 (Aspirin)
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>기전</strong>: TXA₂ 생성 억제 → 혈소판 응집 차단 (동맥 혈전·재경색 예방)<br>
+            • <strong>부작용 · 간호</strong>: <strong>위장관 출혈 · 소화성 궤양</strong> 주의 (식후 복용), <strong>멍 · 혈변 · 흑색변</strong> 관찰<br>
+            • <strong>국시 단골</strong>: 수술·발치 전 보통 <strong>7일 전 중단</strong> · 과량 독성 = <strong>이명(귀울림)</strong>
+          </div>
+        </div>
+
+        <div id="med-card-clopidogrel" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">2. P2Y12 (ADP) 수용체 억제제</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">PCI 스텐트 후 필수!</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            클로피도그렐 [플라빅스] (Clopidogrel) / 티카그렐러 [브릴린타]
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>핵심 적응</strong>: <strong>PCI 스텐트 삽입 후</strong> 아스피린과 병용(이중항혈소판요법) · 아스피린 불내성 대체<br>
+            • <strong>복용 기간</strong>: 보통 <strong>6~9개월(또는 1년)</strong> 임의 중단 절대 금지 (스텐트 혈전증 위험!)<br>
+            • <strong>주의</strong>: 출혈 경향(잇몸·멍·코피) 확인 · PPI(오메프라졸) 병용 시 효과 저하 주의
           </div>
         </div>
       </div>
