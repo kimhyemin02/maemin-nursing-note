@@ -885,6 +885,33 @@
     border-color: rgba(248, 113, 113, 0.72);
     color: #FEF2F2;
   }
+  .rhythm-btn.pacemaker {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, #0EA5E9 0%, #0369A1 100%);
+    border: 1.5px solid #7DD3FC;
+    border-bottom: 4px solid #075985;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    padding: 11px 14px;
+    border-radius: 12px;
+    box-shadow: 0 5px 16px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  }
+  .rhythm-btn.pacemaker:hover { filter: brightness(1.08); }
+  .rhythm-btn.pacemaker:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 8px rgba(14, 165, 233, 0.28);
+  }
+  .rhythm-btn.pacemaker.active {
+    background: linear-gradient(180deg, #06B6D4 0%, #0E7490 100%);
+    border-color: #FEF08A;
+    border-bottom-color: #155E75;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45), 0 6px 18px rgba(6, 182, 212, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
 
   .ecg-monitor {
     background: #FFFFFF;
@@ -2045,6 +2072,7 @@
       <button type="button" class="rhythm-btn shock" data-rhythm="vt">심실빈맥</button>
       <button type="button" class="rhythm-btn shock" data-rhythm="vf">심실세동</button>
       <button type="button" class="rhythm-btn" data-rhythm="asystole">심실무수축</button>
+      <button type="button" class="rhythm-btn pacemaker" data-rhythm="pacemaker">⚡ 인공심장박동조율기</button>
     </div>
 
     <!-- Static Basics & HR Calculation View -->
@@ -3999,6 +4027,22 @@
         ["1차 처치", "CPR + 에피네프린 (제세동 X)"]
       ],
       tip: "<strong>제세동 절대 금지!</strong><br>제세동기는 ‘제멋대로 뛰는 심장을 리셋’하는 기계지, 멈춘 심장을 억지로 깨우는 기계가 아니에요. <strong>가슴압박 + 에피네프린</strong>이 먼저!"
+    },
+    pacemaker: {
+      name: "인공심장박동조율기 (Pacemaker)",
+      avgLabel: "평균 참고 수치: 60~80 bpm (설정 박동수)",
+      defaultBpm: 70,
+      badge: "스파이크 확인",
+      badgeCls: "no-shock",
+      color: "#0284C7",
+      summary: "전기 자극으로 심장을 규칙적으로 뛰게 보조해요. <strong>QRS 바로 앞 뾰족한 세로선(스파이크)</strong>이 핵심!",
+      facts: [
+        ["조율기 스파이크", "QRS 앞 수직의 뾰족한 선"],
+        ["QRS 폭", "넓고 기이함 (심실 조율 시)"],
+        ["작동 방식", "고정형(연속) · 요구형(필요 시)"],
+        ["적응증", "완전 방실차단 · 유증상 서맥 · 동기능부전"]
+      ],
+      tip: "<strong>국시 단골! 인공심박동기 간호 핵심</strong><br>• <strong>매일 아침 요골맥박 1분 측정</strong> (설정 박동수보다 5회 이상 낮으면 보고!)<br>• <strong>시술 후 4~6주</strong>: 삽입 쪽 팔 어깨 높이 이상 들기·무거운 것 들기 금지<br>• <strong>전자기기 주의</strong>: MRI·전기담요·전자파 주의, <strong>휴대폰은 반대쪽 귀</strong>로 통화, 공항 검색대 알림 카드 제시<br>• <strong>딸꾹질 지속</strong> 시 전극 이탈 의심 → 즉시 보고!"
     }
   };
 
@@ -4056,6 +4100,17 @@
       if (p >= 0.21 && p < 0.26) return -0.92 * Math.sin(Math.PI * (p - 0.21) / 0.05);
       if (p >= 0.26 && p < 0.30) return 0.26 * Math.sin(Math.PI * (p - 0.26) / 0.04);
       if (p >= 0.42 && p < 0.58) return -0.26 * Math.sin(Math.PI * (p - 0.42) / 0.16);
+      return 0;
+    }
+    if (type === "pacemaker") {
+      // Sharp vertical pacing spike right before a wide paced QRS + discordant T wave
+      if (hz <= 0.001) return 0;
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p >= 0.18 && p < 0.20) return -1.15; // crisp pacing spike
+      if (p >= 0.20 && p < 0.23) return 0.12;
+      if (p >= 0.23 && p < 0.35) return -0.82 * Math.sin(Math.PI * (p - 0.23) / 0.12); // wide paced QRS
+      if (p >= 0.35 && p < 0.42) return 0.30 * Math.sin(Math.PI * (p - 0.35) / 0.07);
+      if (p >= 0.48 && p < 0.64) return 0.26 * Math.sin(Math.PI * (p - 0.48) / 0.16); // discordant T wave
       return 0;
     }
     if (type === "afib") {
@@ -4958,7 +5013,8 @@
       pvc: "조기심실수축",
       vt: "심실빈맥",
       vf: "심실세동",
-      asystole: "심실무수축"
+      asystole: "심실무수축",
+      pacemaker: "인공심장박동조율기"
     };
     const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
     const rKey = (subKey === "arrhythmia" && activeRhythm) ? activeRhythm.getAttribute("data-rhythm") : null;
