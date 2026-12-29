@@ -2050,7 +2050,7 @@
     </div>
 
     <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-      <button type="button" id="adult-meds-diuretics-btn" class="meds-acc-btn" aria-expanded="false">
+      <button type="button" id="adult-meds-diuretics-btn" class="meds-acc-btn" data-meds-target="adult-meds-diuretics" aria-expanded="false">
         <span>이뇨제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;">5대 계열</span></span>
         <span class="meds-acc-chev">▾</span>
       </button>
@@ -2152,6 +2152,72 @@
           • 설파계 알레르기 환자 주의
         </div>
       </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="adult-meds-anticoag" aria-expanded="false">
+        <span>항응고제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;">3종 구분</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+
+      <div id="adult-meds-anticoag" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+        <div class="elyte-card" style="gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">1. 고분자량 헤파린 (UFH · 비분획)</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">IV · SC</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            헤파린
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">aPTT · PTT 모니터</span>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">해독제: 프로타민 설페이트</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • 모니터: <strong>aPTT</strong> (정상 25~35초 · 치료 1.5~2.5배) / <strong>PTT</strong> (정상 60~70초)<br>
+            • 즉시 작용 · 반감기 짧음 · 지속 정주 가능<br>
+            • <strong>HIT(혈소판감소증)</strong> 주의 · 태반 통과 X(임신부 가능)
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">2. 저분자량 헤파린 (LMWH)</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">SC 전용</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            에녹사파린
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">정기 aPTT 불필요</span>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">해독제: 프로타민(부분 중화)</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>피하주사(SC)만</strong> — 배꼽 5cm 이상 떨어진 복부 · <strong>문지르기 금지</strong> · <strong>공기방울 제거 X</strong><br>
+            • 반감기 김(1일 1~2회) · HIT 위험 상대적 ↓<br>
+            • 신기능 저하 시 주의 · 태반 통과 X(임신부 가능)
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">3. 경구 항응고제 (비타민 K 길항제)</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">PO 경구</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            와파린 <span style="color:#93C5FD;">[쿠마딘]</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">PT / INR 모니터</span>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">해독제: 비타민 K (Vita K)</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • 모니터: <strong>PT</strong> (정상 11~13초) / <strong>INR</strong> (정상 0.8~1.2 · 치료 2.0~3.0)<br>
+            • 발현 느림(초기 헤파린 중복 투여) · <strong>임신부 금기</strong>(기형 유발)<br>
+            • 시금치·브로콜리 등 <strong>녹색 잎채소 일정량 유지</strong>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -3892,16 +3958,17 @@
   });
 
   // --- Adult Nursing Meds: Accordion Bars Toggle ---
-  const diureticsBtn = document.getElementById("adult-meds-diuretics-btn");
-  const diureticsPanel = document.getElementById("adult-meds-diuretics");
-  if (diureticsBtn && diureticsPanel) {
-    diureticsBtn.addEventListener("click", () => {
-      const open = diureticsPanel.style.display === "flex";
-      diureticsPanel.style.display = open ? "none" : "flex";
-      diureticsBtn.classList.toggle("active", !open);
-      diureticsBtn.setAttribute("aria-expanded", String(!open));
+  document.querySelectorAll("#view-adult-meds .meds-acc-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-meds-target");
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      const open = panel.style.display === "flex";
+      panel.style.display = open ? "none" : "flex";
+      btn.classList.toggle("active", !open);
+      btn.setAttribute("aria-expanded", String(!open));
     });
-  }
+  });
 
   // --- Acid-Base & Electrolyte Sub-tabs + ABG Simulator ---
   const abeSubBtns = document.querySelectorAll("[data-abesub]");
