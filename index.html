@@ -1086,6 +1086,42 @@
     transform: translateX(-50%);
     white-space: nowrap;
   }
+  .abg-ticks span.tick-l { transform: translateX(-85%); }
+  .abg-ticks span.tick-r { transform: translateX(-15%); }
+  @media (max-width: 560px) {
+    .abg-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "label state"
+        "track track";
+      gap: 6px 8px;
+      padding: 3px 0 4px;
+    }
+    .abg-label {
+      grid-area: label;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .abg-label small {
+      display: inline;
+    }
+    .abg-track-wrap {
+      grid-area: track;
+    }
+    .abg-state {
+      grid-area: state;
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+    .abg-ticks {
+      font-size: 10px;
+      height: 14px;
+    }
+    .abg-ticks span.tick-mid {
+      font-size: 9px;
+    }
+  }
   .abg-mid-line {
     position: absolute;
     top: -1px;
@@ -1864,25 +1900,25 @@
 
         <div class="abg-row">
           <div class="abg-label">pH<small>정상</small></div>
-          <div>
+          <div class="abg-track-wrap">
             <div class="abg-track"><div class="abg-normal-band"><div class="abg-mid-line"></div></div><div class="abg-marker" id="mk-ph"></div></div>
-            <div class="abg-ticks"><span style="left:38%;">7.35</span><span style="left:50%;color:#E2E8F0;font-size:8.5px;">7.40</span><span style="left:62%;">7.45</span></div>
+            <div class="abg-ticks"><span class="tick-l" style="left:38%;">7.35</span><span class="tick-mid" style="left:50%;color:#E2E8F0;font-size:8.5px;">7.40</span><span class="tick-r" style="left:62%;">7.45</span></div>
           </div>
           <div class="abg-state" id="st-ph" style="color:#FCA5A5;">↓ 감소</div>
         </div>
         <div class="abg-row">
           <div class="abg-label">PaCO₂<small>mmHg</small></div>
-          <div>
+          <div class="abg-track-wrap">
             <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-co2"></div></div>
-            <div class="abg-ticks"><span style="left:38%;">35</span><span style="left:62%;">45</span></div>
+            <div class="abg-ticks"><span class="tick-l" style="left:38%;">35</span><span class="tick-r" style="left:62%;">45</span></div>
           </div>
           <div class="abg-state" id="st-co2" style="color:#FCA5A5;">↑ 증가</div>
         </div>
         <div class="abg-row">
           <div class="abg-label">HCO₃⁻<small>mEq/L</small></div>
-          <div>
+          <div class="abg-track-wrap">
             <div class="abg-track"><div class="abg-normal-band"></div><div class="abg-marker" id="mk-hco3"></div></div>
-            <div class="abg-ticks"><span style="left:38%;">22</span><span style="left:62%;">26</span></div>
+            <div class="abg-ticks"><span class="tick-l" style="left:38%;">22</span><span class="tick-r" style="left:62%;">26</span></div>
           </div>
           <div class="abg-state" id="st-hco3" style="color:#6EE7B7;">정상</div>
         </div>
