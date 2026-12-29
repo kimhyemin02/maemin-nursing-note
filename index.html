@@ -1250,6 +1250,41 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .meds-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .meds-acc-btn:hover {
+    background: rgba(52, 211, 153, 0.10);
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+  .meds-acc-btn.active {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: rgba(52, 211, 153, 0.78);
+    color: #A7F3D0;
+  }
+  .meds-acc-chev {
+    font-size: 13px;
+    color: #6EE7B7;
+    transition: transform 0.18s ease;
+  }
+  .meds-acc-btn.active .meds-acc-chev {
+    transform: rotate(180deg);
+  }
+
   .elyte-grid {
     display: flex;
     flex-direction: column;
@@ -2008,16 +2043,19 @@
     </div>
   </section>
 
-  <section id="view-adult-meds" style="display:none;flex-direction:column;gap:12px;" aria-label="성인간호학 약물">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;padding:0 2px 11px;border-bottom:1px solid rgba(148,163,184,0.18);">
-      <button type="button" id="adult-meds-diuretics-btn" class="subcat-btn" aria-expanded="false" style="font-size:12.5px;padding:7px 14px;cursor:pointer;">이뇨제 ▾</button>
+  <section id="view-adult-meds" style="display:none;flex-direction:column;gap:10px;" aria-label="성인간호학 약물">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
+      <span><strong style="color:#6EE7B7;">범례</strong> : 성분명 <span style="color:#93C5FD;font-weight:700;">[약명]</span></span>
+      <span style="color:var(--muted);font-size:11px;">약물 구분 : <b>/</b></span>
     </div>
 
-    <div id="adult-meds-diuretics" style="display:none;flex-direction:column;gap:10px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
-        <span><strong style="color:#6EE7B7;">범례</strong> : 성분명 <span style="color:#93C5FD;font-weight:700;">[약명]</span></span>
-        <span style="color:var(--muted);font-size:11px;">약물 구분 : <b>/</b></span>
-      </div>
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-diuretics-btn" class="meds-acc-btn" aria-expanded="false">
+        <span>이뇨제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;">5대 계열</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+
+      <div id="adult-meds-diuretics" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
 
       <div class="elyte-card" style="gap:9px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2114,10 +2152,9 @@
           • 설파계 알레르기 환자 주의
         </div>
       </div>
+      </div>
     </div>
   </section>
-
-  <div class="action-note">샘플 버전 · 마음에 들면 소화기/담즙 길이나 신장 흐름도도 같은 방식으로 추가할 수 있어요.</div>
   </div>
 
   <section id="subject-psych" style="display:none;flex-direction:column;gap:14px;" aria-label="정신간호학">
@@ -3854,7 +3891,7 @@
     });
   });
 
-  // --- Adult Nursing Meds: Diuretics Toggle ---
+  // --- Adult Nursing Meds: Accordion Bars Toggle ---
   const diureticsBtn = document.getElementById("adult-meds-diuretics-btn");
   const diureticsPanel = document.getElementById("adult-meds-diuretics");
   if (diureticsBtn && diureticsPanel) {
@@ -3863,7 +3900,6 @@
       diureticsPanel.style.display = open ? "none" : "flex";
       diureticsBtn.classList.toggle("active", !open);
       diureticsBtn.setAttribute("aria-expanded", String(!open));
-      diureticsBtn.textContent = open ? "이뇨제 ▾" : "이뇨제 ▴";
     });
   }
 
