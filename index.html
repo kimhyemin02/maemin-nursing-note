@@ -719,6 +719,37 @@
     position: relative;
   }
 
+  .inline-drug {
+    display: inline;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 800;
+    line-height: inherit;
+    color: #93C5FD;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(96, 165, 250, 0.42);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0 5px;
+    margin: 0 1px;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: filter 0.12s ease, background 0.12s ease;
+  }
+  .inline-drug:active {
+    filter: brightness(1.2);
+  }
+  .inline-drug.amber {
+    color: #FDE68A;
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(251, 191, 36, 0.48);
+  }
+  .inline-drug.rose {
+    color: #FDA4AF;
+    background: rgba(244, 63, 94, 0.16);
+    border-color: rgba(251, 113, 133, 0.48);
+  }
+
   .tap-badge {
     display: inline-flex;
     align-items: center;
@@ -2215,7 +2246,7 @@
         <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
           • <strong>유발</strong>: 운동 · 스트레스 · 추위 · 과식 (산소 요구량 ↑)<br>
           • <strong>양상</strong>: 흉골하 쥐어짜는 통증 · <strong>3~5분(보통 15분 이내)</strong> · 왼팔/턱 방사통<br>
-          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button></strong>으로 잘 가라앉음<br>
+          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button></strong>로 잘 가라앉음<br>
           • <strong>EKG</strong>: 발작 시 <strong>ST 분절 하강 · T파 역전</strong> (안정 시 정상)
         </div>
       </div>
@@ -2230,7 +2261,7 @@
         <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
           • <strong>기전</strong>: 죽상반 파열 → 혈전으로 관상동맥 부분 폐쇄<br>
           • <strong>양상</strong>: <strong>안정 시에도 발생</strong> · 빈도/강도/시간(<strong>15~20분↑</strong>) 점점 악화<br>
-          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button>에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
+          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button>에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
           • <strong>구별</strong>: EKG ST 하강/T 역전 · <strong>Troponin 정상</strong> (상승하면 NSTEMI)
         </div>
       </div>
@@ -2246,7 +2277,7 @@
           • <strong>기전</strong>: 동맥경화 없이도 <strong>관상동맥 일시적 경련(연축)</strong><br>
           • <strong>양상</strong>: <strong>새벽 · 이른 아침 휴식 중</strong> 갑자기 발생 · 흡연/찬 공기 유발<br>
           • <strong>EKG</strong>: 발작 시 <strong>일시적 ST 분절 상승</strong> (끝나면 정상 복귀)<br>
-          • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button></strong> *(β차단제는 연축 악화 주의!)*
+          • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · <button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button></strong> *(β차단제는 연축 악화 주의!)*
         </div>
       </div>
     </div>
@@ -2267,7 +2298,7 @@
             <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
           </div>
           <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
-          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="tap-badge amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 아스피린 →</button>, <button type="button" class="tap-badge rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 헤파린 →</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안</strong> <button type="button" class="tap-badge amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 아스피린 →</button>, <button type="button" class="tap-badge" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 클로피도그렐(플라빅스) →</button>을 복용!</div>
+          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안</strong> <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel">클로피도그렐(플라빅스)</button>을 복용!</div>
         </div>
         <div id="angina-pop-cabg" class="ecg-speech-bubble rose" style="display:none;flex-direction:column;gap:7px;--tail-x:84px;margin-top:2px;">
           <div class="ecg-speech-head">
@@ -2281,7 +2312,7 @@
             <strong style="color:#FDE68A;">퇴원 교육</strong><br>
             · <strong>금연</strong> (혈관 수축 위험)<br>
             · <strong>식이</strong> (저염식이, 콜레스테롤 조절)<br>
-            · <strong>운동</strong> (<button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
+            · <strong>운동</strong> (<button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
           </div>
         </div>
       </div>
