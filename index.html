@@ -1303,6 +1303,19 @@
     background: rgba(148, 163, 184, 0.36);
   }
 
+  .meds-acc-item {
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background 0.2s ease, padding 0.2s ease;
+  }
+  .meds-acc-item.is-open {
+    border: 2px solid rgba(125, 211, 252, 0.62);
+    background: rgba(15, 23, 42, 0.56);
+    padding: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
+  }
+  .meds-group-box {
+    padding: 2px 0 2px;
+  }
   .meds-acc-btn {
     width: 100%;
     display: flex;
@@ -2495,7 +2508,7 @@
         <span class="meds-acc-chev">▾</span>
       </button>
 
-      <div id="adult-meds-diuretics" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+      <div id="adult-meds-diuretics" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
 
       <div class="elyte-card" style="gap:9px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2601,7 +2614,7 @@
         <span class="meds-acc-chev">▾</span>
       </button>
 
-      <div id="adult-meds-anticoag" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+      <div id="adult-meds-anticoag" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
         <div id="med-card-heparin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14.5px;color:var(--ink);">1. 고분자량 헤파린 (UFH · 비분획)</strong>
@@ -2667,7 +2680,7 @@
         <span class="meds-acc-chev">▾</span>
       </button>
 
-      <div id="adult-meds-thrombo" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+      <div id="adult-meds-thrombo" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
         <div class="elyte-card" style="gap:9px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14.5px;color:var(--ink);">1. t-PA (조직플라스미노겐 활성제) <span style="font-size:11px;font-weight:700;color:#FDE68A;margin-left:4px;">· 선지로 t-PA 자체가 나오는 경우 많음!</span></strong>
@@ -2714,7 +2727,7 @@
         <span class="meds-acc-chev">▾</span>
       </button>
 
-      <div id="adult-meds-antiplatelet" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
+      <div id="adult-meds-antiplatelet" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
         <div id="med-card-aspirin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14.5px;color:var(--ink);">1. COX 억제제</strong>
@@ -2725,10 +2738,8 @@
           </div>
           <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
             • <strong>기전</strong>: 혈소판 응집 차단 (동맥 혈전·재경색 예방)<br>
-            • <strong>부작용</strong>: <strong>위장관 출혈 · 소화성 궤양</strong>
-          </div>
-          <div style="background:rgba(244,63,94,0.14);border:1.5px solid rgba(251,113,133,0.5);border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:800;color:#FECDD3;">
-            ★ 국시 단골 : <span style="color:#FEF08A;text-decoration:underline;text-underline-offset:3px;">수술 · 발치 전 보통 7일 전 중단!</span>
+            • <strong>부작용</strong>: <strong>위장관 출혈 · 소화성 궤양</strong><br>
+            • <strong style="color:#FDA4AF;">국시 단골</strong>: <span style="font-weight:700;color:#F8FAFC;text-decoration:underline;text-decoration-color:rgba(251,113,133,0.65);text-underline-offset:3px;">수술 · 발치 전 보통 7일 전 중단</span>
           </div>
         </div>
 
@@ -4784,6 +4795,8 @@
       panel.style.display = open ? "none" : "flex";
       btn.classList.toggle("active", !open);
       btn.setAttribute("aria-expanded", String(!open));
+      const wrap = btn.closest(".meds-acc-item");
+      if (wrap) wrap.classList.toggle("is-open", !open);
     });
   });
 
@@ -4861,6 +4874,8 @@
       accPanel.style.display = "flex";
       accBtn.classList.add("active");
       accBtn.setAttribute("aria-expanded", "true");
+      const wrap = accBtn.closest(".meds-acc-item");
+      if (wrap) wrap.classList.add("is-open");
     }
     const targetEl = (cardId && document.getElementById(cardId)) || accBtn;
     if (targetEl) {
