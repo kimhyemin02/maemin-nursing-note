@@ -2075,6 +2075,36 @@
       <button type="button" class="rhythm-btn pacemaker" data-rhythm="pacemaker">⚡ 인공심장박동조율기</button>
     </div>
 
+    <!-- Static Pacemaker Guide View (no live ECG) -->
+    <div id="ecg-pacemaker-box" style="display:none;flex-direction:column;gap:12px;">
+      <div class="elyte-card" style="gap:8px;border-color:rgba(125,211,252,0.52);background:linear-gradient(180deg,rgba(14,165,233,0.12),rgba(15,23,42,0.86));">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#E0F2FE;">⚡ 인공심장박동조율기 (Pacemaker)</strong>
+          <span style="font-size:11px;font-weight:700;color:#7DD3FC;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.38);border-radius:999px;padding:2px 9px;">정의</span>
+        </div>
+        <div style="font-size:13.5px;font-weight:700;color:#F8FAFC;line-height:1.6;">
+          심박동수를 유지하기 위해 심근에 반복적 전기자극을 제공하는 기구
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:10px;border-color:rgba(250,204,21,0.36);">
+        <strong style="font-size:14.5px;color:#FEF08A;">심장박동조율기 삽입 환자 간호</strong>
+        <div style="font-size:13px;color:#E2E8F0;line-height:1.7;">
+          • <strong>시술 8시간 전부터 금식!</strong>
+        </div>
+        <div style="height:1px;background:rgba(148,163,184,0.22);"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <strong style="font-size:13px;color:#7DD3FC;">시술 후</strong>
+          <div style="font-size:13px;color:#E2E8F0;line-height:1.72;">
+            • 시술 후 삽입부위에 <strong>모래주머니</strong> 대어주고 <strong>12시간동안 침상안정!</strong> 삽입한 쪽 팔은 <strong>하루 동안 움직임 제한!</strong><br>
+            • <strong>48시간동안 <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>이나 <button type="button" class="inline-drug rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린</button> 투여 금지!!!</strong> (출혈 위험)<br>
+            • <strong>6주동안 무거운 물건 들기 금지!</strong><br>
+            • <strong>강한 자력이 있는 곳</strong>(고압선, 발전소 등)은 피하기!
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Static Basics & HR Calculation View -->
     <div class="ecg-basics-box active" id="ecg-basics-box">
       <div style="display:flex;gap:8px;flex-wrap:wrap;padding:0 2px;" id="basics-mode-bar" role="tablist" aria-label="기초 보기 선택">
@@ -4050,6 +4080,7 @@
   let ecgBpm = 70;
   let ecgSpeed = 0.85;
   const ecgBasicsBox = document.getElementById("ecg-basics-box");
+  const ecgPacemakerBox = document.getElementById("ecg-pacemaker-box");
   const ecgLiveBox   = document.getElementById("ecg-live-box");
   const ecgCanvas    = document.getElementById("ecg-canvas");
   const ecgCtx       = ecgCanvas ? ecgCanvas.getContext("2d") : null;
@@ -4070,10 +4101,18 @@
   function renderRhythmMeta() {
     if (curRhythm === "basics") {
       if (ecgBasicsBox) ecgBasicsBox.classList.add("active");
+      if (ecgPacemakerBox) ecgPacemakerBox.style.display = "none";
+      if (ecgLiveBox) ecgLiveBox.style.display = "none";
+      return;
+    }
+    if (curRhythm === "pacemaker") {
+      if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
+      if (ecgPacemakerBox) ecgPacemakerBox.style.display = "flex";
       if (ecgLiveBox) ecgLiveBox.style.display = "none";
       return;
     }
     if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
+    if (ecgPacemakerBox) ecgPacemakerBox.style.display = "none";
     if (ecgLiveBox) ecgLiveBox.style.display = "flex";
     const r = rhythms[curRhythm];
     if (!ecgName || !r) return;
