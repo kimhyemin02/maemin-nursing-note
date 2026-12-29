@@ -2060,13 +2060,62 @@
     </div>
   </section>
 
-  <section id="view-angina" style="display:none;flex-direction:column;gap:12px;" aria-label="협심증">
-    <div class="panel" style="padding:26px 18px;text-align:center;gap:8px;">
-      <div style="font-size:26px;">🫀</div>
-      <div style="font-size:15px;font-weight:800;color:var(--ink);">협심증</div>
-      <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
-        안정형 · 불안정형 · 변이형(프린즈메탈) 비교랑<br>
-        니트로글리세린(NTG) 핵심 포인트 넣을 준비 완료!
+  <section id="view-angina" style="display:none;flex-direction:column;gap:10px;" aria-label="협심증">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
+      <span><strong style="color:#6EE7B7;">핵심</strong> : 관상동맥 혈류 ↓ → 심근 허혈 (<strong>심근 괴사 없음</strong>)</span>
+      <span style="color:var(--muted);font-size:11px;">Troponin 정상</span>
+    </div>
+
+    <div class="elyte-card" style="gap:9px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;color:var(--ink);">1. 안정형 협심증 (Stable)</strong>
+        <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">노작성 · 휴식/NTG 완화 O</span>
+      </div>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+        • <strong>유발</strong>: 운동 · 스트레스 · 추위 · 과식 (산소 요구량 ↑)<br>
+        • <strong>양상</strong>: 흉골하 쥐어짜는 통증 · <strong>3~5분(보통 15분 이내)</strong> · 왼팔/턱 방사통<br>
+        • <strong>완화</strong>: <strong>휴식 · 니트로글리세린(NTG)</strong>으로 잘 가라앉음<br>
+        • <strong>EKG</strong>: 발작 시 <strong>ST 분절 하강 · T파 역전</strong> (안정 시 정상)
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:9px;border-color:rgba(248,113,113,0.42);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;color:var(--ink);">2. 불안정형 협심증 (Unstable)</strong>
+        <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.42);border-radius:999px;padding:2px 8px;">ACS · MI 전 단계!</span>
+      </div>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+        • <strong>기전</strong>: 죽상반 파열 → 혈전으로 관상동맥 부분 폐쇄<br>
+        • <strong>양상</strong>: <strong>안정 시에도 발생</strong> · 빈도/강도/시간(<strong>15~20분↑</strong>) 점점 악화<br>
+        • <strong>완화</strong>: <strong>휴식 · NTG에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
+        • <strong>구별</strong>: EKG ST 하강/T 역전 · <strong>Troponin 정상</strong> (상승하면 NSTEMI)
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:9px;border-color:rgba(251,191,36,0.42);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;color:var(--ink);">3. 변이형 협심증 (Variant · Prinzmetal)</strong>
+        <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);border-radius:999px;padding:2px 8px;">혈관 연축 · ST 상승!</span>
+      </div>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+        • <strong>기전</strong>: 동맥경화 없이도 <strong>관상동맥 일시적 경련(연축)</strong><br>
+        • <strong>양상</strong>: <strong>새벽 · 이른 아침 휴식 중</strong> 갑자기 발생 · 흡연/찬 공기 유발<br>
+        • <strong>EKG</strong>: 발작 시 <strong>일시적 ST 분절 상승</strong> (끝나면 정상 복귀)<br>
+        • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · NTG</strong> *(β차단제는 연축 악화 주의!)*
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:9px;border-color:rgba(96,165,250,0.42);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:14.5px;color:var(--ink);">💊 니트로글리세린 (NTG) 핵심</strong>
+        <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">국시 단골!</span>
+      </div>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+        • <strong>설하 투여</strong>: 혀 밑에 녹이기 · <strong>5분 간격 최대 3회</strong> (안 가라앉으면 <strong>즉시 119</strong>)<br>
+        • <strong>자세</strong>: <strong>앉거나 누워서</strong> 복용 (기립성 저혈압 예방)<br>
+        • <strong>보관</strong>: <strong>갈색병 차광</strong> · 개봉 후 <strong>6개월</strong> 교체 · 혀 따끔거림 = 약효 정상<br>
+        • <strong>부작용</strong>: 두통 · 안면 홍조 · 어지럼증 (정상 혈관 확장 반응)<br>
+        • <strong style="color:#FCA5A5;">절대 금기</strong>: <strong>실데나필(비아그라) 등 PDE-5 억제제</strong> 병용 금지 (심한 저혈압)
       </div>
     </div>
   </section>
