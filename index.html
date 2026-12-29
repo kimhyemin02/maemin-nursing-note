@@ -2009,12 +2009,110 @@
   </section>
 
   <section id="view-adult-meds" style="display:none;flex-direction:column;gap:12px;" aria-label="성인간호학 약물">
-    <div class="panel" style="padding:28px 18px;text-align:center;gap:8px;">
-      <div style="font-size:28px;">💊</div>
-      <div style="font-size:15px;font-weight:800;color:var(--ink);">성인간호학 약물</div>
-      <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
-        넣고 싶은 약물이나 분류(예: 심혈관계 · 이뇨제 · 항응고제 · 진통제)를 보내 주면<br>
-        기전 · 부작용 · 국시 핵심 포인트로 깔끔하게 채워 넣을게!
+    <div style="display:flex;gap:8px;flex-wrap:wrap;padding:0 2px 11px;border-bottom:1px solid rgba(148,163,184,0.18);">
+      <button type="button" id="adult-meds-diuretics-btn" class="subcat-btn" aria-expanded="false" style="font-size:12.5px;padding:7px 14px;cursor:pointer;">이뇨제 ▾</button>
+    </div>
+
+    <div id="adult-meds-diuretics" style="display:none;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
+        <span><strong style="color:#6EE7B7;">범례</strong> : 성분명 <span style="color:#93C5FD;font-weight:700;">[약명]</span></span>
+        <span style="color:var(--muted);font-size:11px;">약물 구분 : <b>/</b></span>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">1. 티아지드(Thiazide)계 이뇨제</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">원위세뇨관</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+          하이드로클로로티아지드 <span style="color:#93C5FD;">[다이크로짇]</span> / 인다파미드
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.35);border-radius:999px;padding:2px 8px;">K⁺ ↓</span>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">Ca²⁺ 재흡수 ↑</span>
+          <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">요산 ↑ · 혈당 ↑</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+          • 경증~중등도 고혈압 1차 선택약<br>
+          • <strong>저칼륨혈증 · 고요산혈증(통풍 주의) · 광과민성 · 기립성 저혈압</strong><br>
+          • 밤 빈뇨 막기 위해 <strong>아침 복용</strong> 권장
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">2. 고리(Loop) 이뇨제</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">헨레고리 상행각</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+          퓨로세마이드 <span style="color:#93C5FD;">[라식스]</span> / 토르세마이드 <span style="color:#93C5FD;">[토르셈]</span> / 부메타니드
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.35);border-radius:999px;padding:2px 8px;">K⁺ · Ca²⁺ · Mg²⁺ ↓</span>
+          <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">가장 강력한 이뇨</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+          • 급성 폐부종 · 울혈성 심부전 체액 과다 1차 약물<br>
+          • <strong>이독성(이명 · 청력 저하)</strong> → 고용량·급속 IV 정주 주의<br>
+          • 저칼륨혈증 → <strong>디곡신 병용 시 독성 위험 ↑</strong> (K⁺ 수치 · I/O · 체중 매일 측정)
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">3. 칼륨 보존(보유) 이뇨제</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">집합관</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+          스피로놀락톤 <span style="color:#93C5FD;">[알닥톤]</span> / 아밀로라이드
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.35);border-radius:999px;padding:2px 8px;">K⁺ ↑ (고칼륨혈증)</span>
+          <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">알도스테론 길항</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+          • <strong>고칼륨혈증 주의</strong> → 바나나·오렌지 등 K⁺ 풍부 식품, K⁺ 보충제, 소금 대체재(KCl) 제한<br>
+          • 스피로놀락톤 부작용: <strong>여성형 유방 · 월경 불순</strong><br>
+          • 티아지드 · 고리 이뇨제와 병용해 K⁺ 소실 보완
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">4. 삼투성 이뇨제</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">근위세뇨관 · 헨레고리</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+          만니톨 <span style="color:#93C5FD;">[만니톨주]</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">뇌압(ICP) · 안압 ↓</span>
+          <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">필터 수액세트 필수</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+          • 급성 뇌부종(두개내압 상승) · 급성 녹내장 응급 하강<br>
+          • 저온에서 <strong>결정체 형성 확인</strong> → 온수 중탕 용해 후 <strong>필터 있는 수액세트</strong> 사용<br>
+          • 혈관 내 체액 일시 증가 → <strong>울혈성 심부전 · 폐부종 주의</strong>
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">5. 탄산탈수효소 억제제</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">근위세뇨관</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+          아세타졸아마이드 <span style="color:#93C5FD;">[다이아목스]</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.35);border-radius:999px;padding:2px 8px;">HCO₃⁻ ↓ (대사성 산증)</span>
+          <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">녹내장 · 고산병</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+          • <strong>안압 하강(녹내장)</strong> · 고산병 예방 · 대사성 알칼리증 교정<br>
+          • HCO₃⁻ 배출 증가 → <strong>대사성 산증 · 저칼륨혈증</strong> 주의<br>
+          • 설파계 알레르기 환자 주의
+        </div>
       </div>
     </div>
   </section>
@@ -3755,6 +3853,19 @@
       }
     });
   });
+
+  // --- Adult Nursing Meds: Diuretics Toggle ---
+  const diureticsBtn = document.getElementById("adult-meds-diuretics-btn");
+  const diureticsPanel = document.getElementById("adult-meds-diuretics");
+  if (diureticsBtn && diureticsPanel) {
+    diureticsBtn.addEventListener("click", () => {
+      const open = diureticsPanel.style.display === "flex";
+      diureticsPanel.style.display = open ? "none" : "flex";
+      diureticsBtn.classList.toggle("active", !open);
+      diureticsBtn.setAttribute("aria-expanded", String(!open));
+      diureticsBtn.textContent = open ? "이뇨제 ▾" : "이뇨제 ▴";
+    });
+  }
 
   // --- Acid-Base & Electrolyte Sub-tabs + ABG Simulator ---
   const abeSubBtns = document.querySelectorAll("[data-abesub]");
