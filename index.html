@@ -4438,6 +4438,18 @@
     </circle>`;
   }
 
+  function anginaHesitateBead(pathId, dur, begin, color, r = 6.2) {
+    // Brisk down upper LAD -> visibly hesitates/stalls at thrombus (~0.36) -> barely trickles slowly past to apex
+    return `<circle r="${r}" fill="${color}" stroke="#FFFFFF" stroke-width="1.0">
+      <animateMotion dur="${dur}" begin="${begin}s" repeatCount="indefinite"
+        calcMode="linear"
+        keyPoints="0;0.34;0.36;0.37;0.39;0.55;0.78;1"
+        keyTimes="0;0.15;0.30;0.46;0.58;0.74;0.88;1">
+        <mpath href="#${pathId}"/>
+      </animateMotion>
+    </circle>`;
+  }
+
   function renderAnginaModel(mode) {
     if (!anginaSvg) return;
     curAnginaMode = mode;
@@ -4530,8 +4542,12 @@
       ${anginaBead("p-cor-rca", m.rcaDur, 0, "#FFF1F2", 5.8)}
       ${anginaBead("p-cor-rca", m.rcaDur, 1.2, "#FFE4E6", 5.2)}
       ${anginaBead("p-cor-lcx", "2.1s", 0.3, "#FFF1F2", 4.6)}
-      ${anginaBead("p-cor-lad", m.ladDur, 0, m.flowColor, 6.8)}
-      ${anginaBead("p-cor-lad", m.ladDur, 1.4, m.flowColor, 6.2)}
+      ${mode === "unstable"
+        ? `${anginaHesitateBead("p-cor-lad", "8.2s", 0, "#FCA5A5", 6.4)}
+           ${anginaHesitateBead("p-cor-lad", "8.2s", 4.1, "#FECACA", 5.8)}`
+        : `${anginaBead("p-cor-lad", m.ladDur, 0, m.flowColor, 6.8)}
+           ${anginaBead("p-cor-lad", m.ladDur, 1.4, m.flowColor, 6.2)}`
+      }
 
       <!-- Surface lesion marker right on LAD (361, 430) -->
       ${surfaceLesion}
