@@ -1363,6 +1363,7 @@
   <nav class="cat-bar" aria-label="과목 영역 선택">
     <button type="button" class="cat-btn active" data-cat="heart">심장</button>
     <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
+    <button type="button" class="cat-btn" data-cat="meds">약물</button>
   </nav>
 
   <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
@@ -2003,6 +2004,17 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-adult-meds" style="display:none;flex-direction:column;gap:12px;" aria-label="성인간호학 약물">
+    <div class="panel" style="padding:28px 18px;text-align:center;gap:8px;">
+      <div style="font-size:28px;">💊</div>
+      <div style="font-size:15px;font-weight:800;color:var(--ink);">성인간호학 약물</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+        넣고 싶은 약물이나 분류(예: 심혈관계 · 이뇨제 · 항응고제 · 진통제)를 보내 주면<br>
+        기전 · 부작용 · 국시 핵심 포인트로 깔끔하게 채워 넣을게!
       </div>
     </div>
   </section>
@@ -3701,10 +3713,11 @@
   renderRhythmMeta();
   requestAnimationFrame(drawEcg);
 
-  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질) ---
-  const catBtns = document.querySelectorAll(".cat-btn");
+  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질 <-> 약물) ---
+  const catBtns = document.querySelectorAll("#subject-adult > .cat-bar .cat-btn");
   const heartSubBar = document.getElementById("heart-subcat-bar");
   const viewAbe = document.getElementById("view-abe");
+  const viewAdultMeds = document.getElementById("view-adult-meds");
 
   catBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -3716,9 +3729,18 @@
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
         ecgActive = false;
+        viewAdultMeds.style.display = "none";
         viewAbe.classList.add("active");
+      } else if (cat === "meds") {
+        heartSubBar.style.display = "none";
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        ecgActive = false;
+        viewAbe.classList.remove("active");
+        viewAdultMeds.style.display = "flex";
       } else {
         viewAbe.classList.remove("active");
+        viewAdultMeds.style.display = "none";
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
         if (activeSub && activeSub.getAttribute("data-subcat") === "arrhythmia") {
