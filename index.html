@@ -6081,8 +6081,15 @@
     if (anginaQuizExp) anginaQuizExp.innerHTML = "";
 
     const nums = ["①", "②", "③", "④", "⑤"];
-    anginaQuizOpts.innerHTML = q.opts.map((opt, idx) =>
-      `<button type="button" class="quiz-opt" data-idx="${idx}">${nums[idx]} ${opt}</button>`
+    const order = q.opts.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const shuffledAns = order.indexOf(q.ans);
+
+    anginaQuizOpts.innerHTML = order.map((origIdx, dispIdx) =>
+      `<button type="button" class="quiz-opt" data-idx="${dispIdx}">${nums[dispIdx]} ${q.opts[origIdx]}</button>`
     ).join("");
 
     anginaQuizOpts.querySelectorAll(".quiz-opt").forEach(btn => {
@@ -6090,19 +6097,20 @@
         if (anginaQuizAnswered) return;
         anginaQuizAnswered = true;
         const pick = Number(btn.getAttribute("data-idx"));
-        const ok = pick === q.ans;
+        const ok = pick === shuffledAns;
         anginaQuizOpts.querySelectorAll(".quiz-opt").forEach((b, i) => {
           b.disabled = true;
-          if (i === q.ans) b.classList.add("correct");
+          if (i === shuffledAns) b.classList.add("correct");
           else if (i === pick && !ok) b.classList.add("wrong");
         });
         if (anginaQuizVerd) {
-          anginaQuizVerd.textContent = ok ? "정답이에요!" : `오답이에요 (정답: ${nums[q.ans]})`;
+          anginaQuizVerd.textContent = ok ? "정답이에요!" : `오답이에요 (정답: ${nums[shuffledAns]})`;
         }
         if (anginaQuizExp) {
-          anginaQuizExp.innerHTML = q.exp.map((line, ei) => {
-            const color = ei === q.ans ? "#6EE7B7" : "#FDA4AF";
-            return `<div><strong style="color:${color};">${line.slice(0, 1)}</strong>${line.slice(1)}</div>`;
+          anginaQuizExp.innerHTML = order.map((origIdx, dispIdx) => {
+            const rawLine = (q.exp[origIdx] || "").replace(/^[①②③④⑤]\s*/, "");
+            const color = origIdx === q.ans ? "#6EE7B7" : "#FDA4AF";
+            return `<div><strong style="color:${color};">${nums[dispIdx]}</strong> ${rawLine}</div>`;
           }).join("");
         }
         if (anginaQuizFb) {
