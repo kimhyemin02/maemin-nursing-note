@@ -2202,7 +2202,7 @@
         <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
           • <strong>유발</strong>: 운동 · 스트레스 · 추위 · 과식 (산소 요구량 ↑)<br>
           • <strong>양상</strong>: 흉골하 쥐어짜는 통증 · <strong>3~5분(보통 15분 이내)</strong> · 왼팔/턱 방사통<br>
-          • <strong>완화</strong>: <strong>휴식 · 니트로글리세린(NTG)</strong>으로 잘 가라앉음<br>
+          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button></strong>으로 잘 가라앉음<br>
           • <strong>EKG</strong>: 발작 시 <strong>ST 분절 하강 · T파 역전</strong> (안정 시 정상)
         </div>
       </div>
@@ -2217,7 +2217,7 @@
         <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
           • <strong>기전</strong>: 죽상반 파열 → 혈전으로 관상동맥 부분 폐쇄<br>
           • <strong>양상</strong>: <strong>안정 시에도 발생</strong> · 빈도/강도/시간(<strong>15~20분↑</strong>) 점점 악화<br>
-          • <strong>완화</strong>: <strong>휴식 · NTG에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
+          • <strong>완화</strong>: <strong>휴식 · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button>에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
           • <strong>구별</strong>: EKG ST 하강/T 역전 · <strong>Troponin 정상</strong> (상승하면 NSTEMI)
         </div>
       </div>
@@ -2233,7 +2233,7 @@
           • <strong>기전</strong>: 동맥경화 없이도 <strong>관상동맥 일시적 경련(연축)</strong><br>
           • <strong>양상</strong>: <strong>새벽 · 이른 아침 휴식 중</strong> 갑자기 발생 · 흡연/찬 공기 유발<br>
           • <strong>EKG</strong>: 발작 시 <strong>일시적 ST 분절 상승</strong> (끝나면 정상 복귀)<br>
-          • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · NTG</strong> *(β차단제는 연축 악화 주의!)*
+          • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · <button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button></strong> *(β차단제는 연축 악화 주의!)*
         </div>
       </div>
     </div>
@@ -2254,7 +2254,7 @@
             <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
           </div>
           <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
-          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <strong>아스피린, 헤파린</strong> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안 아스피린, 클로피도그렐(플라빅스)</strong>을 복용!</div>
+          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <strong>아스피린</strong>, <button type="button" class="tap-badge rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 헤파린 →</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안 아스피린, 클로피도그렐(플라빅스)</strong>을 복용!</div>
         </div>
         <div id="angina-pop-cabg" class="ecg-speech-bubble rose" style="display:none;flex-direction:column;gap:7px;--tail-x:84px;margin-top:2px;">
           <div class="ecg-speech-head">
@@ -2268,7 +2268,7 @@
             <strong style="color:#FDE68A;">퇴원 교육</strong><br>
             · <strong>금연</strong> (혈관 수축 위험)<br>
             · <strong>식이</strong> (저염식이, 콜레스테롤 조절)<br>
-            · <strong>운동</strong> (NTG 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
+            · <strong>운동</strong> (<button type="button" class="tap-badge amber" data-open-ntg="true" style="padding:2px 8px;font-size:11px;margin:0 2px;vertical-align:middle;">💊 NTG ▾</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
           </div>
         </div>
       </div>
@@ -4680,6 +4680,14 @@
     };
     anginaNtgBtn.addEventListener("click", () => toggleNtg());
     if (anginaNtgClose) anginaNtgClose.addEventListener("click", () => toggleNtg(false));
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-ntg]");
+      if (!trigger) return;
+      toggleNtg(true);
+      setTimeout(() => {
+        anginaNtgPop.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 40);
+    });
   }
 
   const anginaPciBtn = document.getElementById("angina-pci-btn");
@@ -4788,15 +4796,19 @@
       vf: "심실세동",
       asystole: "심실무수축"
     };
-    const rKey = activeRhythm ? activeRhythm.getAttribute("data-rhythm") : null;
+    const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
+    const rKey = (subKey === "arrhythmia" && activeRhythm) ? activeRhythm.getAttribute("data-rhythm") : null;
     jumpReturnState = {
-      subcat: activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia",
+      subcat: subKey,
       rhythm: rKey,
       scrollY: window.scrollY || window.pageYOffset || 0
     };
     if (jumpBackBtn && jumpBackBar) {
-      const originLabel = (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
-      jumpBackBtn.textContent = `← ${originLabel}으로 돌아가기`;
+      const originLabel = subKey === "angina"
+        ? "협심증"
+        : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
+      const suffix = originLabel === "협심증" ? "으로" : "으로";
+      jumpBackBtn.textContent = `← ${originLabel}${suffix} 돌아가기`;
       jumpBackBar.classList.add("show");
     }
 
