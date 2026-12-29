@@ -2157,12 +2157,12 @@
 
     <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
       <button type="button" class="meds-acc-btn" data-meds-target="adult-meds-anticoag" aria-expanded="false">
-        <span>항응고제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">혈전 생성 · 커짐 예방</span></span>
+        <span>항응고제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">혈전 생성 · 커짐 <strong style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">예방</strong></span></span>
         <span class="meds-acc-chev">▾</span>
       </button>
 
       <div id="adult-meds-anticoag" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
-        <div class="elyte-card" style="gap:9px;">
+        <div id="med-card-heparin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14.5px;color:var(--ink);">1. 고분자량 헤파린 (UFH · 비분획)</strong>
             <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">IV · SC</span>
@@ -2200,7 +2200,7 @@
           </div>
         </div>
 
-        <div class="elyte-card" style="gap:9px;">
+        <div id="med-card-warfarin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong style="font-size:14.5px;color:var(--ink);">3. 경구 항응고제 (비타민 K 길항제)</strong>
             <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">PO 경구</span>
@@ -3264,7 +3264,7 @@
         ["QRS 폭", "대부분 좁음 (정상)"],
         ["핵심 약물", "항응고제(와파린·NOAC) + 맥박수 조절"]
       ],
-      tip: "<strong>왜 헤파린, 와파린 등 항응고제를 쓸까?</strong><br>심방이 힘차게 안 짜주니까 혈액이 고이는 부분이 있어 <strong>혈전</strong>이 생길 수 있기 때문!<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;'><button type='button' class='tap-badge rose' data-ecgpop='heparin' aria-expanded='false'>💊 헤파린 ▾</button><button type='button' class='tap-badge amber' data-ecgpop='warfarin' aria-expanded='false'>💊 와파린 ▾</button><button type='button' class='tap-badge' data-ecgpop='afib-cv' aria-expanded='false'>⚡ 동기화 심장율동전환술 (Cardioversion) ▾</button></div><div id='ecg-pop-heparin' class='ecg-speech-bubble rose' style='display:none;--tail-x:36px;'><div class='ecg-speech-head'><strong style='color:#FDA4AF;font-size:13.5px;'>헤파린 (Heparin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='heparin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>aPTT (정상 25~35초)</b>, <b>PTT (정상 60~70초)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 치료 목표는 보통 정상치의 1.5~2.5배</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDA4AF;'>프로타민</b> 투여</div></div><div id='ecg-pop-warfarin' class='ecg-speech-bubble amber' style='display:none;--tail-x:132px;'><div class='ecg-speech-head'><strong style='color:#FDE047;font-size:13.5px;'>와파린 (Warfarin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='warfarin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>PT (정상 11~13초)</b> / <b>INR (정상 0.8~1.2)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 항응고 치료 목표 INR은 보통 2.0~3.0</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDE047;'>Vita K</b> 투여</div></div><div id='ecg-pop-afib-cv' class='ecg-speech-bubble' style='display:none;--tail-x:84px;'><div class='ecg-speech-head'><strong style='color:#7DD3FC;font-size:13.5px;'>동기화 심장율동전환술 (Cardioversion)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='afib-cv' aria-label='닫기'>×</button></div><div>심장 주기의 <b>R파에 맞추어</b> 전기적 자극을 주는 것</div><img src='defib-sync.jpg' alt='제세동기 sync 버튼' style='display:block;width:100%;max-width:340px;height:auto;border-radius:8px;margin:8px auto;border:1px solid rgba(148,163,184,0.35);background:#FFFFFF;'><div style='font-size:12px;color:#E0F2FE;'>적용 시 제세동기의 <b>synchronizing(Sync) 버튼</b>을 눌러 <b>ON 상태</b>로 변경해야 함.</div><div style='margin-top:6px;font-size:11.5px;color:#94A3B8;'>※ 심방세동이 48시간 이상 지속됐다면 혈전 위험 때문에 항응고 치료 또는 경식도심초음파(TEE) 확인 후 시행!</div></div>"
+      tip: "<strong>왜 헤파린, 와파린 등 항응고제를 쓸까?</strong><br>심방이 힘차게 안 짜주니까 혈액이 고이는 부분이 있어 <strong>혈전</strong>이 생길 수 있기 때문!<div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;'><button type='button' class='tap-badge rose' data-medjump='adult-meds-anticoag' data-medcard='med-card-heparin'>💊 헤파린 →</button><button type='button' class='tap-badge amber' data-medjump='adult-meds-anticoag' data-medcard='med-card-warfarin'>💊 와파린 →</button><button type='button' class='tap-badge' data-ecgpop='afib-cv' aria-expanded='false'>⚡ 동기화 심장율동전환술 (Cardioversion) ▾</button></div><div id='ecg-pop-heparin' class='ecg-speech-bubble rose' style='display:none;--tail-x:36px;'><div class='ecg-speech-head'><strong style='color:#FDA4AF;font-size:13.5px;'>헤파린 (Heparin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='heparin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>aPTT (정상 25~35초)</b>, <b>PTT (정상 60~70초)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 치료 목표는 보통 정상치의 1.5~2.5배</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDA4AF;'>프로타민</b> 투여</div></div><div id='ecg-pop-warfarin' class='ecg-speech-bubble amber' style='display:none;--tail-x:132px;'><div class='ecg-speech-head'><strong style='color:#FDE047;font-size:13.5px;'>와파린 (Warfarin)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='warfarin' aria-label='닫기'>×</button></div><div>· 항응고제</div><div>· 예방적 차원에서 사용</div><div>· <b>PT (정상 11~13초)</b> / <b>INR (정상 0.8~1.2)</b> 모니터링 필요<br><span style='font-size:11.5px;color:#94A3B8;'>※ 항응고 치료 목표 INR은 보통 2.0~3.0</span></div><div>· 정상 수치보다 증가 시 해독제로 <b style='color:#FDE047;'>Vita K</b> 투여</div></div><div id='ecg-pop-afib-cv' class='ecg-speech-bubble' style='display:none;--tail-x:84px;'><div class='ecg-speech-head'><strong style='color:#7DD3FC;font-size:13.5px;'>동기화 심장율동전환술 (Cardioversion)</strong><button type='button' class='ecg-speech-close' data-ecgpop-close='afib-cv' aria-label='닫기'>×</button></div><div>심장 주기의 <b>R파에 맞추어</b> 전기적 자극을 주는 것</div><img src='defib-sync.jpg' alt='제세동기 sync 버튼' style='display:block;width:100%;max-width:340px;height:auto;border-radius:8px;margin:8px auto;border:1px solid rgba(148,163,184,0.35);background:#FFFFFF;'><div style='font-size:12px;color:#E0F2FE;'>적용 시 제세동기의 <b>synchronizing(Sync) 버튼</b>을 눌러 <b>ON 상태</b>로 변경해야 함.</div><div style='margin-top:6px;font-size:11.5px;color:#94A3B8;'>※ 심방세동이 48시간 이상 지속됐다면 혈전 위험 때문에 항응고 치료 또는 경식도심초음파(TEE) 확인 후 시행!</div></div>"
     },
     aflutter: {
       name: "심방조동 (Atrial Flutter)",
@@ -3968,6 +3968,37 @@
       btn.classList.toggle("active", !open);
       btn.setAttribute("aria-expanded", String(!open));
     });
+  });
+
+  // --- Jump from ECG badges directly to Adult Nursing Meds accordion ---
+  document.addEventListener("click", (e) => {
+    const jumpBtn = e.target.closest("[data-medjump]");
+    if (!jumpBtn) return;
+    const accId = jumpBtn.getAttribute("data-medjump");
+    const cardId = jumpBtn.getAttribute("data-medcard");
+    const medsTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="meds"]');
+    if (medsTab) medsTab.click();
+    const accBtn = document.querySelector(`#view-adult-meds .meds-acc-btn[data-meds-target="${accId}"]`);
+    const accPanel = accId ? document.getElementById(accId) : null;
+    if (accPanel && accBtn) {
+      accPanel.style.display = "flex";
+      accBtn.classList.add("active");
+      accBtn.setAttribute("aria-expanded", "true");
+    }
+    const targetEl = (cardId && document.getElementById(cardId)) || accBtn;
+    if (targetEl) {
+      setTimeout(() => {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (cardId) {
+          targetEl.style.borderColor = "#FDE68A";
+          targetEl.style.boxShadow = "0 0 0 2px rgba(253,230,138,0.55), 0 0 18px rgba(253,230,138,0.28)";
+          setTimeout(() => {
+            targetEl.style.borderColor = "";
+            targetEl.style.boxShadow = "";
+          }, 1800);
+        }
+      }, 60);
+    }
   });
 
   // --- Acid-Base & Electrolyte Sub-tabs + ABG Simulator ---
