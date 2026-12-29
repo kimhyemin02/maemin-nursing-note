@@ -885,16 +885,21 @@
     border-color: rgba(248, 113, 113, 0.72);
     color: #FEF2F2;
   }
-  .rhythm-btn.pacemaker {
+  .rhythm-special-row {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rhythm-btn.pacemaker {
     background: linear-gradient(180deg, #0EA5E9 0%, #0369A1 100%);
     border: 1.5px solid #7DD3FC;
     border-bottom: 4px solid #075985;
     color: #FFFFFF;
     font-weight: 800;
-    font-size: 13.5px;
+    font-size: 13px;
     letter-spacing: 0.01em;
-    padding: 11px 14px;
+    padding: 11px 10px;
     border-radius: 12px;
     box-shadow: 0 5px 16px rgba(14, 165, 233, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
     transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
@@ -911,6 +916,32 @@
     border-bottom-color: #155E75;
     color: #FFFFFF;
     box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45), 0 6px 18px rgba(6, 182, 212, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  }
+  .rhythm-btn.ecg-quiz-btn {
+    background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
+    border: 1.5px solid #FDE68A;
+    border-bottom: 4px solid #78350F;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    padding: 11px 10px;
+    border-radius: 12px;
+    box-shadow: 0 5px 16px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  }
+  .rhythm-btn.ecg-quiz-btn:hover { filter: brightness(1.08); }
+  .rhythm-btn.ecg-quiz-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+  }
+  .rhythm-btn.ecg-quiz-btn.active {
+    background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+    border-color: #FEF9C3;
+    border-bottom-color: #92400E;
+    color: #0F172A;
+    box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45), 0 6px 18px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   .ecg-monitor {
@@ -2072,7 +2103,23 @@
       <button type="button" class="rhythm-btn shock" data-rhythm="vt">심실빈맥</button>
       <button type="button" class="rhythm-btn shock" data-rhythm="vf">심실세동</button>
       <button type="button" class="rhythm-btn" data-rhythm="asystole">심실무수축</button>
-      <button type="button" class="rhythm-btn pacemaker" data-rhythm="pacemaker">⚡ 인공심장박동조율기</button>
+      <div class="rhythm-special-row">
+        <button type="button" class="rhythm-btn pacemaker" data-rhythm="pacemaker">⚡ 인공심장박동조율기</button>
+        <button type="button" class="rhythm-btn ecg-quiz-btn" data-rhythm="ecgquiz">📝 부정맥 문제</button>
+      </div>
+    </div>
+
+    <!-- Arrhythmia Quiz View -->
+    <div id="ecg-quiz-box" style="display:none;flex-direction:column;gap:12px;">
+      <div class="elyte-card" style="gap:8px;border-color:rgba(251,191,36,0.48);background:linear-gradient(180deg,rgba(245,158,11,0.10),rgba(15,23,42,0.86));">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15px;color:#FEF08A;">📝 부정맥 문제 모아보기</strong>
+          <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);border-radius:999px;padding:2px 9px;">준비 완료</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          국시 기출이나 헷갈리는 부정맥 문제를 보내 주면 여기에 바로 네모 박스 + 출처 표기로 차곡차곡 추가해 둘게!
+        </div>
+      </div>
     </div>
 
     <!-- Static Pacemaker Guide View (no live ECG) -->
@@ -2588,8 +2635,14 @@
 
   <section id="view-adult-meds" style="display:none;flex-direction:column;gap:10px;" aria-label="성인간호학 약물">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
-      <span><strong style="color:#6EE7B7;">범례</strong> : 성분명 <span style="color:#93C5FD;font-weight:700;">[약명]</span></span>
-      <span style="color:var(--muted);font-size:11px;">약물 구분 : <b>/</b></span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span><strong style="color:#6EE7B7;">범례</strong> : 성분명 <span style="color:#93C5FD;font-weight:700;">[약명]</span></span>
+        <span style="color:var(--muted);font-size:11px;">구분 : <b>/</b></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="meds-expand-all" style="font-family:inherit;font-size:11.5px;font-weight:700;color:#A7F3D0;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.42);border-radius:7px;padding:4px 9px;cursor:pointer;">모두 열기</button>
+        <button type="button" id="meds-collapse-all" style="font-family:inherit;font-size:11.5px;font-weight:700;color:#CBD5E1;background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.32);border-radius:7px;padding:4px 9px;cursor:pointer;">모두 닫기</button>
+      </div>
     </div>
 
     <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
@@ -4081,6 +4134,7 @@
   let ecgSpeed = 0.85;
   const ecgBasicsBox = document.getElementById("ecg-basics-box");
   const ecgPacemakerBox = document.getElementById("ecg-pacemaker-box");
+  const ecgQuizBox = document.getElementById("ecg-quiz-box");
   const ecgLiveBox   = document.getElementById("ecg-live-box");
   const ecgCanvas    = document.getElementById("ecg-canvas");
   const ecgCtx       = ecgCanvas ? ecgCanvas.getContext("2d") : null;
@@ -4102,17 +4156,27 @@
     if (curRhythm === "basics") {
       if (ecgBasicsBox) ecgBasicsBox.classList.add("active");
       if (ecgPacemakerBox) ecgPacemakerBox.style.display = "none";
+      if (ecgQuizBox) ecgQuizBox.style.display = "none";
       if (ecgLiveBox) ecgLiveBox.style.display = "none";
       return;
     }
     if (curRhythm === "pacemaker") {
       if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
       if (ecgPacemakerBox) ecgPacemakerBox.style.display = "flex";
+      if (ecgQuizBox) ecgQuizBox.style.display = "none";
+      if (ecgLiveBox) ecgLiveBox.style.display = "none";
+      return;
+    }
+    if (curRhythm === "ecgquiz") {
+      if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
+      if (ecgPacemakerBox) ecgPacemakerBox.style.display = "none";
+      if (ecgQuizBox) ecgQuizBox.style.display = "flex";
       if (ecgLiveBox) ecgLiveBox.style.display = "none";
       return;
     }
     if (ecgBasicsBox) ecgBasicsBox.classList.remove("active");
     if (ecgPacemakerBox) ecgPacemakerBox.style.display = "none";
+    if (ecgQuizBox) ecgQuizBox.style.display = "none";
     if (ecgLiveBox) ecgLiveBox.style.display = "flex";
     const r = rhythms[curRhythm];
     if (!ecgName || !r) return;
@@ -4989,6 +5053,22 @@
     btn.setAttribute("aria-pressed", String(isOpen));
   });
 
+  const setAllMedsOpen = (open) => {
+    document.querySelectorAll("#view-adult-meds .meds-acc-btn").forEach(btn => {
+      const targetId = btn.getAttribute("data-meds-target");
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      panel.style.display = open ? "flex" : "none";
+      btn.classList.toggle("active", open);
+      btn.setAttribute("aria-expanded", String(open));
+      const wrap = btn.closest(".meds-acc-item");
+      if (wrap) wrap.classList.toggle("is-open", open);
+    });
+    if (typeof saveNavState === "function") saveNavState();
+  };
+  document.getElementById("meds-expand-all")?.addEventListener("click", () => setAllMedsOpen(true));
+  document.getElementById("meds-collapse-all")?.addEventListener("click", () => setAllMedsOpen(false));
+
   // --- Horizontal Accordion Bars Toggle (약물 · 협심증 공통) ---
   document.querySelectorAll(".meds-acc-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -5053,7 +5133,8 @@
       vt: "심실빈맥",
       vf: "심실세동",
       asystole: "심실무수축",
-      pacemaker: "인공심장박동조율기"
+      pacemaker: "인공심장박동조율기",
+      ecgquiz: "부정맥 문제"
     };
     const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
     const rKey = (subKey === "arrhythmia" && activeRhythm) ? activeRhythm.getAttribute("data-rhythm") : null;
