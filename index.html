@@ -2128,7 +2128,7 @@
         <button type="button" class="angina-mode-btn" data-angina="unstable">불안정형</button>
         <button type="button" class="angina-mode-btn" data-angina="variant">변이형</button>
       </div>
-      <svg id="angina-heart-svg" viewBox="0 0 420 270" width="100%" style="display:block;border-radius:12px;background:#0F172A;aspect-ratio:420/270;max-width:560px;margin:0 auto;" aria-label="심장 겉면 관상동맥 모형"></svg>
+      <svg id="angina-heart-svg" viewBox="0 0 880 680" width="100%" style="display:block;border-radius:12px;background:#0F172A;aspect-ratio:880/680;max-width:740px;margin:0 auto;" aria-label="심장 겉면 관상동맥 모형"></svg>
       <div id="angina-model-note" style="font-size:11.8px;line-height:1.48;color:#CBD5E1;background:rgba(30,41,59,0.72);border-radius:8px;padding:7px 10px;"></div>
     </div>
 
@@ -4447,132 +4447,111 @@
 
     const ischemiaLayer = mode === "normal" ? "" :
       mode === "stable"
-        ? `<ellipse class="ischemia-pulse" cx="144" cy="186" rx="34" ry="26" fill="#F59E0B" opacity="0.28"/>`
+        ? `<ellipse class="ischemia-pulse" cx="350" cy="542" rx="68" ry="62" fill="#F59E0B" opacity="0.24"/>`
         : mode === "unstable"
-        ? `<ellipse class="ischemia-pulse" cx="148" cy="190" rx="44" ry="34" fill="#6366F1" opacity="0.46"/>
-           <text x="152" y="198" text-anchor="middle" font-size="10.5" font-weight="900" fill="#E0E7FF">허혈!</text>`
-        : `<ellipse class="ischemia-pulse" cx="144" cy="186" rx="38" ry="28" fill="#8B5CF6" opacity="0.34"/>
-           <text x="148" y="194" text-anchor="middle" font-size="10" font-weight="900" fill="#EDE9FE">연축!</text>`;
+        ? `<ellipse class="ischemia-pulse" cx="350" cy="542" rx="82" ry="72" fill="#6366F1" opacity="0.42"/>
+           <text x="350" y="550" text-anchor="middle" font-size="22" font-weight="900" fill="#E0E7FF" stroke="#1E1B4B" stroke-width="4" paint-order="stroke">허혈!</text>`
+        : `<ellipse class="ischemia-pulse" cx="350" cy="542" rx="74" ry="66" fill="#8B5CF6" opacity="0.32"/>
+           <text x="350" y="550" text-anchor="middle" font-size="21" font-weight="900" fill="#EDE9FE" stroke="#2E1065" stroke-width="4" paint-order="stroke">연축!</text>`;
 
     const surfaceLesion =
       mode === "stable"
-        ? `<ellipse cx="131" cy="144" rx="8" ry="5.5" fill="#FACC15" stroke="#FEF08A" stroke-width="1.2"/>`
+        ? `<ellipse cx="361" cy="430" rx="14" ry="10" fill="#FACC15" stroke="#FEF08A" stroke-width="2.4"/>`
         : mode === "unstable"
-        ? `<ellipse cx="131" cy="144" rx="9" ry="6.5" fill="#FACC15" opacity="0.85"/>
-           <circle cx="133" cy="147" r="6.8" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.4"/>`
+        ? `<ellipse cx="361" cy="430" rx="15" ry="11" fill="#FACC15" opacity="0.9"/>
+           <circle cx="363" cy="434" r="12" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="2.6"/>`
         : mode === "variant"
-        ? `<path d="M 122 141 Q 131 146 122 151 M 140 141 Q 131 146 140 151" fill="none" stroke="#C4B5FD" stroke-width="2.2" stroke-linecap="round"/>`
+        ? `<path d="M 342 418 Q 361 430 342 442 M 380 418 Q 361 430 380 442" fill="none" stroke="#DDD6FE" stroke-width="4.2" stroke-linecap="round"/>`
         : "";
 
     let zoomInterior = "";
     if (mode === "normal") {
       zoomInterior = `
-        <path id="p-zoom-lumen" d="M 262 142 L 398 142" fill="none" stroke="none"/>
-        <rect x="260" y="114" width="140" height="56" rx="10" fill="#450A0A"/>
-        <rect x="260" y="106" width="140" height="10" rx="4" fill="#DC2626"/>
-        <rect x="260" y="168" width="140" height="10" rx="4" fill="#DC2626"/>
-        ${anginaBead("p-zoom-lumen", "1.4s", 0, "#FCA5A5", 5)}
-        ${anginaBead("p-zoom-lumen", "1.4s", 0.46, "#EF4444", 5)}
-        ${anginaBead("p-zoom-lumen", "1.4s", 0.92, "#FCA5A5", 5)}
+        <path id="p-zoom-lumen" d="M 582 340 L 836 340" fill="none" stroke="none"/>
+        <rect x="576" y="288" width="266" height="104" rx="16" fill="#450A0A"/>
+        <rect x="576" y="272" width="266" height="18" rx="7" fill="#DC2626"/>
+        <rect x="576" y="390" width="266" height="18" rx="7" fill="#DC2626"/>
+        ${anginaBead("p-zoom-lumen", "1.4s", 0, "#FCA5A5", 9.5)}
+        ${anginaBead("p-zoom-lumen", "1.4s", 0.46, "#EF4444", 9.5)}
+        ${anginaBead("p-zoom-lumen", "1.4s", 0.92, "#FCA5A5", 9.5)}
       `;
     } else if (mode === "stable") {
       zoomInterior = `
-        <path id="p-zoom-lumen" d="M 262 142 Q 330 157 398 142" fill="none" stroke="none"/>
-        <rect x="260" y="114" width="140" height="56" rx="10" fill="#450A0A"/>
-        <rect x="260" y="106" width="140" height="10" rx="4" fill="#DC2626"/>
-        <rect x="260" y="168" width="140" height="10" rx="4" fill="#DC2626"/>
-        <path d="M 278 116 Q 330 150 382 116 Z" fill="#EAB308" stroke="#FEF08A" stroke-width="1.3"/>
-        <text x="330" y="128" text-anchor="middle" font-size="9" font-weight="900" fill="#422006">죽상반</text>
-        ${anginaBead("p-zoom-lumen", "3.0s", 0, "#FCA5A5", 4.4)}
-        ${anginaBead("p-zoom-lumen", "3.0s", 1.5, "#EF4444", 4.4)}
+        <path id="p-zoom-lumen" d="M 582 342 Q 710 370 836 342" fill="none" stroke="none"/>
+        <rect x="576" y="288" width="266" height="104" rx="16" fill="#450A0A"/>
+        <rect x="576" y="272" width="266" height="18" rx="7" fill="#DC2626"/>
+        <rect x="576" y="390" width="266" height="18" rx="7" fill="#DC2626"/>
+        <path d="M 612 290 Q 710 356 806 290 Z" fill="#EAB308" stroke="#FEF08A" stroke-width="2.5"/>
+        <text x="710" y="314" text-anchor="middle" font-size="18" font-weight="900" fill="#422006">죽상반</text>
+        ${anginaBead("p-zoom-lumen", "3.0s", 0, "#FCA5A5", 8.2)}
+        ${anginaBead("p-zoom-lumen", "3.0s", 1.5, "#EF4444", 8.2)}
       `;
     } else if (mode === "unstable") {
       zoomInterior = `
-        <path id="p-zoom-lumen" d="M 262 146 L 310 150 Q 332 162 356 150 L 398 146" fill="none" stroke="none"/>
-        <rect x="260" y="114" width="140" height="56" rx="10" fill="#450A0A"/>
-        <rect x="260" y="106" width="140" height="10" rx="4" fill="#DC2626"/>
-        <rect x="260" y="168" width="140" height="10" rx="4" fill="#DC2626"/>
-        <path d="M 276 116 Q 324 146 376 116 Z" fill="#EAB308" stroke="#FEF08A" stroke-width="1.2"/>
-        <ellipse cx="332" cy="145" rx="22" ry="15" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.6"/>
-        <text x="332" y="148" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FEE2E2">혈전!</text>
-        ${anginaBead("p-zoom-lumen", "6.2s", 0, "#FCA5A5", 3.6)}
+        <path id="p-zoom-lumen" d="M 582 346 L 668 354 Q 710 376 754 354 L 836 346" fill="none" stroke="none"/>
+        <rect x="576" y="288" width="266" height="104" rx="16" fill="#450A0A"/>
+        <rect x="576" y="272" width="266" height="18" rx="7" fill="#DC2626"/>
+        <rect x="576" y="390" width="266" height="18" rx="7" fill="#DC2626"/>
+        <path d="M 608 290 Q 702 350 798 290 Z" fill="#EAB308" stroke="#FEF08A" stroke-width="2.4"/>
+        <ellipse cx="710" cy="346" rx="42" ry="28" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="3"/>
+        <text x="710" y="352" text-anchor="middle" font-size="19" font-weight="900" fill="#FEE2E2">혈전!</text>
+        ${anginaBead("p-zoom-lumen", "6.2s", 0, "#FCA5A5", 6.8)}
       `;
     } else {
       zoomInterior = `
-        <path id="p-zoom-lumen" d="M 262 142 L 398 142" fill="none" stroke="none"/>
-        <rect x="260" y="114" width="140" height="56" rx="10" fill="#450A0A"/>
+        <path id="p-zoom-lumen" d="M 582 340 L 836 340" fill="none" stroke="none"/>
+        <rect x="576" y="288" width="266" height="104" rx="16" fill="#450A0A"/>
         <g class="spasm-top">
-          <path d="M 260 106 L 400 106 L 400 118 Q 330 132 260 118 Z" fill="#A855F7" stroke="#DDD6FE" stroke-width="1.2"/>
-          <path d="M 322 98 L 322 106 M 338 98 L 338 106" stroke="#DDD6FE" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 576 272 L 842 272 L 842 294 Q 710 322 576 294 Z" fill="#A855F7" stroke="#DDD6FE" stroke-width="2.4"/>
+          <path d="M 694 256 L 694 272 M 726 256 L 726 272" stroke="#DDD6FE" stroke-width="3.2" stroke-linecap="round"/>
         </g>
         <g class="spasm-bot">
-          <path d="M 260 178 L 400 178 L 400 166 Q 330 152 260 166 Z" fill="#A855F7" stroke="#DDD6FE" stroke-width="1.2"/>
-          <path d="M 322 186 L 322 178 M 338 186 L 338 178" stroke="#DDD6FE" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 576 408 L 842 408 L 842 386 Q 710 358 576 386 Z" fill="#A855F7" stroke="#DDD6FE" stroke-width="2.4"/>
+          <path d="M 694 424 L 694 408 M 726 424 L 726 408" stroke="#DDD6FE" stroke-width="3.2" stroke-linecap="round"/>
         </g>
-        ${anginaBead("p-zoom-lumen", "3.0s", 0, "#DDD6FE", 4.2)}
-        ${anginaBead("p-zoom-lumen", "3.0s", 1.5, "#C4B5FD", 4.2)}
+        ${anginaBead("p-zoom-lumen", "3.0s", 0, "#DDD6FE", 8)}
+        ${anginaBead("p-zoom-lumen", "3.0s", 1.5, "#C4B5FD", 8)}
       `;
     }
 
     anginaSvg.innerHTML = `
-      <defs>
-        <radialGradient id="anginaHeartGrad" cx="38%" cy="32%" r="68%">
-          <stop offset="0%" stop-color="#E11D48"/>
-          <stop offset="55%" stop-color="#9F1239"/>
-          <stop offset="100%" stop-color="#4C0519"/>
-        </radialGradient>
-        <linearGradient id="anginaAortaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#F43F5E"/>
-          <stop offset="100%" stop-color="#BE123C"/>
-        </linearGradient>
-      </defs>
+      <!-- Realistic Anterior Human Heart Illustration -->
+      <image href="angina-heart.jpg" x="0" y="5" width="520" height="669" preserveAspectRatio="xMidYMid meet"/>
 
-      <!-- Great vessels -->
-      <path d="M 104 92 L 104 42 C 104 20 144 20 144 48 L 144 82" fill="none" stroke="url(#anginaAortaGrad)" stroke-width="19" stroke-linecap="round"/>
-      <path d="M 78 96 L 78 52" fill="none" stroke="#3B82F6" stroke-width="13" stroke-linecap="round" opacity="0.88"/>
-      <path d="M 122 92 C 128 62 154 58 172 64" fill="none" stroke="#60A5FA" stroke-width="13" stroke-linecap="round" opacity="0.82"/>
-
-      <!-- Heart silhouette -->
-      <path d="M 72 104 C 46 116 42 162 66 196 C 88 226 128 242 158 244 C 180 245 196 226 196 198 C 198 158 184 114 150 96 C 126 84 96 90 72 104 Z"
-            fill="url(#anginaHeartGrad)" stroke="#FDA4AF" stroke-width="2" stroke-opacity="0.55"/>
-
-      <!-- Subtle specular -->
-      <ellipse cx="92" cy="136" rx="18" ry="28" fill="#FFFFFF" opacity="0.08" transform="rotate(-18 92 136)"/>
-
-      <!-- Ischemia glow overlay -->
+      <!-- Subtle Ischemia Glow over LV anterior apex below LAD lesion -->
       ${ischemiaLayer}
 
-      <!-- Epicardial Coronary Arteries -->
-      <path id="p-cor-rca" d="M 98 108 C 72 124 64 162 82 198" fill="none" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round"/>
-      <path id="p-cor-lcx" d="M 118 108 C 148 110 174 128 186 154" fill="none" stroke="#FB7185" stroke-width="3.6" stroke-linecap="round" opacity="0.88"/>
-      <path id="p-cor-lad" d="M 118 108 C 126 126 130 144 136 168 C 142 192 150 214 156 232" fill="none" stroke="#F43F5E" stroke-width="5.2" stroke-linecap="round"/>
+      <!-- Pixel-exact hidden coronary artery centerlines -->
+      <path id="p-cor-rca" d="M 225 313 C 202 337 184 363 158 391 C 128 421 104 457 100 497" fill="none" stroke="none"/>
+      <path id="p-cor-lcx" d="M 340 331 C 362 351 394 357 430 363" fill="none" stroke="none"/>
+      <path id="p-cor-lad" d="M 332 313 C 344 337 354 353 358 377 C 362 410 362 440 360 475 C 358 515 354 560 349 633" fill="none" stroke="none"/>
 
-      <!-- Animated RBC beads on heart surface -->
-      ${anginaBead("p-cor-rca", m.rcaDur, 0, "#FFE4E6", 2.6)}
-      ${anginaBead("p-cor-rca", m.rcaDur, 1.2, "#FFE4E6", 2.6)}
-      ${anginaBead("p-cor-lad", m.ladDur, 0, m.flowColor, 3.0)}
-      ${anginaBead("p-cor-lad", m.ladDur, 1.4, m.flowColor, 3.0)}
+      <!-- Animated oxygenated RBC beads gliding down actual painted arteries -->
+      ${anginaBead("p-cor-rca", m.rcaDur, 0, "#FFF1F2", 5.8)}
+      ${anginaBead("p-cor-rca", m.rcaDur, 1.2, "#FFE4E6", 5.2)}
+      ${anginaBead("p-cor-lcx", "2.1s", 0.3, "#FFF1F2", 4.6)}
+      ${anginaBead("p-cor-lad", m.ladDur, 0, m.flowColor, 6.8)}
+      ${anginaBead("p-cor-lad", m.ladDur, 1.4, m.flowColor, 6.2)}
 
-      <!-- Surface lesion marker on LAD -->
+      <!-- Surface lesion marker right on LAD (361, 430) -->
       ${surfaceLesion}
 
-      <!-- Labels on heart -->
-      <text x="122" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FDA4AF">대동맥</text>
-      <text x="64" y="156" text-anchor="end" font-size="9" font-weight="800" fill="#FECDD3">RCA</text>
-      <text x="188" y="138" text-anchor="start" font-size="9" font-weight="800" fill="#FECDD3">LCx</text>
-      <text x="150" y="152" text-anchor="start" font-size="10" font-weight="900" fill="#FEF08A">LAD</text>
-      <text x="122" y="260" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">심장 앞면 (관상동맥 주행)</text>
+      <!-- Clean anatomical labels with subtle dark halo -->
+      <text x="165" y="422" text-anchor="end" font-size="18" font-weight="900" fill="#FFE4E6" stroke="#0F172A" stroke-width="5" paint-order="stroke">RCA</text>
+      <text x="412" y="346" text-anchor="start" font-size="17" font-weight="900" fill="#FFE4E6" stroke="#0F172A" stroke-width="5" paint-order="stroke">LCx</text>
+      <text x="389" y="410" text-anchor="start" font-size="20" font-weight="900" fill="#FEF08A" stroke="#0F172A" stroke-width="5" paint-order="stroke">LAD</text>
+      <text x="260" y="660" text-anchor="middle" font-size="18" font-weight="800" fill="#CBD5E1">심장 앞면 (관상동맥 주행)</text>
 
-      <!-- Magnifier connector ring -> Right cross-section -->
-      <circle cx="131" cy="144" r="14" fill="none" stroke="#FDE68A" stroke-width="1.6" stroke-dasharray="3 2"/>
-      <line x1="145" y1="144" x2="250" y2="144" stroke="#FDE68A" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.75"/>
+      <!-- Magnifier ring at LAD lesion -> right zoomed cross-section -->
+      <circle cx="361" cy="430" r="24" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-dasharray="6 4"/>
+      <line x1="385" y1="424" x2="554" y2="342" stroke="#FDE68A" stroke-width="2.6" stroke-dasharray="8 6" opacity="0.82"/>
 
-      <!-- Zoomed Vessel Cross-Section Box -->
-      <rect x="250" y="72" width="160" height="146" rx="14" fill="rgba(15,23,42,0.92)" stroke="rgba(253,230,138,0.45)" stroke-width="1.5"/>
-      <text x="330" y="92" text-anchor="middle" font-size="11.5" font-weight="900" fill="#F8FAFC">${m.lumenLabel}</text>
+      <!-- Zoomed Vessel Cross-Section Box (kept clean & big!) -->
+      <rect x="554" y="182" width="310" height="316" rx="22" fill="rgba(15,23,42,0.94)" stroke="rgba(253,230,138,0.52)" stroke-width="2.6"/>
+      <text x="709" y="232" text-anchor="middle" font-size="23" font-weight="900" fill="#F8FAFC">${m.lumenLabel}</text>
       ${zoomInterior}
-      <text x="330" y="202" text-anchor="middle" font-size="10.2" font-weight="800" fill="${m.tagColor}">${m.lumenSub}</text>
-      <text x="330" y="260" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94A3B8">LAD 단면 확대</text>
+      <text x="709" y="466" text-anchor="middle" font-size="20" font-weight="800" fill="${m.tagColor}">${m.lumenSub}</text>
+      <text x="709" y="532" text-anchor="middle" font-size="18" font-weight="800" fill="#CBD5E1">LAD 단면 확대</text>
     `;
   }
 
