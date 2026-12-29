@@ -1558,6 +1558,7 @@
   <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
     <button type="button" class="subcat-btn active" data-subcat="all" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">관련 수치 · 폐순환 · 심부전</button>
     <button type="button" class="subcat-btn" data-subcat="arrhythmia" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">심전도 · 부정맥</button>
+    <button type="button" class="subcat-btn" data-subcat="angina" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">협심증</button>
   </div>
 
   <div id="view-circulation">
@@ -2059,6 +2060,17 @@
     </div>
   </section>
 
+  <section id="view-angina" style="display:none;flex-direction:column;gap:12px;" aria-label="협심증">
+    <div class="panel" style="padding:26px 18px;text-align:center;gap:8px;">
+      <div style="font-size:26px;">🫀</div>
+      <div style="font-size:15px;font-weight:800;color:var(--ink);">협심증</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.55;">
+        안정형 · 불안정형 · 변이형(프린즈메탈) 비교랑<br>
+        니트로글리세린(NTG) 핵심 포인트 넣을 준비 완료!
+      </div>
+    </div>
+  </section>
+
   <section id="view-abe" aria-label="산-염기와 전해질">
     <div class="abe-subbar" role="tablist" aria-label="산-염기 및 전해질 세부 선택">
       <button type="button" class="subcat-btn active" data-abesub="abg" style="font-size:12px;padding:6px 13px;">산·염기 불균형 (ABGA)</button>
@@ -2143,20 +2155,21 @@
               <div class="elyte-text">
                 <b>↓ 저칼륨혈증</b>
                 구토·설사·이뇨제(푸로세미드)<br>
-                ECG: <strong>평탄한 T파 · U파</strong><br>
+                ECG: <strong>P파 소실 · 평탄한 T파 · U파</strong><br>
                 근력 약화 · 장마비 · <strong>디곡신 독성↑</strong>
               </div>
               <div class="elyte-ekg-view">
                 <div class="elyte-ekg-title">↓ 저칼륨혈증 EKG</div>
-                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="저칼륨혈증 평탄 T파와 U파">
-                  <path d="M 4 42 L 18 42 Q 25 32 32 42 L 48 42 L 53 47 L 59 10 L 66 53 L 72 47" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="저칼륨혈증 P파 소실, 평탄 T파와 U파">
+                  <path d="M 4 42 L 48 42 L 53 47 L 59 10 L 66 53 L 72 47" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M 72 47 Q 86 48 96 42" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
                   <path d="M 96 42 Q 112 24 128 42 L 176 42" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
                   <circle cx="112" cy="31" r="2.2" fill="#2563EB"/>
+                  <text x="25" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#64748B">P 소실</text>
                   <text x="84" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2563EB">ST↓·T평탄</text>
                   <text x="116" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1D4ED8">U파!</text>
                 </svg>
-                <div class="elyte-ekg-note" style="color:#1D4ED8;">ST 하강 · 납작 T파 · 뚜렷한 U파</div>
+                <div class="elyte-ekg-note" style="color:#1D4ED8;">P 소실 · ST 하강 · 납작 T · U파</div>
               </div>
             </div>
             <div class="elyte-col high has-ekg">
@@ -3865,6 +3878,7 @@
     requestAnimationFrame(drawEcg);
   }
 
+  const viewAngina = document.getElementById("view-angina");
   subBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       subBtns.forEach(b => b.classList.remove("active"));
@@ -3872,11 +3886,18 @@
       const target = btn.getAttribute("data-subcat");
       if (target === "arrhythmia") {
         viewCirc.style.display = "none";
+        if (viewAngina) viewAngina.style.display = "none";
         viewArr.classList.add("active");
         ecgActive = true;
         renderRhythmMeta();
+      } else if (target === "angina") {
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        ecgActive = false;
+        if (viewAngina) viewAngina.style.display = "flex";
       } else {
         viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
         viewCirc.style.display = "";
         ecgActive = false;
       }
@@ -4205,6 +4226,7 @@
         heartSubBar.style.display = "none";
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
         ecgActive = false;
         viewAdultMeds.style.display = "none";
         viewAbe.classList.add("active");
@@ -4212,6 +4234,7 @@
         heartSubBar.style.display = "none";
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
         ecgActive = false;
         viewAbe.classList.remove("active");
         viewAdultMeds.style.display = "flex";
@@ -4220,12 +4243,20 @@
         viewAdultMeds.style.display = "none";
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
-        if (activeSub && activeSub.getAttribute("data-subcat") === "arrhythmia") {
+        const activeSubVal = activeSub ? activeSub.getAttribute("data-subcat") : "all";
+        if (activeSubVal === "arrhythmia") {
           viewArr.classList.add("active");
           viewCirc.style.display = "none";
+          if (viewAngina) viewAngina.style.display = "none";
           ecgActive = true;
+        } else if (activeSubVal === "angina") {
+          viewArr.classList.remove("active");
+          viewCirc.style.display = "none";
+          if (viewAngina) viewAngina.style.display = "flex";
+          ecgActive = false;
         } else {
           viewArr.classList.remove("active");
+          if (viewAngina) viewAngina.style.display = "none";
           viewCirc.style.display = "";
           ecgActive = false;
         }
