@@ -2791,6 +2791,87 @@
         </div>
       </div>
     </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-antiarrhythmic-btn" class="meds-acc-btn" data-meds-target="adult-meds-antiarrhythmic" aria-expanded="false">
+        <span class="meds-acc-label">
+          <span>항부정맥제</span>
+          <span class="meds-acc-def">비정상 <strong style="color:#A5F3FC;text-decoration:underline;text-decoration-color:rgba(103,232,249,0.7);text-underline-offset:3px;">리듬 · 박동</strong> 조절</span>
+        </span>
+        <span class="meds-acc-arrow">▾</span>
+      </button>
+      <div id="adult-meds-antiarrhythmic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div id="med-card-lidocaine" class="elyte-card" style="gap:8px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">1. Class I · Na⁺ 통로 차단제</strong>
+            <span style="font-size:11px;font-weight:700;color:#7DD3FC;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:2px 8px;">심실부정맥 · PVC/VT</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            <span style="font-weight:800;color:#FEF08A;">리도카인 (Lidocaine)</span> / 프로카인아미드 (Procainamide)
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>작용</strong>: 심근 탈분극 속도 억제 → 심실 이소성 박동 차단<br>
+            • <strong>부작용 · 주의</strong>: 중추신경 독성(어지럼·졸림·경련·감각이상) · ECG 모니터링
+          </div>
+        </div>
+
+        <div id="med-card-betablocker" class="elyte-card" style="gap:8px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">2. Class II · β-차단제</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">심박수 ↓ · 교감신경 차단</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            <span style="font-weight:800;color:#FEF08A;">프로프라놀롤 (Propranolol)</span> / 메토프롤롤 (Metoprolol) / 에스몰롤 (Esmolol)
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>적응</strong>: 동빈맥 · 심방세동/조동 심박수 조절 · 협심증 · 고혈압<br>
+            • <strong>부작용 · 금기</strong>: <strong>서맥 · 저혈압</strong> · 비선택적 제제(프로프라놀롤)는 <strong>천식·COPD 기관지연축 주의!</strong> · 저혈당 증상(빈맥·떨림) 가림
+          </div>
+        </div>
+
+        <div id="med-card-amiodarone" class="elyte-card" style="gap:8px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">3. Class III · K⁺ 통로 차단제</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);border-radius:999px;padding:2px 8px;">재발성 VT/VF · AFib</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            <span style="font-weight:800;color:#FEF08A;">아미오다론 (Amiodarone)</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>작용</strong>: 재분극 지연 → 활동전위 지속시간·불응기 연장<br>
+            • <strong>부작용 · 주의</strong>: <strong>QT 연장 · 서맥 · 폐섬유화 · 갑상선 기능 이상 · 간독성 · 광과민성</strong>
+          </div>
+        </div>
+
+        <div id="med-card-ccb" class="elyte-card" style="gap:8px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">4. Class IV · Ca²⁺ 통로 차단제 (CCB)</strong>
+            <span style="font-size:11px;font-weight:700;color:#C4B5FD;background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.35);border-radius:999px;padding:2px 8px;">SVT · 심방세동</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            <span style="font-weight:800;color:#FEF08A;">베라파밀 (Verapamil)</span> / 딜티아젬 (Diltiazem)
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>작용</strong>: 방실결절(AV node) 전도 속도 ↓ · 심박수 조절<br>
+            • <strong>부작용</strong>: 서맥 · 저혈압 · 변비 · 말초부종 · 자몽주스 병용 주의
+          </div>
+        </div>
+
+        <div id="med-card-adenosine" class="elyte-card" style="gap:8px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">5. 기타 응급 핵심</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">국시 응급 단골!</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            <span style="font-weight:800;color:#FEF08A;">아데노신 (Adenosine)</span> / <span style="font-weight:800;color:#FEF08A;">아트로핀 (Atropine)</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
+            • <strong>아데노신</strong>: 발작성 상심실성 빈맥(SVT) → 반감기 매우 짧아 <strong>급속 정맥주사(IV push) + 생리식염수 플러시</strong> (일시적 무수축·안면홍조·가슴답답함)<br>
+            • <strong>아트로핀</strong>: 항콜린제 → <strong>유증상 서맥 1차</strong> (심박수 ↑ · 녹내장/전립선비대 주의)
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   </div>
 
