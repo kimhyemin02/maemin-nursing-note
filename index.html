@@ -2118,7 +2118,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;">
           <strong style="font-size:14.5px;color:var(--ink);">관상동맥</strong>
-          <span style="font-size:11.5px;font-weight:600;color:var(--muted);">심장 근육에 O₂를 주는 혈관 · 좁아지면 <b style="color:#FDE68A;">협심증</b></span>
+          <span style="font-size:11.5px;font-weight:600;color:var(--muted);">심장근육에 혈액을 공급하는 혈관이며 좁아지면 <b style="color:#FDE68A;">협심증</b>에 걸릴 수 있다.</span>
         </div>
         <span id="angina-model-tag" style="font-size:10.5px;font-weight:800;color:#6EE7B7;">혈류 원활 · 정상</span>
       </div>
@@ -2132,9 +2132,24 @@
       <div id="angina-model-note" style="font-size:11.8px;line-height:1.48;color:#CBD5E1;background:rgba(30,41,59,0.72);border-radius:8px;padding:7px 10px;"></div>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
-      <span><strong style="color:#6EE7B7;">핵심</strong> : 관상동맥 혈류 ↓ → 심근 허혈 (<strong>심근 괴사 없음</strong>)</span>
-      <span style="color:var(--muted);font-size:11px;">Troponin 정상</span>
+    <div style="display:flex;flex-direction:column;gap:8px;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:9px 12px;font-size:12px;color:#CBD5E1;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span><strong style="color:#6EE7B7;">핵심</strong> : 관상동맥 혈류 ↓ → 심근 허혈 (<strong>심근 괴사 없음</strong>)</span>
+        <span style="color:var(--muted);font-size:11px;">Troponin 정상</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="angina-ntg-btn" class="tap-badge amber" aria-expanded="false">💊 핵심약물! 니트로글리세린(NTG) ▾</button>
+      </div>
+      <div id="angina-pop-ntg" class="ecg-speech-bubble amber" style="display:none;--tail-x:64px;margin-top:2px;">
+        <div class="ecg-speech-head">
+          <strong style="color:#FDE047;font-size:13.5px;">질산염제 · 니트로글리세린(NTG)</strong>
+          <button type="button" id="angina-ntg-close" class="ecg-speech-close" aria-label="닫기">×</button>
+        </div>
+        <div>· <strong>관상동맥과 전신동맥을 이완</strong>시키며, <strong>전부하와 후부하를 감소</strong>시킨다.</div>
+        <div>· <strong>설하(혀밑)</strong>로 복용</div>
+        <div>· 통증이 완화되지 않으면 <strong>5분 간격으로 3회</strong> 사용 가능!</div>
+        <div>· 부작용 : <b style="color:#FCA5A5;">저혈압(기립성 저혈압 주의!)</b></div>
+      </div>
     </div>
 
     <div class="elyte-card" style="gap:9px;">
@@ -4579,6 +4594,22 @@
     });
   });
   renderAnginaModel("normal");
+
+  const anginaNtgBtn = document.getElementById("angina-ntg-btn");
+  const anginaNtgPop = document.getElementById("angina-pop-ntg");
+  const anginaNtgClose = document.getElementById("angina-ntg-close");
+  if (anginaNtgBtn && anginaNtgPop) {
+    const toggleNtg = (forceOpen) => {
+      const open = typeof forceOpen === "boolean" ? forceOpen : anginaNtgPop.style.display !== "flex";
+      anginaNtgPop.style.display = open ? "flex" : "none";
+      anginaNtgBtn.setAttribute("aria-expanded", String(open));
+      anginaNtgBtn.textContent = open
+        ? "💊 핵심약물! 니트로글리세린(NTG) ▴"
+        : "💊 핵심약물! 니트로글리세린(NTG) ▾";
+    };
+    anginaNtgBtn.addEventListener("click", () => toggleNtg());
+    if (anginaNtgClose) anginaNtgClose.addEventListener("click", () => toggleNtg(false));
+  }
 
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
