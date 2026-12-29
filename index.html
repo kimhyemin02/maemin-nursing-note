@@ -1353,18 +1353,20 @@
     gap: 8px;
   }
   .elyte-head {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     gap: 8px;
   }
   .elyte-title {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     color: var(--ink);
+    justify-self: start;
+    white-space: nowrap;
   }
   .elyte-norm {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     color: #93C5FD;
     background: rgba(56, 189, 248, 0.14);
@@ -1372,6 +1374,8 @@
     padding: 3px 9px;
     border-radius: 999px;
     font-variant-numeric: tabular-nums;
+    justify-self: center;
+    white-space: nowrap;
   }
   .elyte-cols {
     display: grid;
@@ -1379,10 +1383,98 @@
     gap: 8px;
   }
   .elyte-col {
+    position: relative;
     border-radius: 11px;
     padding: 9px 10px;
     font-size: 12.2px;
     line-height: 1.45;
+    min-height: 116px;
+    overflow: hidden;
+  }
+  .elyte-col.has-ekg .elyte-text {
+    padding-right: 2px;
+  }
+  .elyte-col.has-ekg .elyte-text > b {
+    padding-right: 38px;
+  }
+  .elyte-col.show-ekg {
+    padding: 0;
+    background: #FFFBFB !important;
+    border-color: rgba(244, 63, 94, 0.45) !important;
+  }
+  .elyte-col.show-ekg .elyte-text {
+    display: none;
+  }
+  .elyte-ekg-view {
+    display: none;
+    width: 100%;
+    height: 100%;
+    min-height: 116px;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #FFFBFB;
+    background-image:
+      linear-gradient(to right, rgba(244, 63, 94, 0.13) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 63, 94, 0.13) 1px, transparent 1px);
+    background-size: 11px 11px;
+    padding: 6px 6px 5px;
+    box-sizing: border-box;
+  }
+  .elyte-col.show-ekg .elyte-ekg-view {
+    display: flex;
+  }
+  .elyte-ekg-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0F172A;
+    padding-right: 26px;
+    line-height: 1.2;
+  }
+  .elyte-ekg-note {
+    font-size: 9.8px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.25;
+    padding: 2px 4px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .elyte-ekg-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 3;
+    border: 1px solid rgba(125, 211, 252, 0.55);
+    background: rgba(14, 116, 144, 0.35);
+    color: #E0F2FE;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .elyte-col.high .elyte-ekg-btn {
+    border-color: rgba(252, 165, 165, 0.6);
+    background: rgba(185, 28, 28, 0.32);
+    color: #FEE2E2;
+  }
+  .elyte-ekg-btn:active {
+    transform: scale(0.93);
+  }
+  .elyte-col.show-ekg .elyte-ekg-btn {
+    border-color: rgba(15, 23, 42, 0.25);
+    background: rgba(15, 23, 42, 0.82);
+    color: #FFFFFF;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .elyte-col.low {
     background: rgba(56, 189, 248, 0.10);
@@ -2034,19 +2126,49 @@
           <div class="elyte-head">
             <span class="elyte-title">칼륨 (K⁺)</span>
             <span class="elyte-norm">정상 3.5 ~ 5.0 mEq/L</span>
+            <span></span>
           </div>
           <div class="elyte-cols">
-            <div class="elyte-col low">
-              <b>↓ 저칼륨혈증</b>
-              구토·설사·이뇨제(푸로세미드)<br>
-              ECG: <strong>평탄한 T파 · U파</strong><br>
-              근력 약화 · 장마비 · <strong>디곡신 독성↑</strong>
+            <div class="elyte-col low has-ekg">
+              <button type="button" class="elyte-ekg-btn" aria-label="저칼륨혈증 EKG 보기">EKG</button>
+              <div class="elyte-text">
+                <b>↓ 저칼륨혈증</b>
+                구토·설사·이뇨제(푸로세미드)<br>
+                ECG: <strong>평탄한 T파 · U파</strong><br>
+                근력 약화 · 장마비 · <strong>디곡신 독성↑</strong>
+              </div>
+              <div class="elyte-ekg-view">
+                <div class="elyte-ekg-title">↓ 저칼륨혈증 EKG</div>
+                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="저칼륨혈증 평탄 T파와 U파">
+                  <path d="M 4 42 L 18 42 Q 25 32 32 42 L 48 42 L 53 47 L 59 10 L 66 53 L 72 47" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 72 47 Q 86 48 96 42" fill="none" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M 96 42 Q 112 24 128 42 L 176 42" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="112" cy="31" r="2.2" fill="#2563EB"/>
+                  <text x="84" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2563EB">ST↓·T평탄</text>
+                  <text x="116" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1D4ED8">U파!</text>
+                </svg>
+                <div class="elyte-ekg-note" style="color:#1D4ED8;">ST 하강 · 납작 T파 · 뚜렷한 U파</div>
+              </div>
             </div>
-            <div class="elyte-col high">
-              <b>↑ 고칼륨혈증</b>
-              신부전·산증·스피로놀락톤<br>
-              ECG: <strong>뾰족한(높은) T파</strong><br>
-              치명적 부정맥(VF) 위험!
+            <div class="elyte-col high has-ekg">
+              <button type="button" class="elyte-ekg-btn" aria-label="고칼륨혈증 EKG 보기">EKG</button>
+              <div class="elyte-text">
+                <b>↑ 고칼륨혈증</b>
+                신부전·산증·스피로놀락톤<br>
+                ECG: <strong>뾰족한(높은) T파</strong><br>
+                치명적 부정맥(VF) 위험!
+              </div>
+              <div class="elyte-ekg-view">
+                <div class="elyte-ekg-title">↑ 고칼륨혈증 EKG</div>
+                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="고칼륨혈증 높고 뾰족한 T파">
+                  <path d="M 4 46 L 22 46 Q 29 44 36 46 L 46 46 L 53 52 L 62 12 L 73 56 L 82 46" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 82 46 Q 94 44 102 8 Q 110 44 122 46 L 176 46" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="29" y="38" text-anchor="middle" font-size="8" font-weight="700" fill="#64748B">P 소실</text>
+                  <text x="134" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#DC2626">뾰족 T파!</text>
+                  <text x="64" y="64" text-anchor="middle" font-size="7.8" font-weight="800" fill="#475569">QRS 넓어짐</text>
+                </svg>
+                <div class="elyte-ekg-note" style="color:#B91C1C;">텐트 T파 · P 평탄 · QRS 확장</div>
+              </div>
             </div>
           </div>
         </div>
@@ -2055,19 +2177,24 @@
           <div class="elyte-head">
             <span class="elyte-title">나트륨 (Na⁺)</span>
             <span class="elyte-norm">정상 135 ~ 145 mEq/L</span>
+            <span></span>
           </div>
           <div class="elyte-cols">
             <div class="elyte-col low">
-              <b>↓ 저나트륨혈증</b>
-              수분 과다 · SIADH · 구토/설사<br>
-              뇌부종 → <strong>두통·혼동·경련</strong><br>
-              급속 교정 시 탈수초 증후군 주의
+              <div class="elyte-text">
+                <b>↓ 저나트륨혈증</b>
+                수분 과다 · SIADH · 구토/설사<br>
+                뇌부종 → <strong>두통·혼동·경련</strong><br>
+                급속 교정 시 탈수초 증후군 주의
+              </div>
             </div>
             <div class="elyte-col high">
-              <b>↑ 고나트륨혈증</b>
-              탈수 · 수분 섭취 부족 · 요붕증<br>
-              <strong>극심한 갈증</strong> · 점막 건조<br>
-              신경학적 흥분 · 의식 저하
+              <div class="elyte-text">
+                <b>↑ 고나트륨혈증</b>
+                탈수 · 수분 섭취 부족 · 요붕증<br>
+                <strong>극심한 갈증</strong> · 점막 건조<br>
+                신경학적 흥분 · 의식 저하
+              </div>
             </div>
           </div>
         </div>
@@ -2076,19 +2203,54 @@
           <div class="elyte-head">
             <span class="elyte-title">칼슘 (Ca²⁺)</span>
             <span class="elyte-norm">정상 8.5 ~ 10.5 mg/dL</span>
+            <span></span>
           </div>
           <div class="elyte-cols">
-            <div class="elyte-col low">
-              <b>↓ 저칼슘혈증</b>
-              갑상선절제술·급성 췌장염(비누화)<br>
-              <strong>트루소 · 크보스텍 징후</strong> (+)<br>
-              강직(테타니) · QT 간격 연장
+            <div class="elyte-col low has-ekg">
+              <button type="button" class="elyte-ekg-btn" aria-label="저칼슘혈증 EKG 보기">EKG</button>
+              <div class="elyte-text">
+                <b>↓ 저칼슘혈증</b>
+                갑상선절제술·급성 췌장염(비누화)<br>
+                <strong>트루소 · 크보스텍 징후</strong> (+)<br>
+                강직(테타니) · QT 간격 연장
+              </div>
+              <div class="elyte-ekg-view">
+                <div class="elyte-ekg-title">↓ 저칼슘혈증 EKG</div>
+                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="저칼슘혈증 QT 간격 연장">
+                  <path d="M 4 42 L 16 42 Q 23 32 30 42 L 42 42 L 46 47 L 52 10 L 58 52 L 63 42" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 63 42 L 122 42" fill="none" stroke="#2563EB" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 122 42 Q 137 22 152 42 L 176 42" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round"/>
+                  <line x1="46" y1="56" x2="152" y2="56" stroke="#1D4ED8" stroke-width="1.6"/>
+                  <line x1="46" y1="52" x2="46" y2="60" stroke="#1D4ED8" stroke-width="1.6"/>
+                  <line x1="152" y1="52" x2="152" y2="60" stroke="#1D4ED8" stroke-width="1.6"/>
+                  <text x="99" y="53" text-anchor="middle" font-size="9" font-weight="900" fill="#1D4ED8">QT 간격 연장 ↔</text>
+                  <text x="93" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#2563EB">긴 ST</text>
+                </svg>
+                <div class="elyte-ekg-note" style="color:#1D4ED8;">ST 분절 길어짐 → QT 연장</div>
+              </div>
             </div>
-            <div class="elyte-col high">
-              <b>↑ 고칼슘혈증</b>
-              부갑상선기능항진 · 악성종양<br>
-              근력 저하 · 변비 · 신장결석<br>
-              QT 간격 단축
+            <div class="elyte-col high has-ekg">
+              <button type="button" class="elyte-ekg-btn" aria-label="고칼슘혈증 EKG 보기">EKG</button>
+              <div class="elyte-text">
+                <b>↑ 고칼슘혈증</b>
+                부갑상선기능항진 · 악성종양<br>
+                근력 저하 · 변비 · 신장결석<br>
+                QT 간격 단축
+              </div>
+              <div class="elyte-ekg-view">
+                <div class="elyte-ekg-title">↑ 고칼슘혈증 EKG</div>
+                <svg viewBox="0 0 180 68" width="100%" height="62" aria-label="고칼슘혈증 QT 간격 단축">
+                  <path d="M 4 42 L 22 42 Q 29 32 36 42 L 50 42 L 54 47 L 60 10 L 66 52 L 70 42" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M 70 42 L 76 42" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 76 42 Q 90 22 104 42 L 176 42" fill="none" stroke="#0F172A" stroke-width="2.1" stroke-linecap="round"/>
+                  <line x1="54" y1="56" x2="104" y2="56" stroke="#DC2626" stroke-width="1.6"/>
+                  <line x1="54" y1="52" x2="54" y2="60" stroke="#DC2626" stroke-width="1.6"/>
+                  <line x1="104" y1="52" x2="104" y2="60" stroke="#DC2626" stroke-width="1.6"/>
+                  <text x="128" y="34" text-anchor="middle" font-size="9" font-weight="900" fill="#DC2626">← QT 단축</text>
+                  <text x="79" y="65" text-anchor="middle" font-size="8" font-weight="800" fill="#DC2626">짧은 ST</text>
+                </svg>
+                <div class="elyte-ekg-note" style="color:#B91C1C;">ST 분절 짧아짐 → QT 단축</div>
+              </div>
             </div>
           </div>
         </div>
@@ -4060,6 +4222,17 @@
         }
       }
     });
+  });
+
+  // --- Electrolyte EKG card flip toggle ---
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".elyte-ekg-btn");
+    if (!btn) return;
+    const card = btn.closest(".elyte-col.has-ekg");
+    if (!card) return;
+    const isOpen = card.classList.toggle("show-ekg");
+    btn.textContent = isOpen ? "×" : "EKG";
+    btn.setAttribute("aria-pressed", String(isOpen));
   });
 
   // --- Adult Nursing Meds: Accordion Bars Toggle ---
