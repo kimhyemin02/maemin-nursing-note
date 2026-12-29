@@ -2193,56 +2193,68 @@
       </div>
     </div>
 
-    <div class="elyte-card" style="gap:9px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:var(--ink);">1. 안정형 협심증 (Stable)</strong>
-        <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">노작성 · 휴식/NTG 완화 O</span>
-      </div>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-        • <strong>유발</strong>: 운동 · 스트레스 · 추위 · 과식 (산소 요구량 ↑)<br>
-        • <strong>양상</strong>: 흉골하 쥐어짜는 통증 · <strong>3~5분(보통 15분 이내)</strong> · 왼팔/턱 방사통<br>
-        • <strong>완화</strong>: <strong>휴식 · 니트로글리세린(NTG)</strong>으로 잘 가라앉음<br>
-        • <strong>EKG</strong>: 발작 시 <strong>ST 분절 하강 · T파 역전</strong> (안정 시 정상)
-      </div>
-    </div>
-
-    <div class="elyte-card" style="gap:9px;border-color:rgba(248,113,113,0.42);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:var(--ink);">2. 불안정형 협심증 (Unstable)</strong>
-        <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.16);border:1px solid rgba(248,113,113,0.42);border-radius:999px;padding:2px 8px;">ACS · MI 전 단계!</span>
-      </div>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-        • <strong>기전</strong>: 죽상반 파열 → 혈전으로 관상동맥 부분 폐쇄<br>
-        • <strong>양상</strong>: <strong>안정 시에도 발생</strong> · 빈도/강도/시간(<strong>15~20분↑</strong>) 점점 악화<br>
-        • <strong>완화</strong>: <strong>휴식 · NTG에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
-        • <strong>구별</strong>: EKG ST 하강/T 역전 · <strong>Troponin 정상</strong> (상승하면 NSTEMI)
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="angina-acc-stable" aria-expanded="false">
+        <span>1. 안정형 협심증 <span style="font-size:11.5px;font-weight:600;color:#6EE7B7;margin-left:5px;">노작성 · 휴식/NTG 완화 O</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="angina-acc-stable" class="elyte-card" style="display:none;gap:8px;padding:12px 14px;">
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          • <strong>유발</strong>: 운동 · 스트레스 · 추위 · 과식 (산소 요구량 ↑)<br>
+          • <strong>양상</strong>: 흉골하 쥐어짜는 통증 · <strong>3~5분(보통 15분 이내)</strong> · 왼팔/턱 방사통<br>
+          • <strong>완화</strong>: <strong>휴식 · 니트로글리세린(NTG)</strong>으로 잘 가라앉음<br>
+          • <strong>EKG</strong>: 발작 시 <strong>ST 분절 하강 · T파 역전</strong> (안정 시 정상)
+        </div>
       </div>
     </div>
 
-    <div class="elyte-card" style="gap:9px;border-color:rgba(251,191,36,0.42);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:var(--ink);">3. 변이형 협심증 (Variant · Prinzmetal)</strong>
-        <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.38);border-radius:999px;padding:2px 8px;">혈관 연축 · ST 상승!</span>
-      </div>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-        • <strong>기전</strong>: 동맥경화 없이도 <strong>관상동맥 일시적 경련(연축)</strong><br>
-        • <strong>양상</strong>: <strong>새벽 · 이른 아침 휴식 중</strong> 갑자기 발생 · 흡연/찬 공기 유발<br>
-        • <strong>EKG</strong>: 발작 시 <strong>일시적 ST 분절 상승</strong> (끝나면 정상 복귀)<br>
-        • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · NTG</strong> *(β차단제는 연축 악화 주의!)*
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="angina-acc-unstable" aria-expanded="false" style="border-color:rgba(248,113,113,0.42);">
+        <span>2. 불안정형 협심증 <span style="font-size:11.5px;font-weight:600;color:#FCA5A5;margin-left:5px;">ACS · MI 전 단계!</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="angina-acc-unstable" class="elyte-card" style="display:none;gap:8px;padding:12px 14px;border-color:rgba(248,113,113,0.42);">
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          • <strong>기전</strong>: 죽상반 파열 → 혈전으로 관상동맥 부분 폐쇄<br>
+          • <strong>양상</strong>: <strong>안정 시에도 발생</strong> · 빈도/강도/시간(<strong>15~20분↑</strong>) 점점 악화<br>
+          • <strong>완화</strong>: <strong>휴식 · NTG에 잘 반응 X</strong> → <strong>즉시 응급실</strong><br>
+          • <strong>구별</strong>: EKG ST 하강/T 역전 · <strong>Troponin 정상</strong> (상승하면 NSTEMI)
+        </div>
       </div>
     </div>
 
-    <div class="elyte-card" style="gap:9px;border-color:rgba(96,165,250,0.42);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:var(--ink);">💊 니트로글리세린 (NTG) 핵심</strong>
-        <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">국시 단골!</span>
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="angina-acc-variant" aria-expanded="false" style="border-color:rgba(251,191,36,0.42);">
+        <span>3. 변이형 협심증 <span style="font-size:11.5px;font-weight:600;color:#FDE68A;margin-left:5px;">혈관 연축 · ST 상승!</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="angina-acc-variant" class="elyte-card" style="display:none;gap:8px;padding:12px 14px;border-color:rgba(251,191,36,0.42);">
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          • <strong>기전</strong>: 동맥경화 없이도 <strong>관상동맥 일시적 경련(연축)</strong><br>
+          • <strong>양상</strong>: <strong>새벽 · 이른 아침 휴식 중</strong> 갑자기 발생 · 흡연/찬 공기 유발<br>
+          • <strong>EKG</strong>: 발작 시 <strong>일시적 ST 분절 상승</strong> (끝나면 정상 복귀)<br>
+          • <strong>치료</strong>: <strong>칼슘통로차단제(CCB) · NTG</strong> *(β차단제는 연축 악화 주의!)*
+        </div>
       </div>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-        • <strong>설하 투여</strong>: 혀 밑에 녹이기 · <strong>5분 간격 최대 3회</strong> (안 가라앉으면 <strong>즉시 119</strong>)<br>
-        • <strong>자세</strong>: <strong>앉거나 누워서</strong> 복용 (기립성 저혈압 예방)<br>
-        • <strong>보관</strong>: <strong>갈색병 차광</strong> · 개봉 후 <strong>6개월</strong> 교체 · 혀 따끔거림 = 약효 정상<br>
-        • <strong>부작용</strong>: 두통 · 안면 홍조 · 어지럼증 (정상 혈관 확장 반응)<br>
-        • <strong style="color:#FCA5A5;">절대 금기</strong>: <strong>실데나필(비아그라) 등 PDE-5 억제제</strong> 병용 금지 (심한 저혈압)
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="angina-acc-care" aria-expanded="false" style="border-color:rgba(96,165,250,0.45);">
+        <span>치료 및 간호</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="angina-acc-care" class="elyte-card" style="display:none;gap:10px;padding:12px 14px;border-color:rgba(96,165,250,0.42);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="angina-pci-btn" class="tap-badge" aria-expanded="false">피부경유관상동맥중재(PCI) ▾</button>
+        </div>
+        <div id="angina-pop-pci" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:7px;--tail-x:84px;margin-top:2px;">
+          <div class="ecg-speech-head">
+            <strong style="color:#93C5FD;font-size:13.5px;">피부경유관상동맥중재(PCI)</strong>
+            <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
+          </div>
+          <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
+          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <strong>아스피린, 헤파린</strong> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안 아스피린, 클로피도그렐(플라빅스)</strong>을 복용!</div>
+        </div>
       </div>
     </div>
   </section>
@@ -4654,6 +4666,22 @@
     if (anginaNtgClose) anginaNtgClose.addEventListener("click", () => toggleNtg(false));
   }
 
+  const anginaPciBtn = document.getElementById("angina-pci-btn");
+  const anginaPciPop = document.getElementById("angina-pop-pci");
+  const anginaPciClose = document.getElementById("angina-pci-close");
+  if (anginaPciBtn && anginaPciPop) {
+    const togglePci = (forceOpen) => {
+      const open = typeof forceOpen === "boolean" ? forceOpen : anginaPciPop.style.display !== "flex";
+      anginaPciPop.style.display = open ? "flex" : "none";
+      anginaPciBtn.setAttribute("aria-expanded", String(open));
+      anginaPciBtn.textContent = open
+        ? "피부경유관상동맥중재(PCI) ▴"
+        : "피부경유관상동맥중재(PCI) ▾";
+    };
+    anginaPciBtn.addEventListener("click", () => togglePci());
+    if (anginaPciClose) anginaPciClose.addEventListener("click", () => togglePci(false));
+  }
+
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".elyte-ekg-btn");
@@ -4665,8 +4693,8 @@
     btn.setAttribute("aria-pressed", String(isOpen));
   });
 
-  // --- Adult Nursing Meds: Accordion Bars Toggle ---
-  document.querySelectorAll("#view-adult-meds .meds-acc-btn").forEach(btn => {
+  // --- Horizontal Accordion Bars Toggle (약물 · 협심증 공통) ---
+  document.querySelectorAll(".meds-acc-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-meds-target");
       const panel = targetId ? document.getElementById(targetId) : null;
