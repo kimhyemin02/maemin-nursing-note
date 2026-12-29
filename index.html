@@ -1338,6 +1338,44 @@
     transform: rotate(180deg);
   }
 
+  .angina-stage {
+    display: grid;
+    grid-template-columns: 1.28fr 1fr;
+    gap: 10px;
+    align-items: center;
+    background: #0F172A;
+    border-radius: 12px;
+    padding: 8px;
+  }
+  .angina-stage-heart {
+    width: 100%;
+    display: block;
+    aspect-ratio: 520 / 674;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .angina-stage-zoom {
+    width: 100%;
+    display: block;
+    aspect-ratio: 330 / 350;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  @media (max-width: 620px) {
+    .angina-stage {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 8px 6px;
+    }
+    .angina-stage-heart {
+      max-width: 290px;
+    }
+    .angina-stage-zoom {
+      max-width: 300px;
+      aspect-ratio: 330 / 260;
+    }
+  }
+
   .angina-mode-bar {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2116,9 +2154,9 @@
   <section id="view-angina" style="display:none;flex-direction:column;gap:10px;" aria-label="협심증">
     <div class="abg-model-card" style="gap:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;line-height:1.45;">
           <strong style="font-size:14.5px;color:var(--ink);">관상동맥</strong>
-          <span style="font-size:11.5px;font-weight:600;color:var(--muted);">심장근육에 혈액을 공급하는 혈관이며 좁아지면 <b style="color:#FDE68A;">협심증</b>에 걸릴 수 있다.</span>
+          <span style="font-size:11.5px;font-weight:600;color:var(--muted);">심장근육에 혈액을 공급하는 혈관이며, 좁아지면 <b style="color:#FDE68A;">협심증</b>에 걸릴 수 있다.</span>
         </div>
         <span id="angina-model-tag" style="font-size:10.5px;font-weight:800;color:#6EE7B7;">혈류 원활 · 정상</span>
       </div>
@@ -2128,7 +2166,10 @@
         <button type="button" class="angina-mode-btn" data-angina="unstable">불안정형</button>
         <button type="button" class="angina-mode-btn" data-angina="variant">변이형</button>
       </div>
-      <svg id="angina-heart-svg" viewBox="0 0 880 680" width="100%" style="display:block;border-radius:12px;background:#0F172A;aspect-ratio:880/680;max-width:740px;margin:0 auto;" aria-label="심장 겉면 관상동맥 모형"></svg>
+      <div class="angina-stage">
+        <svg id="angina-heart-svg" class="angina-stage-heart" viewBox="0 0 520 674" aria-label="심장 겉면 관상동맥 모형"></svg>
+        <svg id="angina-zoom-svg" class="angina-stage-zoom" viewBox="544 176 330 330" aria-label="LAD 단면 확대 모형"></svg>
+      </div>
       <div id="angina-model-note" style="font-size:11.8px;line-height:1.48;color:#CBD5E1;background:rgba(30,41,59,0.72);border-radius:8px;padding:7px 10px;"></div>
     </div>
 
@@ -2145,10 +2186,10 @@
           <strong style="color:#FDE047;font-size:13.5px;">질산염제 · 니트로글리세린(NTG)</strong>
           <button type="button" id="angina-ntg-close" class="ecg-speech-close" aria-label="닫기">×</button>
         </div>
-        <div>· <strong>관상동맥과 전신동맥을 이완</strong>시키며, <strong>전부하와 후부하를 감소</strong>시킨다.</div>
-        <div>· <strong>설하(혀밑)</strong>로 복용</div>
+        <div>· <strong>관상동맥과 전신동맥을 이완</strong>시키며, <strong>전부하와 후부하</strong>를 감소시킨다.</div>
+        <div>· <strong>설하(혀 밑)</strong>로 복용</div>
         <div>· 통증이 완화되지 않으면 <strong>5분 간격으로 3회</strong> 사용 가능!</div>
-        <div>· 부작용 : <b style="color:#FCA5A5;">저혈압(기립성 저혈압 주의!)</b></div>
+        <div>· 부작용 : <b style="color:#FCA5A5;">저혈압 (기립성 저혈압 주의!)</b></div>
       </div>
     </div>
 
@@ -4400,6 +4441,7 @@
 
   // --- Angina Heart & Surface Coronary Artery Interactive Model ---
   const anginaSvg = document.getElementById("angina-heart-svg");
+  const anginaZoomSvg = document.getElementById("angina-zoom-svg");
   const anginaTag = document.getElementById("angina-model-tag");
   const anginaNote = document.getElementById("angina-model-note");
   let curAnginaMode = "normal";
@@ -4570,20 +4612,21 @@
       <!-- Clean anatomical labels with subtle dark halo -->
       <text x="165" y="422" text-anchor="end" font-size="18" font-weight="900" fill="#FFE4E6" stroke="#0F172A" stroke-width="5" paint-order="stroke">RCA</text>
       <text x="412" y="346" text-anchor="start" font-size="17" font-weight="900" fill="#FFE4E6" stroke="#0F172A" stroke-width="5" paint-order="stroke">LCx</text>
-      <text x="389" y="410" text-anchor="start" font-size="20" font-weight="900" fill="#FEF08A" stroke="#0F172A" stroke-width="5" paint-order="stroke">LAD</text>
-      <text x="260" y="660" text-anchor="middle" font-size="18" font-weight="800" fill="#CBD5E1">심장 앞면 (관상동맥 주행)</text>
+      <text x="392" y="412" text-anchor="start" font-size="20" font-weight="900" fill="#FEF08A" stroke="#0F172A" stroke-width="5" paint-order="stroke">LAD</text>
+      <text x="260" y="662" text-anchor="middle" font-size="17" font-weight="800" fill="#CBD5E1">심장 앞면 (관상동맥 주행)</text>
 
-      <!-- Magnifier ring at LAD lesion -> right zoomed cross-section -->
+      <!-- Magnifier ring at LAD lesion -->
       <circle cx="361" cy="430" r="24" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-dasharray="6 4"/>
-      <line x1="385" y1="424" x2="554" y2="342" stroke="#FDE68A" stroke-width="2.6" stroke-dasharray="8 6" opacity="0.82"/>
-
-      <!-- Zoomed Vessel Cross-Section Box (kept clean & big!) -->
-      <rect x="554" y="182" width="310" height="316" rx="22" fill="rgba(15,23,42,0.94)" stroke="rgba(253,230,138,0.52)" stroke-width="2.6"/>
-      <text x="709" y="232" text-anchor="middle" font-size="23" font-weight="900" fill="#F8FAFC">${m.lumenLabel}</text>
-      ${zoomInterior}
-      <text x="709" y="466" text-anchor="middle" font-size="20" font-weight="800" fill="${m.tagColor}">${m.lumenSub}</text>
-      <text x="709" y="532" text-anchor="middle" font-size="18" font-weight="800" fill="#CBD5E1">LAD 단면 확대</text>
     `;
+
+    if (anginaZoomSvg) {
+      anginaZoomSvg.innerHTML = `
+        <rect x="554" y="182" width="310" height="312" rx="22" fill="rgba(15,23,42,0.96)" stroke="rgba(253,230,138,0.52)" stroke-width="2.6"/>
+        <text x="709" y="232" text-anchor="middle" font-size="23" font-weight="900" fill="#F8FAFC">${m.lumenLabel}</text>
+        ${zoomInterior}
+        <text x="709" y="460" text-anchor="middle" font-size="20" font-weight="800" fill="${m.tagColor}">${m.lumenSub}</text>
+      `;
+    }
   }
 
   document.querySelectorAll("#view-angina .angina-mode-btn").forEach(btn => {
