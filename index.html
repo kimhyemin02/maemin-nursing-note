@@ -2283,11 +2283,11 @@
       <div id="adult-meds-thrombo" style="display:none;flex-direction:column;gap:10px;padding:2px 0 6px;">
         <div class="elyte-card" style="gap:9px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:14.5px;color:var(--ink);">1. t-PA (조직플라스미노겐 활성제)</strong>
+            <strong style="font-size:14.5px;color:var(--ink);">1. t-PA (조직플라스미노겐 활성제) <span style="font-size:11px;font-weight:700;color:#FDE68A;margin-left:4px;">· 선지로 t-PA 자체가 나오는 경우 많음!</span></strong>
             <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.35);border-radius:999px;padding:2px 8px;">IV 응급</span>
           </div>
           <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
-            알테플라제 <span style="color:#93C5FD;">[액티라제]</span> / 테넥테플라제
+            알테플라제 (Alteplase) <span style="color:#93C5FD;">[액티라제]</span> / 테넥테플라제
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">뇌졸중 3~4.5시간 이내</span>
@@ -2306,14 +2306,14 @@
             <span style="font-size:11px;font-weight:700;color:#93C5FD;background:rgba(96,165,250,0.14);border:1px solid rgba(96,165,250,0.35);border-radius:999px;padding:2px 8px;">국시 핵심</span>
           </div>
           <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
-            유로키나제 / 스트렙토키나제
+            유로키나아제 (Urokinase) / 스트렙토키나아제 (Streptokinase)
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span style="font-size:11px;font-weight:700;color:#FCA5A5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.35);border-radius:999px;padding:2px 8px;">출혈성 뇌졸중 절대 금기</span>
             <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">해독제: 아미노카프로산</span>
           </div>
           <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
-            • <strong>스트렙토키나제</strong>: 항원성 있어 <strong>알레르기 · 저혈압</strong> 주의<br>
+            • <strong>스트렙토키나아제 (Streptokinase)</strong>: 항원성 있어 <strong>알레르기 · 저혈압</strong> 주의<br>
             • <strong>절대 금기</strong>: 뇌출혈 기왕력 · 활동성 출혈 · 최근 3개월 내 뇌수술/두부외상 · 중증 고혈압<br>
             • <strong>항응고제(예방) vs 혈전용해제(용해)</strong> 구분 단골!
           </div>
@@ -4785,6 +4785,104 @@
 
   renderPanel();
   requestAnimationFrame(tick);
+
+  // --- Preserve current view/tab/accordion/scroll across reloads (device-local sessionStorage) ---
+  const NAV_STATE_KEY = "maemin_nav_state_v1";
+  let restoringNav = false;
+
+  function saveNavState() {
+    if (restoringNav) return;
+    try {
+      const subj = document.querySelector(".subject-btn.active")?.getAttribute("data-subject") || "adult";
+      const adultCat = document.querySelector("#subject-adult > .cat-bar .cat-btn.active")?.getAttribute("data-cat") || "heart";
+      const heartSub = document.querySelector("#heart-subcat-bar .subcat-btn.active")?.getAttribute("data-subcat") || "all";
+      const rhythm = document.querySelector("#view-arrhythmia [data-rhythm].active")?.getAttribute("data-rhythm") || "";
+      const abeSub = document.querySelector("#view-abe [data-abesub].active")?.getAttribute("data-abesub") || "abg";
+      const abg = document.querySelector("#view-abe [data-abg].active")?.getAttribute("data-abg") || "resp_acid";
+      const comp = document.querySelector("#view-abe [data-comp].active")?.getAttribute("data-comp") || "none";
+      const psychCat = document.querySelector("#psych-cat-bar .cat-btn.active")?.getAttribute("data-psychcat") || "defense";
+      const disorder = document.querySelector("#psych-disorder-bar .subcat-btn.active")?.getAttribute("data-disorder") || "";
+      const openMeds = Array.from(document.querySelectorAll("#view-adult-meds .meds-acc-btn.active"))
+        .map(b => b.getAttribute("data-meds-target")).filter(Boolean);
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+        subj, adultCat, heartSub, rhythm, abeSub, abg, comp, psychCat, disorder, openMeds, scrollY
+      }));
+    } catch (_) {}
+  }
+
+  function restoreNavState() {
+    let st = null;
+    try {
+      const raw = sessionStorage.getItem(NAV_STATE_KEY);
+      if (!raw) return;
+      st = JSON.parse(raw);
+    } catch (_) { return; }
+    if (!st) return;
+
+    restoringNav = true;
+    try {
+      const subjBtn = document.querySelector(`.subject-btn[data-subject="${st.subj}"]`);
+      if (subjBtn) subjBtn.click();
+
+      if (st.subj === "psych") {
+        const pBtn = document.querySelector(`#psych-cat-bar .cat-btn[data-psychcat="${st.psychCat}"]`);
+        if (pBtn) pBtn.click();
+        if (st.disorder) {
+          const dBtn = document.querySelector(`#psych-disorder-bar .subcat-btn[data-disorder="${st.disorder}"]`);
+          if (dBtn) dBtn.click();
+        }
+      } else {
+        const cBtn = document.querySelector(`#subject-adult > .cat-bar .cat-btn[data-cat="${st.adultCat}"]`);
+        if (cBtn) cBtn.click();
+
+        if (st.adultCat === "heart") {
+          const hsBtn = document.querySelector(`#heart-subcat-bar .subcat-btn[data-subcat="${st.heartSub}"]`);
+          if (hsBtn) hsBtn.click();
+          if (st.heartSub === "arrhythmia" && st.rhythm) {
+            const rBtn = document.querySelector(`#view-arrhythmia [data-rhythm="${st.rhythm}"]`);
+            if (rBtn) rBtn.click();
+          }
+        } else if (st.adultCat === "abe") {
+          const asBtn = document.querySelector(`#view-abe [data-abesub="${st.abeSub}"]`);
+          if (asBtn) asBtn.click();
+          if (st.abg) {
+            const aBtn = document.querySelector(`#view-abe [data-abg="${st.abg}"]`);
+            if (aBtn) aBtn.click();
+          }
+          if (st.comp) {
+            const cpBtn = document.querySelector(`#view-abe [data-comp="${st.comp}"]`);
+            if (cpBtn) cpBtn.click();
+          }
+        } else if (st.adultCat === "meds" && Array.isArray(st.openMeds)) {
+          st.openMeds.forEach(id => {
+            const b = document.querySelector(`#view-adult-meds .meds-acc-btn[data-meds-target="${id}"]`);
+            const p = document.getElementById(id);
+            if (b && p) {
+              p.style.display = "flex";
+              b.classList.add("active");
+              b.setAttribute("aria-expanded", "true");
+            }
+          });
+        }
+      }
+
+      if (typeof st.scrollY === "number" && st.scrollY > 0) {
+        setTimeout(() => { window.scrollTo(0, st.scrollY); }, 30);
+      }
+    } finally {
+      setTimeout(() => { restoringNav = false; }, 120);
+    }
+  }
+
+  restoreNavState();
+
+  document.addEventListener("click", () => { setTimeout(saveNavState, 0); });
+  let scrollSaveTimer = null;
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(saveNavState, 120);
+  }, { passive: true });
 })();
 </script>
 </body>
