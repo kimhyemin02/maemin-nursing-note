@@ -1392,6 +1392,118 @@
     background: rgba(148, 163, 184, 0.36);
   }
 
+  .angina-quiz-card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(148, 163, 184, 0.28);
+    border-radius: 13px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .angina-quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .angina-quiz-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #FEF08A;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .angina-quiz-src {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .angina-quiz-case {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(125, 211, 252, 0.34);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #E0F2FE;
+    line-height: 1.52;
+  }
+  .angina-quiz-case strong {
+    color: #7DD3FC;
+  }
+  .angina-quiz-stem {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F8FAFC;
+    line-height: 1.55;
+  }
+  .angina-quiz-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .angina-quiz-opt {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.48;
+    color: #E2E8F0;
+    background: rgba(30, 41, 59, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 9px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  }
+  .angina-quiz-opt:active { transform: scale(0.99); }
+  .angina-quiz-opt.is-correct {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.8);
+    color: #ECFDF5;
+  }
+  .angina-quiz-opt.is-wrong {
+    background: rgba(244, 63, 94, 0.22);
+    border-color: rgba(251, 113, 133, 0.8);
+    color: #FFE4E6;
+  }
+  .angina-quiz-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .angina-quiz-toggle {
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7DD3FC;
+    background: rgba(14, 165, 233, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 7px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .angina-quiz-exp {
+    background: rgba(2, 6, 23, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: #CBD5E1;
+    line-height: 1.62;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .angina-quiz-exp.open { display: flex; }
+  .angina-quiz-exp-row b.ok { color: #6EE7B7; }
+  .angina-quiz-exp-row b.no { color: #FDA4AF; }
   .meds-acc-item {
     border-radius: 14px;
     transition: border-color 0.2s ease, background 0.2s ease, padding 0.2s ease;
@@ -2429,12 +2541,12 @@
         <span>📝 협심증 문제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">선지별 해설 포함</span></span>
         <span class="meds-acc-chev">▾</span>
       </button>
-      <div id="angina-acc-quiz" style="display:none;flex-direction:column;gap:10px;padding:2px 0 2px;">
-        <div class="elyte-card" style="gap:6px;border-color:rgba(251,191,36,0.38);background:linear-gradient(180deg,rgba(245,158,11,0.08),rgba(15,23,42,0.86));">
-          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-            사진 보내 주면 체크 표시 싹 정리해서 <strong style="color:#FEF08A;">문제 + 선지 ①~⑤ 개별 해설</strong>로 바로 여기에 넣어 둘게!
-          </div>
+      <div id="angina-acc-quiz" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(245,158,11,0.10);border:1px solid rgba(251,191,36,0.38);border-radius:10px;padding:7px 10px;font-size:12px;">
+          <span style="color:#FEF08A;font-weight:800;">총 17문제 · <span id="angina-quiz-score">푼 문제 0 / 17</span></span>
+          <button type="button" id="angina-quiz-reset" style="font-family:inherit;font-size:11px;font-weight:700;color:#CBD5E1;background:rgba(148,163,184,0.16);border:1px solid rgba(148,163,184,0.35);border-radius:7px;padding:3px 9px;cursor:pointer;">다시 풀기</button>
         </div>
+        <div id="angina-quiz-list" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
     </div>
   </section>
@@ -5915,6 +6027,92 @@
     scrollSaveTimer = setTimeout(saveNavState, 120);
   }, { passive: true });
 })();
+
+  // --- Angina Interactive Quiz Deck ---
+  const anginaQuizData = [{"label": "문제 1", "src": "제5회 1교시 · 40번", "stem": "안정협심증으로 약물치료를 받고 퇴원하는 70대 남성이 평소 좋아하던 수영을 계속해도 되는지 물어봤을 때 간호사의 설명으로 옳은 것은?", "opts": ["“퇴원 후 2개월까지는 수영을 하지 마세요.”", "“매일 아침 일정한 시간에 한 알씩 드세요.”", "“수영 전에 나이트로글리세린을 미리 드세요.”", "“수영하다가 흉통이 있으면 바로 병원에 방문하세요.”", "“수영할 때에는 병력을 나타내는 팔찌를 빼고 운동하세요.”"], "ans": 2, "exp": ["① (오답) 안정협심증은 무리하지 않는 선에서 점진적 운동이 가능하며, 일률적으로 2개월간 수영을 금하지 않아요.", "② (오답) 나이트로글리세린(NTG) 설하정은 매일 일정 시간에 먹는 약이 아니라 흉통 시 또는 흉통이 예상되는 활동 전에 복용해요.", "③ (정답) 수영처럼 흉통이 유발될 수 있는 운동 전에는 예방적으로 NTG 설하정을 미리 복용하는 것이 맞아요!", "④ (오답) 흉통이 생기면 먼저 운동을 즉시 중단하고 쉬면서 NTG 설하정을 5분 간격 최대 3회 복용한 뒤, 그래도 안 가라앉을 때 응급실에 가요.", "⑤ (오답) 응급 상황 대비를 위해 병력을 나타내는 팔찌·목걸이는 운동할 때도 항상 착용해야 해요."]}, {"label": "문제 2", "src": "기출 모의 · 41번", "stem": "왼쪽 넓적다리동맥을 통한 피부경유관상동맥중재(percutaneous coronary intervention, PCI)를 받은 환자의 간호중재로 옳은 것은?", "opts": ["조기이상을 격려한다.", "수분 섭취를 제한한다.", "혈전용해제를 투여한다.", "발등동맥의 맥박을 확인한다.", "왼쪽 다리를 15~30° 정도 올려준다."], "ans": 3, "exp": ["① (오답) 대퇴동맥 천자 후 출혈·혈종 위험 때문에 최소 4~6시간은 침상 안정을 유지해야 해요.", "② (오답) 조영제를 빨리 배출(신독성 예방)하기 위해 수분 섭취를 권장해요.", "③ (오답) 시술 직후 혈전용해제를 쓰면 천자 부위 출혈 위험이 커져요. 보통 항혈소판제·헤파린을 사용해요.", "④ (정답) 시술한 왼쪽 다리의 말초순환·혈전 폐쇄 여부를 확인하려고 발등동맥(족배동맥) 맥박, 피부색·온도·감각을 주기적으로 사정해요!", "⑤ (오답) 천자 부위가 접히거나 압력이 생기면 출혈 위험이 커지므로 시술한 다리는 곧게 편 상태를 유지해요."]}, {"label": "문제 3", "src": "2027 필통 성인간호학 2 · 03번", "stem": "흉통을 호소하는 협심증 환자에게 투여한 나이트로글리세린(nitroglycerin)의 효과로 옳은 것은?", "opts": ["지혈작용", "혈전 용해", "혈관 확장", "미주신경 자극", "심장수축력 강화"], "ans": 2, "exp": ["① (오답) 지혈작용과 무관해요.", "② (오답) 혈전 용해는 t-PA 같은 혈전용해제의 역할이에요.", "③ (정답) NTG(질산염제)는 관상동맥과 전신 혈관을 확장시켜 전부하·후부하를 줄이고 심근 산소 공급↑·요구량↓로 흉통을 완화해요!", "④ (오답) 미주신경 자극은 상심실성 빈맥(SVT) 시 심박수를 낮추기 위해 쓰는 수기예요.", "⑤ (오답) 심장수축력 강화는 디곡신 등 강심제의 효과예요."]}, {"label": "문제 4", "src": "2027 필통 성인간호학 2 · 04번", "stem": "안정협심증의 흉통의 특징으로 부적절한 것은?", "opts": ["휴식으로 완화된다.", "운동이나 스트레스 상황에서 나타난다.", "통증의 강도가 심하고 30분 이상 지속된다.", "흉골하부의 가슴통증이 왼쪽 팔로 방사된다.", "나이트로글리세린(nitroglycerin) 투여 시 완화된다."], "ans": 2, "exp": ["① (적절) 심근 산소 요구량이 줄어드는 휴식으로 잘 가라앉아요.", "② (적절) 운동·계단 오르기·스트레스 등 산소 요구량이 늘 때 예측 가능하게 발생해요.", "③ (정답·부적절!) 안정협심증 통증은 보통 5분 이내(길어도 15분 이내)예요. 30분 이상 지속되는 극심한 통증은 심근경색(MI) 특징!", "④ (적절) 흉골하부 압박감이 왼쪽 어깨·팔·턱·등으로 방사될 수 있어요.", "⑤ (적절) 설하 NTG 투여 시 1~3분 내로 잘 완화돼요."]}, {"label": "문제 5", "src": "2027 필통 성인간호학 2 · 05번", "stem": "가슴이 답답하여 응급실에 내원한 60대 여성에게 불안정협심증이 예측될 때 근거가 되는 임상적 특징은?", "opts": ["Q파 출현", "ST분절 하강", "ST분절 하강, T파 역전", "적혈구침강속도(ESR) 상승", "혈청글루타민피루브산전이효소(SGPT), 크레아틴인산활성효소(CPK)의 상승"], "ans": 2, "exp": ["① (오답) 병적 Q파 출현은 심근이 이미 괴사된 급성 심근경색(MI) 소견이에요.", "② (오답) ST분절 하강만으로도 허혈 소견이지만, 불안정협심증의 전형적 조합은 ST분절 하강 + T파 역전(③)이 더 구체적이에요.", "③ (정답) 불안정협심증은 심근내막하 허혈이 심해져 발작 시 ST분절 하강과 T파 역전이 함께 나타나요!", "④ (오답) ESR은 비특이적 염증 지표로 심근경색 등에서 오를 수 있어요.", "⑤ (오답) 협심증은 심근 괴사가 없으므로 심근효소(CPK, Troponin 등)가 상승하지 않아요."]}, {"label": "문제 6 (사례)", "src": "2027 필통 성인간호학 2 · 64번", "case": "60대 여성이 소화가 안 되고 가슴이 묵직한 느낌이 있어 내원하여 협심증을 진단받았다. 처음 진단받은 상황이라 관련 교육을 시행하였다.", "stem": "사례 환자의 협심증 발작을 예방하기 위한 주의사항으로 부적절한 것은?", "opts": ["음식을 소량씩 자주 섭취한다.", "흡연량을 1일 3개비 이하로 줄인다.", "갑자기 찬 기후에 노출되지 않도록 한다.", "정서적 스트레스를 받을 수 있는 상황을 피한다.", "심한 운동 전에는 나이트로글리세린(nitroglycerin)을 미리 복용한다."], "ans": 1, "exp": ["① (적절) 과식하면 소화 혈류가 늘어 심장 부담이 커지므로 소량씩 자주 먹어요.", "② (정답·부적절!) 니코틴은 관상동맥 수축과 산소 요구량 증가를 일으키므로 ‘줄이기’가 아니라 완전 금연해야 해요!", "③ (적절) 찬 공기는 말초·관상동맥 수축을 유발하므로 갑작스러운 노출을 피해요.", "④ (적절) 정서적 스트레스는 교감신경을 자극해 협심증 발작을 일으켜요.", "⑤ (적절) 흉통이 예상되는 운동·활동 전 NTG 예방 복용이 맞아요."]}, {"label": "문제 7 (사례)", "src": "2027 필통 성인간호학 2 · 65번", "case": "60대 여성이 소화가 안 되고 가슴이 묵직한 느낌이 있어 내원하여 협심증을 진단받았다. 처음 진단받은 상황이라 관련 교육을 시행하였다.", "stem": "사례 환자가 나이트로글리세린(nitroglycerin)을 복용할 경우 적절한 간호중재는?", "opts": ["식사 후, 성행위 후에 설하투여 한다.", "혀 밑에 놓은 뒤 녹여서 물과 함께 삼킨다.", "반드시 냉장 보관한 상태로 사용해야 한다.", "혀에 찌릿한 느낌이 있으면 복용하지 않는다.", "약효가 없을 시 5분 간격으로 3회까지 사용 가능하다."], "ans": 4, "exp": ["① (오답) ‘후’가 아니라 통증이 예상되는 성행위 ‘전’에 설하투여 해요.", "② (오답) 혀 밑에서 완전히 녹을 때까지 침을 삼키지 말고 구강점막으로 흡수시켜야 해요(물과 삼키면 간 초회통과로 효과↓).", "③ (오답) 냉장이 아니라 직사광선을 피한 서늘하고 건조한 곳에 갈색 병(원래 약통)째 단단히 닫아 보관해요.", "④ (오답) 혀 밑의 찌릿한 작열감은 약효가 살아 있다는 신호! 작열감이 없어지면 약을 교체해야 해요.", "⑤ (정답) 통증이 사라지지 않으면 5분 간격으로 최대 3회까지 사용 가능하고, 3회에도 안 가라앉으면 즉시 응급실로 가요!"]}, {"label": "문제 8 (사례)", "src": "2027 필통 성인간호학 2 · 66번", "case": "60대 여성이 소화가 안 되고 가슴이 묵직한 느낌이 있어 내원하여 협심증을 진단받았다. 처음 진단받은 상황이라 관련 교육을 시행하였다.", "stem": "사례 환자를 위한 퇴원 교육 내용으로 옳은 것은?", "opts": ["운동 중간에 휴식을 취한다.", "서늘한 방에서 수면을 취한다.", "스트레스가 있을 때는 혼자서 침상안정을 취한다.", "운동 전에는 반드시 나이트로글리세린(nitroglycerin)을 복용한다.", "나이트로글리세린(nitroglycerin)의 유효기간은 1개월이므로 매달 병원을 방문한다."], "ans": 0, "exp": ["① (정답) 과부하를 막기 위해 규칙적·점진적 운동 중 충분히 휴식을 취하는 것이 맞아요!", "② (오답) 찬 온도는 혈관을 수축시키므로 따뜻한 방에서 수면을 취해요.", "③ (오답) 혼자 참으며 침상안정만 하지 말고, 이완 운동 등 스트레스를 줄이는 활동을 수행해요.", "④ (오답) 모든 운동 전에 ‘반드시’가 아니라, 통증이 예상되는 운동·상황 전에 복용해요.", "⑤ (오답) NTG 유효기간은 개봉 후 약 6개월(교재에 따라 3~5/6개월)이에요. 1개월은 틀림!"]}, {"label": "문제 9", "src": "2027 필통 성인간호학 2 · 71번", "stem": "관상동맥질환 환자에게 조직플라스미노겐활성제(t-PA)를 투여하는 일차적인 목적은?", "opts": ["혈전 용해", "부정맥 예방", "혈관경련 예방", "혈소판응집 억제", "순환 혈류량 증가"], "ans": 0, "exp": ["① (정답) t-PA(알테플라제 등)는 플라스미노겐을 활성화해 ‘이미 생긴 혈전을 직접 용해’하는 혈전용해제예요!", "② (오답) 부정맥 예방은 항부정맥제의 목적이에요.", "③ (오답) 혈관경련 예방은 칼슘통로차단제(CCB)·질산염제(NTG)의 목적이에요.", "④ (오답) 혈소판응집 억제는 아스피린·클로피도그렐 등 항혈소판제의 역할이에요.", "⑤ (오답) 순환 혈류량 증가는 수액 요법 등의 목적이에요."]}, {"label": "문제 10", "src": "2027 필통 성인간호학 2 · 72번", "stem": "관상동맥질환자의 퇴원 시 교육내용으로 적절한 것은?", "opts": ["저칼륨식이를 권장한다.", "흡연 시 담배 개수를 줄인다.", "실내에서만 운동하도록 한다.", "흉통이 있을 때 설하로 아스피린을 복용한다.", "나이트로글리세린(NTG)은 3~5개월마다 교체한다."], "ans": 4, "exp": ["① (오답) 저칼륨식이가 아니라 저염·저지방·저콜레스테롤 식이를 권장해요.", "② (오답) 담배 개수를 줄이는 게 아니라 완전 금연해야 해요.", "③ (오답) 지나치게 춥거나 더운 날만 피하면 야외에서도 가벼운 걷기 등 운동할 수 있어요.", "④ (오답) 흉통 시 설하로 복용하는 약은 아스피린이 아니라 나이트로글리세린(NTG)이에요!", "⑤ (정답) NTG는 휘발성·차광 약물이므로 약효 유지를 위해 3~5개월(최대 6개월 이내)마다 새 약으로 교체해요!"]}, {"label": "문제 11", "src": "2027 필통 성인간호학 2 · 80번", "stem": "70대 남성이 관상동맥우회술(CABG)을 받은 지 5일째 접어들었을 때 중재가 필요한 상황은?", "opts": ["체온: 36.7℃", "맥박: 90회/min", "소변량: 55 cc/hr", "혈압: 125/85 mmHg", "흉부배액량: 150 cc/hr"], "ans": 4, "exp": ["① (정상) 체온 36.7℃는 정상 범위예요.", "② (정상) 성인 안정 맥박 60~100회/min 정상 범위예요.", "③ (정상) 소변량 30 cc/hr 이상이면 적절한 신관류예요.", "④ (정상) 혈압 125/85 mmHg는 수술 후 안정 범위예요.", "⑤ (정답·중재 필요!) 흉부배액량이 시간당 100 cc 이상(여기선 150 cc/hr)이면 출혈이나 심장눌림증(압전) 위험 → 즉시 보고·중재가 필요해요!"]}, {"label": "문제 12", "src": "2027 필통 성인간호학 2 · 82번", "stem": "협심증의 발작 시 특징적인 현상으로 옳은 것은?", "opts": ["평형을 잃는다.", "호흡을 길게 한다.", "의식을 잃고 쓰러진다.", "특징적인 증상이 전혀 없다.", "쥐어짜는 듯한 아픔으로 움직일 수 없다."], "ans": 4, "exp": ["① (오답) 평형 상실은 전정기관·소뇌 등 신경계 증상이에요.", "② (오답) 협심증 발작 시에는 호흡곤란(짧고 잦은 호흡)이 동반될 수 있어요.", "③ (오답) 갑작스러운 의식 소실은 심정지·실신 등에 가까워요.", "④ (오답) 전형적인 흉골하부 압박감·방사통 등 특징적 증상이 뚜렷해요(일부 소화불량처럼 느끼는 경우도 있음).", "⑤ (정답) 갑작스럽게 가슴을 쥐어짜는 듯한 분쇄성·압박성 흉통으로 움직일 수조차 없을 정도의 통증이 특징이에요!"]}, {"label": "문제 13", "src": "2027 필통 성인간호학 2 · 84번", "stem": "협심증에 대한 설명으로 부적절한 것은?", "opts": ["협심증 시 심전도의 특징은 Q파의 출현이다.", "이형협심증은 신체활동과 무관하며 흡연이 가장 큰 원인이다.", "불안정협심증은 나이트로글리세린(nitroglycerin)에 의해 흉통이 완화되지 않는다.", "안정협심증의 흉통은 휴식이나 나이트로글리세린(nitroglycerin)에 의해 완화된다.", "협심증은 관상동맥이 부분적으로 차단되어 심근에 충분한 혈액을 공급하지 못하여 허혈상태가 되는 것이다."], "ans": 0, "exp": ["① (정답·부적절!) 병적 Q파 출현은 심근 괴사가 있는 급성 심근경색(MI) 특징이에요. 협심증은 ST 하강·T파 역전(변이형은 일시적 ST 상승)!", "② (적절) 이형(변이형) 협심증은 휴식·새벽에 잘 오고 흡연이 대표 유발 요인이에요.", "③ (적절) 불안정협심증은 휴식·NTG에도 잘 가라앉지 않아 응급처치가 필요해요.", "④ (적절) 안정협심증의 핵심 감별점이에요.", "⑤ (적절) 협심증의 정확한 정의(부분 폐색 → 심근 허혈, 괴사 없음)예요."]}, {"label": "문제 14 (사례)", "src": "2027 필통 성인간호학 2 · 87번", "case": "흉통으로 응급실에 내원한 60대 남성에게 통증이 30분 정도 지속되고 나이트로글리세린(nitroglycerin)을 3회 제공했음에도 진통효과가 없어 보… (사진 하단 일부 잘림)", "stem": "사례 환자에게 관상동맥조영술로 스텐트를 삽입하였고 곧 퇴원 예정일 때 심장재활에 관한 교육내용으로 옳은 것은?", "opts": ["조깅이 가능하다.", "자전거 타기가 가능하다.", "주 7회 이상의 꾸준한 운동이 중요하다.", "최대 심박동수의 70~80% 정도를 유지하도록 한다.", "유산소 운동은 한 번에 20~40분 정도 하는 것이 좋다."], "ans": 1, "exp": ["① (오답) 조깅처럼 강도 높은 운동은 보통 1개월 이후에 적당해요.", "② (정답) 교재 기준 스텐트 삽입 후 퇴원 초기 심장재활 운동으로 가벼운 자전거 타기가 가능해요!", "③ (오답) 주 7회가 아니라 주 3~5회 유지가 적절해요.", "④ (오답) 최대 심박동수의 70~80%가 아니라 60~70% 수준을 유지해요.", "⑤ (오답) 퇴원 직후 초기 유산소 운동은 한 번에 5~10분 정도로 짧게 시작해 점진적으로 늘려요."]}, {"label": "문제 15", "src": "2027 필통 최신경향 · 02번", "stem": "왼쪽 대퇴동맥을 통한 피부경유관상동맥중재(percutaneous coronary intervention, PCI)를 받은 후 간호중재로 옳은 것은?", "opts": ["조기이상을 격려한다.", "수분 섭취를 제한한다.", "혈전용해제를 투여한다.", "족배동맥의 맥박을 확인한다.", "왼쪽 다리를 15~30° 정도 올려준다."], "ans": 3, "exp": ["① (오답) 출혈·혈종 예방을 위해 시술 후 6시간 동안 침상 안정을 유지해요.", "② (오답) 조영제 배설을 위해 수분 섭취를 권장해요.", "③ (오답) 출혈 위험 때문에 혈전용해제 대신 헤파린·항혈소판제를 사용해요.", "④ (정답) 천자 측 말초혈류 확인을 위해 양쪽 족배동맥(발등동맥) 맥박을 꼭 확인해요!", "⑤ (오답) 천자 부위 사지를 구부리거나 들지 말고 곧게 펴서 압박·안정해요."]}, {"label": "문제 16", "src": "2027 필통 최신경향 · 03번", "stem": "안정협심증으로 약물치료를 받고 퇴원하는 70대 남성이 평소 좋아하던 수영을 계속해도 되는지 물어봤을 때 간호사의 설명으로 옳은 것은?", "opts": ["“퇴원 후 2개월까지는 수영을 하지 마세요.”", "“매일 아침 일정한 시간에 한 알씩 드세요.”", "“수영 전에 나이트로글리세린을 미리 드세요.”", "“수영하다가 흉통이 있으면 바로 병원에 방문하세요.”", "“수영할 때에는 병력을 나타내는 팔찌를 빼고 운동하세요.”"], "ans": 2, "exp": ["① (오답) 일률적으로 2개월간 수영을 금하지 않아요.", "② (오답) NTG 설하정은 매일 일정 시간이 아니라 필요 시/활동 전 복용이에요.", "③ (정답) 통증이 예상되는 수영·운동 전에 NTG를 미리 복용하는 것이 맞아요!", "④ (오답) 먼저 활동을 멈추고 앉거나 누워 NTG 5분 간격 최대 3회 복용 후 완화되지 않을 때 응급실에 가요.", "⑤ (오답) 응급 시 대비해 병력을 나타내는 팔찌·목걸이는 항상 착용해요."]}, {"label": "문제 17", "src": "2027 필통 최신경향 · 10번", "stem": "관상동맥질환의 발생 위험이 높은 사정자료는?", "opts": ["당화혈색소가 5.2%인 60대 남성", "중성지방이 230 mg/dL인 50대 여성", "총콜레스테롤이 180 mg/dL인 50대 여성", "신체질량지수(BMI)가 21 kg/m²인 40대 여성", "저밀도지단백(LDL)이 80 mg/dL인 40대 남성"], "ans": 1, "exp": ["① (정상) 당화혈색소 5.2%는 정상(5.7% 미만)이에요.", "② (정답·위험 높음!) 중성지방은 150 mg/dL 이하로 유지해야 하는데 230 mg/dL로 크게 상승해 있어요!", "③ (정상) 총콜레스테롤은 200 mg/dL 이하가 정상이에요.", "④ (정상) BMI 21 kg/m²는 정상 체중(18.5~22.9)이에요.", "⑤ (정상) LDL 콜레스테롤은 100 mg/dL 이하가 정상이에요."]}];
+  const anginaQuizList = document.getElementById("angina-quiz-list");
+  const anginaQuizScore = document.getElementById("angina-quiz-score");
+  const anginaQuizSolved = new Set();
+
+  function updateAnginaScore() {
+    if (anginaQuizScore) anginaQuizScore.textContent = `푼 문제 ${anginaQuizSolved.size} / ${anginaQuizData.length}`;
+  }
+
+  function renderAnginaQuiz() {
+    if (!anginaQuizList) return;
+    anginaQuizSolved.clear();
+    updateAnginaScore();
+    anginaQuizList.innerHTML = anginaQuizData.map((q, qi) => {
+      const nums = ["①", "②", "③", "④", "⑤"];
+      const caseHtml = q.case
+        ? `<div class="angina-quiz-case"><strong>[사례]</strong> ${q.case}</div>`
+        : "";
+      const optsHtml = q.opts.map((o, oi) =>
+        `<button type="button" class="angina-quiz-opt" data-qi="${qi}" data-oi="${oi}">${nums[oi]} ${o}</button>`
+      ).join("");
+      const expHtml = q.exp.map((line, ei) => {
+        const cls = ei === q.ans ? "ok" : "no";
+        return `<div class="angina-quiz-exp-row"><b class="${cls}">${line.slice(0, 1)}</b>${line.slice(1)}</div>`;
+      }).join("");
+      return `
+        <div class="angina-quiz-card" data-qcard="${qi}">
+          <div class="angina-quiz-head">
+            <span class="angina-quiz-num">${q.label}</span>
+            <span class="angina-quiz-src">${q.src}</span>
+          </div>
+          ${caseHtml}
+          <div class="angina-quiz-stem">${q.stem}</div>
+          <div class="angina-quiz-opts">${optsHtml}</div>
+          <div class="angina-quiz-actions">
+            <span class="angina-quiz-result" id="angina-qres-${qi}" style="font-size:11.5px;font-weight:800;color:var(--muted);">선지를 눌러 확인</span>
+            <button type="button" class="angina-quiz-toggle" data-qexp="${qi}">해설 보기</button>
+          </div>
+          <div class="angina-quiz-exp" id="angina-qexp-${qi}">${expHtml}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.addEventListener("click", (e) => {
+    const optBtn = e.target.closest(".angina-quiz-opt");
+    if (optBtn) {
+      const qi = Number(optBtn.getAttribute("data-qi"));
+      const oi = Number(optBtn.getAttribute("data-oi"));
+      const q = anginaQuizData[qi];
+      if (!q) return;
+      const card = optBtn.closest(".angina-quiz-card");
+      if (card) {
+        card.querySelectorAll(".angina-quiz-opt").forEach((b, idx) => {
+          b.classList.remove("is-correct", "is-wrong");
+          if (idx === q.ans) b.classList.add("is-correct");
+          else if (idx === oi && oi !== q.ans) b.classList.add("is-wrong");
+        });
+      }
+      const res = document.getElementById(`angina-qres-${qi}`);
+      if (res) {
+        res.textContent = oi === q.ans ? "정답! 🎉" : `오답 (정답: ${["①","②","③","④","⑤"][q.ans]})`;
+        res.style.color = oi === q.ans ? "#6EE7B7" : "#FDA4AF";
+      }
+      const exp = document.getElementById(`angina-qexp-${qi}`);
+      if (exp) exp.classList.add("open");
+      const tog = card?.querySelector(".angina-quiz-toggle");
+      if (tog) tog.textContent = "해설 숨기기";
+      anginaQuizSolved.add(qi);
+      updateAnginaScore();
+      return;
+    }
+    const expBtn = e.target.closest(".angina-quiz-toggle");
+    if (expBtn) {
+      const qi = expBtn.getAttribute("data-qexp");
+      const exp = document.getElementById(`angina-qexp-${qi}`);
+      if (!exp) return;
+      const open = exp.classList.toggle("open");
+      expBtn.textContent = open ? "해설 숨기기" : "해설 보기";
+    }
+  });
+  document.getElementById("angina-quiz-reset")?.addEventListener("click", renderAnginaQuiz);
+  renderAnginaQuiz();
+
 </script>
 </body>
 </html>
