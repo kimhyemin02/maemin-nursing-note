@@ -1846,7 +1846,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:15</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:17</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2777,9 +2777,110 @@
   </section>
 
   <section id="view-cardio-dx" style="display:none;flex-direction:column;gap:10px;" aria-label="심장 진단검사">
-    <div class="elyte-card" style="gap:6px;text-align:center;padding:24px 16px;">
-      <strong style="font-size:15px;color:#7DD3FC;">심장 진단검사</strong>
-      <p style="margin:0;font-size:12.5px;color:#CBD5E1;line-height:1.5;">혈액검사(심근효소·BNP), 심초음파, 심혈관 조영술 등<br>내용 보내 주면 바로 깔끔하게 채워 올릴게!</p>
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="cdx-blood" aria-expanded="false">
+        <span>1. 혈액검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">심근효소 · BNP · 지질 · D-dimer</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="cdx-blood" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">심근효소 (심근경색 진단 핵심)</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.35);border-radius:999px;padding:2px 8px;">국시 단골</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+            • <strong style="color:#FEF08A;">Troponin I / T</strong>: <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">가장 특이적 · 정확!</span> (정상: I &lt; 0.04, T &lt; 0.01 ng/mL)<br>
+            &nbsp;&nbsp;상승 3~6시간 · 정점 12~24시간 · 지속 <strong>7~14일</strong><br>
+            • <strong style="color:#FEF08A;">CK-MB</strong>: 재경색 확인에 유용 (상승 4~6시간 · 정점 12~24시간 · 2~3일 내 정상 복귀)<br>
+            • <strong>Myoglobin</strong>: <strong>가장 빨리 상승</strong>(1~3시간)하나 특이도 낮음 (골격근 손상에도 ↑)
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">기타 주요 심장 혈액검사</strong>
+            <span style="font-size:11px;font-weight:700;color:#7DD3FC;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:2px 8px;">심부전 · 혈전 · 동맥경화</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+            • <strong style="color:#FEF08A;">BNP · NT-proBNP</strong>: 심실 벽 신장 시 분비 → <strong>심부전 진단 · 중증도</strong> (BNP &lt; 100 pg/mL 정상)<br>
+            • <strong>지질검사</strong>: 총콜레스테롤 · LDL · HDL · TG → 검사 전 <strong>8~12시간 금식</strong><br>
+            • <strong>D-dimer</strong>: 혈전 분해 산물 → <strong>DVT · 폐색전증</strong> 선별 검사 (음성일 때 배제 유용)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="cdx-ekg" aria-expanded="false">
+        <span>2. 심전도검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">추후 추가 예정</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="cdx-ekg" class="elyte-card" style="display:none;gap:6px;padding:16px 14px;text-align:center;">
+        <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.5;">아직 비워 둔 칸이에요! 내용 보내 주면 바로 채워 넣을게요.</p>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="cdx-cath" aria-expanded="false">
+        <span>3. 심도자술 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">관상동맥 · 판막 · 심장내 압력 확인</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="cdx-cath" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">검사 전 간호</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;">조영제 확인 필수</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+            • <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">조영제(요오드 · 갑각류) 알레르기</span> 확인 + 동의서<br>
+            • <strong>신기능(BUN · Cr)</strong> 확인 · 당뇨약 <strong>메트포르민</strong> 중단 확인 (젖산산증 예방)<br>
+            • 검사 전 <strong>6~8시간 금식</strong> · <strong>천자 부위 아래 말초맥박 · 피부색</strong> 기준선 사정<br>
+            • 조영제 주입 시 <strong>화끈거림 · 홍조</strong>가 일시적으로 나타날 수 있음을 미리 설명
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:var(--ink);">검사 후 간호</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">출혈 · CMS 사정</span>
+          </div>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+            • 천자 부위(대퇴동맥) 지혈 · <strong>모래주머니</strong> 압박 + <strong>침상안정 · 천자한 다리 펴기</strong>(4~6시간)<br>
+            • <strong>활력징후 · 천자 부위 출혈/혈종</strong> 확인 + <strong>말초맥박 · 피부색 · 체온 · 감각(CMS)</strong> 비교 사정<br>
+            • <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:3px;">수분 섭취 권장</span> (조영제 소변 배출 촉진 · 신독성 예방) + 배뇨량(I/O) 확인
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="cdx-stress" aria-expanded="false">
+        <span>4. 운동부하검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">운동 중 심근허혈 · ST 변화 확인</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="cdx-stress" class="elyte-card" style="display:none;gap:8px;">
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          • <strong>검사 전 준비</strong>: 검사 전 <strong>2~3시간 금식(가벼운 식사 가능, 과식 금지)</strong> · <strong>카페인 · 흡연 · 음주 제한</strong> · 편한 옷/운동화 · β-차단제 등 복용 여부 확인<br>
+          • <strong>즉시 중단 징후</strong>: <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">흉통 · 심한 호흡곤란 · 어지러움/발한/창백 · ST 분절 하강/상승 · 심한 부정맥 · 혈압 하강</span><br>
+          • <strong>검사 후 간호</strong>: 완전 회복 시까지 <strong>휴식 · EKG · 활력징후</strong> 모니터링 · <strong>뜨거운 샤워</strong> 피하기(혈관 확장 → 실신 위험)
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="cdx-cvp" aria-expanded="false">
+        <span>5. 중심정맥압 (CVP) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">우심방 · 대정맥 압력 (전부하 지표)</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="cdx-cvp" class="elyte-card" style="display:none;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14.5px;color:var(--ink);">정상 범위 및 영점(Zeroing)</strong>
+          <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">2~6 mmHg (5~10 cmH₂O)</span>
+        </div>
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
+          • <strong>영점 위치</strong>: <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:3px;">정맥각 축 (Phlebostatic axis)</span> = <strong>4번째 늑간 + 액와중심선</strong> (측정 시 <strong>앙와위</strong> 유지)<br>
+          • <strong>CVP ↑ 상승</strong>: 체액 과다 · <strong>우심부전</strong> · 심장눌림증 · 긴장성 기흉<br>
+          • <strong>CVP ↓ 저하</strong>: <strong>저혈량</strong> · 탈수 · 출혈 · 쇼크(패혈성 등 혈관 확장)
+        </div>
+      </div>
     </div>
   </section>
 
