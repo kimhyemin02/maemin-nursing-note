@@ -2106,7 +2106,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:28</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:29</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3242,8 +3242,17 @@
       </div>
       <div style="font-size:12.5px;color:#E2E8F0;line-height:1.7;">
         • <strong>원인</strong> : 폐암, 흉부외상 등<br>
-        • <strong>증상</strong> : 저혈압, CVP 상승, 경정맥 팽창, <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">기이맥</span> <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 6px;vertical-align:middle;">26 국시 나옴!</span>, 빈맥, 호흡곤란, 청색증 등<br>
+        • <strong>증상</strong> : 저혈압, CVP 상승, 경정맥 팽창, <button type="button" id="tamp-paradox-btn" class="tap-badge amber" style="font-size:11.5px;padding:2px 8px;vertical-align:middle;" aria-expanded="false">기이맥</button> <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 6px;vertical-align:middle;">26 국시 나옴!</span>, 빈맥, 호흡곤란, 청색증 등<br>
         • <strong>중재</strong> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">심낭천자</span>, 개흉술
+      </div>
+      <div id="tamp-pop-paradox" class="ecg-speech-bubble amber floating-pop" style="display:none;flex-direction:column;gap:6px;">
+        <div class="ecg-speech-head" style="margin-bottom:2px;">
+          <strong style="color:#FDE68A;font-size:13px;">기이맥 (Pulsus paradoxus)</strong>
+          <button type="button" id="tamp-paradox-close" class="ecg-speech-close" aria-label="닫기">×</button>
+        </div>
+        <div>· <strong>뜻</strong> : <strong>흡기(숨 들이마실 때)</strong>에 수축기혈압(SBP)이 <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">10 mmHg 이상</span> 뚝 떨어지는 현상</div>
+        <div>· <strong>기전</strong> : 흡기 시 흉강 음압 → 우심실 혈류 ↑ → 심실중격이 왼쪽으로 밀림 → <strong>심낭압전</strong>에선 바깥에서 심장이 꽉 눌려 있어 좌심실이 더 못 채워짐 → 심박출량·혈압 급감!</div>
+        <div style="font-size:11.5px;color:#CBD5E1;">※ 심하면 숨 들이마실 때 요골맥박이 거의 안 만져져!</div>
       </div>
     </div>
   </section>
@@ -6222,6 +6231,11 @@
   bindFloat(anginaPostBtn, ihdPostPop);
   bindFloat(miPostBtn, ihdPostPop);
   if (ihdPostClose) ihdPostClose.addEventListener("click", () => closeFloatingPop());
+  const tampParadoxBtn = document.getElementById("tamp-paradox-btn");
+  const tampParadoxPop = document.getElementById("tamp-pop-paradox");
+  const tampParadoxClose = document.getElementById("tamp-paradox-close");
+  bindFloat(tampParadoxBtn, tampParadoxPop);
+  if (tampParadoxClose) tampParadoxClose.addEventListener("click", () => closeFloatingPop());
 
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
