@@ -152,6 +152,33 @@
     color: #D1FAE5;
   }
 
+  /* Level 4 category hierarchy (연한 노란색): e.g. 협심증 / 심근경색증 */
+  #ihd-subcat-bar {
+    background: rgba(250, 204, 21, 0.05) !important;
+    border: 1px solid rgba(253, 224, 71, 0.24) !important;
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+  }
+  #ihd-subcat-bar .subcat-btn {
+    border-color: rgba(253, 224, 71, 0.16);
+    color: #CBD5E1;
+  }
+  #ihd-subcat-bar .subcat-btn.active {
+    background: rgba(253, 224, 71, 0.18);
+    border-color: rgba(254, 240, 138, 0.72);
+    color: #FEF9C3;
+  }
+
+  /* Subtle hierarchy rail for clear level separation */
+  #heart-subcat-bar,
+  #psych-disorder-bar {
+    padding-left: 8px;
+    border-left: 2.5px solid rgba(52, 211, 153, 0.45);
+  }
+  #ihd-subcat-bar {
+    border-left: 2.5px solid rgba(253, 224, 71, 0.6) !important;
+  }
+
   .mode-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -2046,7 +2073,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:01</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:05</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2077,7 +2104,7 @@
     <button type="button" class="subcat-btn" data-subcat="ihd" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">허혈성 심질환</button>
   </div>
 
-  <div class="subcat-bar" id="ihd-subcat-bar" style="display:none;margin-top:-2px;padding:6px 8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);border-radius:12px;" aria-label="허혈성 심질환 세부 주제">
+  <div class="subcat-bar" id="ihd-subcat-bar" style="display:none;margin-top:-2px;" aria-label="허혈성 심질환 세부 주제">
     <button type="button" class="subcat-btn active" data-ihd="angina" style="font-size:12px;padding:6px 14px;letter-spacing:-0.01em;">협심증</button>
     <button type="button" class="subcat-btn" data-ihd="mi" style="font-size:12px;padding:6px 14px;letter-spacing:-0.01em;">심근경색증</button>
   </div>
