@@ -1885,7 +1885,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 00:38</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 00:40</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2553,6 +2553,29 @@
           <button type="button" id="angina-pci-btn" class="tap-badge" aria-expanded="false">피부경유관상동맥중재(PCI)</button>
           <button type="button" id="angina-cabg-btn" class="tap-badge rose" aria-expanded="false">관상동맥우회술(CABG)</button>
         </div>
+        <div id="angina-pop-pci" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:6px;--tail-x:64px;margin-top:2px;">
+          <div class="ecg-speech-head" style="margin-bottom:2px;">
+            <strong style="color:#93C5FD;font-size:13px;">피부경유관상동맥중재(PCI)</strong>
+            <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
+          </div>
+          <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
+          <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안</strong> <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel">클로피도그렐(플라빅스)</button>을 복용!</div>
+        </div>
+        <div id="angina-pop-cabg" class="ecg-speech-bubble rose" style="display:none;flex-direction:column;gap:6px;--tail-x:210px;margin-top:2px;">
+          <div class="ecg-speech-head" style="margin-bottom:2px;">
+            <strong style="color:#FDA4AF;font-size:13px;">관상동맥우회술(CABG)</strong>
+            <button type="button" id="angina-cabg-close" class="ecg-speech-close" aria-label="닫기">×</button>
+          </div>
+          <div>· 폐쇄된 동맥을 다른 곳으로 우회하여 <strong>이식하는 수술</strong></div>
+          <div>· <strong>사용 혈관</strong> : 요골동맥, 복재정맥, 내흉동맥</div>
+          <div>· 필요 시 <strong>체외순환기</strong> 사용 (무조건 필수 아님!)</div>
+          <div style="margin-top:2px;padding-top:7px;border-top:1px solid rgba(255,255,255,0.14);line-height:1.55;">
+            <strong style="color:#FDE68A;">퇴원 교육</strong><br>
+            · <strong>금연</strong> (혈관 수축 위험)<br>
+            · <strong>식이</strong> (저염식이, 콜레스테롤 조절)<br>
+            · <strong>운동</strong> (<button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2810,6 +2833,15 @@
             • <strong style="color:#FEF08A;">CK-MB</strong>: <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:3px;">재경색 확인에 유용</span> (상승 4~6시간 · 정점 12~24시간 · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">2~3일 내 정상 복귀</span>)<br>
             • <strong style="color:#FEF08A;">Myoglobin</strong>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">가장 빨리 상승</span>(1~3시간)하나 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">특이도 낮음</span> (골격근 손상에도 ↑)<br>
             • <strong>LDH (젖산탈수소효소)</strong>: 늦게 상승(12~24시간) · 오래 지속(7~14일), <strong>비특이적</strong>(간·적혈구·골격근 손상에도 ↑ → 요즘은 잘 안 씀)
+          </div>
+          <div id="cdx-pop-spec" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:5px;--tail-x:120px;margin-top:4px;font-size:12px;">
+            <div class="ecg-speech-head" style="margin-bottom:2px;">
+              <strong style="color:#7DD3FC;font-size:12.8px;">특이도 (Specificity)란?</strong>
+              <button type="button" id="cdx-spec-close" class="ecg-speech-close" aria-label="닫기">×</button>
+            </div>
+            <div>· <strong>정의</strong>: 병이 없는(정상) 사람을 <strong>'음성(정상)'</strong>으로 정확히 가려내는 능력 <span style="color:#94A3B8;font-size:11px;">(가짜 양성이 적음!)</span></div>
+            <div>· <strong style="color:#6EE7B7;">특이도 높음</strong> (예: Troponin): 엉뚱한 원인엔 잘 안 오르고 <strong>심장근육 손상일 때만 딱 ↑</strong> → <strong>양성이면 심근경색 가능성 매우 높음!</strong></div>
+            <div>· <strong style="color:#FCA5A5;">특이도 낮음</strong> (예: Myoglobin): 운동·골격근 손상 등 <strong>다른 이유로도 쉽게 ↑</strong> → <strong>양성만으로 단정 X</strong> (위양성 ↑ · 음성이면 배제 도움)</div>
           </div>
         </div>
         <div class="elyte-card" style="gap:8px;">
@@ -3518,47 +3550,6 @@
 <div id="jump-back-bar" class="jump-back-bar" role="status" aria-live="polite">
   <button type="button" id="jump-back-btn" class="jump-back-btn">← 돌아가기</button>
   <button type="button" id="jump-back-close" class="jump-back-close" aria-label="닫기">×</button>
-</div>
-
-<div id="cdx-pop-spec" class="modal-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="cdx-spec-title">
-  <div class="modal-pop-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(148,163,184,0.22);padding-bottom:6px;margin-bottom:2px;">
-      <strong id="cdx-spec-title" style="color:#7DD3FC;font-size:13px;">특이도 (Specificity)란?</strong>
-      <button type="button" id="cdx-spec-close" class="ecg-speech-close" aria-label="닫기" style="width:22px;height:22px;font-size:14px;">×</button>
-    </div>
-    <div>· <strong>정의</strong>: 병이 없는(정상) 사람을 <strong>'음성(정상)'</strong>으로 정확히 가려내는 능력 <span style="color:#94A3B8;font-size:11.5px;">(가짜 양성이 적음!)</span></div>
-    <div>· <strong style="color:#6EE7B7;">특이도 높음</strong> (예: Troponin): 엉뚱한 원인엔 잘 안 오르고 <strong>심장근육 손상일 때만 딱 ↑</strong> → <strong>양성이면 심근경색 가능성 매우 높음 (확진 유리!)</strong></div>
-    <div>· <strong style="color:#FCA5A5;">특이도 낮음</strong> (예: Myoglobin): 운동·골격근 손상 등 <strong>다른 이유로도 쉽게 ↑</strong> → <strong>양성만으로 단정 X</strong> (위양성 ↑ · 대신 음성이면 배제 도움)</div>
-  </div>
-</div>
-
-<div id="angina-pop-pci" class="modal-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="angina-pci-title">
-  <div class="modal-pop-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(148,163,184,0.22);padding-bottom:6px;margin-bottom:2px;">
-      <strong id="angina-pci-title" style="color:#93C5FD;font-size:13px;">피부경유관상동맥중재(PCI)</strong>
-      <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기" style="width:22px;height:22px;font-size:14px;">×</button>
-    </div>
-    <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
-    <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안</strong> <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel">클로피도그렐(플라빅스)</button>을 복용!</div>
-  </div>
-</div>
-
-<div id="angina-pop-cabg" class="modal-pop-backdrop" role="dialog" aria-modal="true" aria-labelledby="angina-cabg-title">
-  <div class="modal-pop-card rose">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(148,163,184,0.22);padding-bottom:6px;margin-bottom:2px;">
-      <strong id="angina-cabg-title" style="color:#FDA4AF;font-size:13px;">관상동맥우회술(CABG)</strong>
-      <button type="button" id="angina-cabg-close" class="ecg-speech-close" aria-label="닫기" style="width:22px;height:22px;font-size:14px;">×</button>
-    </div>
-    <div>· 폐쇄된 동맥을 다른 곳으로 우회하여 <strong>이식하는 수술</strong></div>
-    <div>· <strong>사용 혈관</strong> : 요골동맥, 복재정맥, 내흉동맥</div>
-    <div>· 필요 시 <strong>체외순환기</strong> 사용 (무조건 필수 아님!)</div>
-    <div style="margin-top:2px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.14);line-height:1.58;">
-      <strong style="color:#FDE68A;">퇴원 교육</strong><br>
-      · <strong>금연</strong> (혈관 수축 위험)<br>
-      · <strong>식이</strong> (저염식이, 콜레스테롤 조절)<br>
-      · <strong>운동</strong> (<button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
-    </div>
-  </div>
 </div>
 
 <script>
@@ -5549,18 +5540,12 @@
   const cdxSpecClose = document.getElementById("cdx-spec-close");
   if (cdxSpecBtn && cdxSpecPop) {
     const toggleSpec = (forceOpen) => {
-      const open = typeof forceOpen === "boolean" ? forceOpen : !cdxSpecPop.classList.contains("show");
-      cdxSpecPop.classList.toggle("show", open);
+      const open = typeof forceOpen === "boolean" ? forceOpen : cdxSpecPop.style.display !== "flex";
+      cdxSpecPop.style.display = open ? "flex" : "none";
       cdxSpecBtn.setAttribute("aria-expanded", String(open));
     };
-    cdxSpecBtn.addEventListener("click", () => toggleSpec(true));
+    cdxSpecBtn.addEventListener("click", () => toggleSpec());
     if (cdxSpecClose) cdxSpecClose.addEventListener("click", () => toggleSpec(false));
-    cdxSpecPop.addEventListener("click", (e) => {
-      if (e.target === cdxSpecPop) toggleSpec(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && cdxSpecPop.classList.contains("show")) toggleSpec(false);
-    });
   }
 
   const anginaNtgBtn = document.getElementById("angina-ntg-btn");
@@ -5590,39 +5575,34 @@
   const anginaPciBtn = document.getElementById("angina-pci-btn");
   const anginaPciPop = document.getElementById("angina-pop-pci");
   const anginaPciClose = document.getElementById("angina-pci-close");
-  if (anginaPciBtn && anginaPciPop) {
-    const togglePci = (forceOpen) => {
-      const open = typeof forceOpen === "boolean" ? forceOpen : !anginaPciPop.classList.contains("show");
-      anginaPciPop.classList.toggle("show", open);
-      anginaPciBtn.setAttribute("aria-expanded", String(open));
-    };
-    anginaPciBtn.addEventListener("click", () => togglePci(true));
-    if (anginaPciClose) anginaPciClose.addEventListener("click", () => togglePci(false));
-    anginaPciPop.addEventListener("click", (e) => {
-      if (e.target === anginaPciPop || e.target.closest("[data-medjump], [data-open-ntg]")) togglePci(false);
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && anginaPciPop.classList.contains("show")) togglePci(false);
-    });
-  }
-
   const anginaCabgBtn = document.getElementById("angina-cabg-btn");
   const anginaCabgPop = document.getElementById("angina-pop-cabg");
   const anginaCabgClose = document.getElementById("angina-cabg-close");
+  const setPciOpen = (open) => {
+    if (!anginaPciPop || !anginaPciBtn) return;
+    anginaPciPop.style.display = open ? "flex" : "none";
+    anginaPciBtn.setAttribute("aria-expanded", String(open));
+  };
+  const setCabgOpen = (open) => {
+    if (!anginaCabgPop || !anginaCabgBtn) return;
+    anginaCabgPop.style.display = open ? "flex" : "none";
+    anginaCabgBtn.setAttribute("aria-expanded", String(open));
+  };
+  if (anginaPciBtn && anginaPciPop) {
+    anginaPciBtn.addEventListener("click", () => {
+      const open = anginaPciPop.style.display !== "flex";
+      setCabgOpen(false);
+      setPciOpen(open);
+    });
+    if (anginaPciClose) anginaPciClose.addEventListener("click", () => setPciOpen(false));
+  }
   if (anginaCabgBtn && anginaCabgPop) {
-    const toggleCabg = (forceOpen) => {
-      const open = typeof forceOpen === "boolean" ? forceOpen : !anginaCabgPop.classList.contains("show");
-      anginaCabgPop.classList.toggle("show", open);
-      anginaCabgBtn.setAttribute("aria-expanded", String(open));
-    };
-    anginaCabgBtn.addEventListener("click", () => toggleCabg(true));
-    if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => toggleCabg(false));
-    anginaCabgPop.addEventListener("click", (e) => {
-      if (e.target === anginaCabgPop || e.target.closest("[data-medjump], [data-open-ntg]")) toggleCabg(false);
+    anginaCabgBtn.addEventListener("click", () => {
+      const open = anginaCabgPop.style.display !== "flex";
+      setPciOpen(false);
+      setCabgOpen(open);
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && anginaCabgPop.classList.contains("show")) toggleCabg(false);
-    });
+    if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => setCabgOpen(false));
   }
 
   // --- Electrolyte EKG card flip toggle ---
