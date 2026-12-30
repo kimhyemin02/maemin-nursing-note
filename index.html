@@ -2073,7 +2073,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:14</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:18</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3149,6 +3149,46 @@
       <div id="valve-acc-sx" class="elyte-card" style="display:none;gap:7px;">
         <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
           • 활동 시 호흡곤란, 심박출량 감소, 객혈, 협심증, 피로, 기좌호흡, 발작성 야간 호흡곤란, 폐부종, 간비대, 운동 시 실신, 우심부전 등
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="valve-acc-care" aria-expanded="false">
+        <span>판막성 심질환의 중재</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="valve-acc-care" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="gap:7px;">
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
+            • 염분제한, 휴식, 운동제한, <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button>, 산소공급, 약물투여(디기탈리스, 혈관확장제, <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag">항응고제</button>)
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:9px;border-color:rgba(251,191,36,0.52);background:rgba(245,158,11,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:#FEF08A;">판막치환술</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:2px 8px;">국시 핵심</span>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:#E2E8F0;line-height:1.55;">병변이 있는 판막을 제거한 후 다른 판막을 삽입하는 시술</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;">
+            <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.28);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;">
+              <strong style="font-size:13.5px;color:#7DD3FC;">조직판막</strong>
+              <div style="font-size:12px;color:#CBD5E1;line-height:1.55;">
+                <span style="color:#6EE7B7;font-weight:800;">장점</span> · <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">혈전 위험 적음</span><br>
+                <span style="color:#FDA4AF;font-weight:800;">단점</span> · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">내구성이 약함</span><br>
+                <span style="font-size:11.2px;color:#94A3B8;">(일정 기간 후 재수술 필요할 수 있음)</span>
+              </div>
+            </div>
+            <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.28);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:5px;">
+              <strong style="font-size:13.5px;color:#FDE68A;">기계판막</strong>
+              <div style="font-size:12px;color:#CBD5E1;line-height:1.55;">
+                <span style="color:#6EE7B7;font-weight:800;">장점</span> · <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">내구성이 좋음</span><br>
+                <span style="color:#FDA4AF;font-weight:800;">단점</span> · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">혈전 위험 높음</span><br>
+                <span style="font-size:11.2px;color:#94A3B8;">(수술 후 <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag">항응고제</button> 평생 복용)</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
