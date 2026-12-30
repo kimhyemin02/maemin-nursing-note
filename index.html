@@ -1915,7 +1915,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 01:05</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 01:07</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2851,9 +2851,56 @@
   </section>
 
   <section id="view-mi" style="display:none;flex-direction:column;gap:10px;" aria-label="심근경색증">
-    <div class="elyte-card" style="gap:6px;padding:22px 16px;text-align:center;">
-      <strong style="font-size:14.5px;color:var(--ink);">심근경색증 (MI)</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 내용이나 요약집 사진 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div class="elyte-card" style="gap:7px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:15px;color:#FDA4AF;">심근경색증 (MI)</strong>
+        <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.35);border-radius:999px;padding:2px 8px;">비가역적 심근 손상</span>
+      </div>
+      <div style="font-size:12.5px;color:#E2E8F0;line-height:1.6;">
+        • <strong>정의</strong>: 관상동맥의 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">완전한 폐쇄</span>로 심근조직의 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">비가역적인 손상</span>이 발생한 상태<br>
+        • <strong>원인</strong>: 죽상경화증, 플라크의 파열 등
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:7px;">
+      <strong style="font-size:14.5px;color:var(--ink);">증상</strong>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
+        • <strong>흉통양상</strong>: 타는 듯한, 가슴이 눌리는 듯한, 쥐어짜는 듯한 흉통<br>
+        &nbsp;&nbsp;(휴식, <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">니트로글리세린(NTG)을 복용하여도 효과 없음</span> · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">30분 이상 지속</span>)<br>
+        • <strong>방사통</strong>: 가슴, 상복부, 턱, 등, 팔<br>
+        • <strong>심박출량 감소</strong>: 수축기혈압 저하, 사지 냉감, 식은땀, 실신, 소변량 감소 등
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:7px;">
+      <strong style="font-size:14.5px;color:var(--ink);">진단</strong>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
+        • <strong>혈액검사</strong>: Troponin I, Troponin T, CK-MB, Myoglobin, LDH 상승<br>
+        • <strong>심전도</strong>:<br>
+        &nbsp;&nbsp;초기(심근허혈, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:3px;">T파 역전</span>) → 급성기(심근손상, <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">ST분절 상승</span>) → 후기(심근괴사, <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">깊은 Q파</span>)
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:8px;">
+      <strong style="font-size:14.5px;color:var(--ink);">중재</strong>
+      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.65;">
+        • <strong>통증관리</strong>:<br>
+        &nbsp;&nbsp;- <strong>nitroglycerin</strong> 투여 (단, <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">수축기혈압 &lt; 90 mmHg 금기</span>: 저혈압 악화)<br>
+        &nbsp;&nbsp;- <button type="button" class="inline-drug rose" data-medjump="adult-meds-analgesics" data-medcard="med-card-opioid">morphine</button> 투여, <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">산소 공급</span> 등<br>
+        • <strong>약물요법</strong>:<br>
+        &nbsp;&nbsp;ㄱ. <button type="button" class="inline-drug rose" data-medjump="adult-meds-thrombo">혈전용해제</button>: streptokinase, urokinase, tissue plasminogen activator(t-PA) 투여<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:3px;">발병 후 6시간 이내</span> 투여해야 효과적, 출혈 가능성 주의!<br>
+        &nbsp;&nbsp;ㄴ. <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet">혈소판응집억제제</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiarrhythmic" data-medcard="med-card-betablocker">교감신경차단제</button>, nitroglycerin 등 투여<br>
+        • <strong>수술요법</strong>: 경피적 관상동맥 성형술(PTCA), 경피적 관상동맥 중재술(PCI), 관상동맥우회술(CABG)<br>
+        • <strong>일반 간호</strong>: 섭취/배설량 측정, EKG 모니터링, <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">첫 24시간은 절대안정</span>하고 점차 운동량을 늘림
+      </div>
+    </div>
+
+    <div class="elyte-card" style="gap:7px;border-color:rgba(244,63,94,0.38);">
+      <strong style="font-size:14.5px;color:#FDA4AF;">합병증</strong>
+      <div style="font-size:12.5px;color:#E2E8F0;line-height:1.6;">
+        • <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">부정맥 (가장 흔함)</span>, 심인성 쇼크, 폐수종, 심부전, 폐색전증
+      </div>
     </div>
   </section>
 
