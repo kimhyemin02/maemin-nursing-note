@@ -1846,7 +1846,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:10</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:12</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -1860,6 +1860,7 @@
   <nav class="cat-bar" aria-label="과목 영역 선택">
     <button type="button" class="cat-btn active" data-cat="heart">심장</button>
     <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
+    <button type="button" class="cat-btn" data-cat="cardio_dx">심장 진단검사</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
   </nav>
 
@@ -2772,6 +2773,13 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="view-cardio-dx" style="display:none;flex-direction:column;gap:10px;" aria-label="심장 진단검사">
+    <div class="elyte-card" style="gap:6px;text-align:center;padding:24px 16px;">
+      <strong style="font-size:15px;color:#7DD3FC;">심장 진단검사</strong>
+      <p style="margin:0;font-size:12.5px;color:#CBD5E1;line-height:1.5;">혈액검사(심근효소·BNP), 심초음파, 심혈관 조영술 등<br>내용 보내 주면 바로 깔끔하게 채워 올릴게!</p>
     </div>
   </section>
 
@@ -4944,10 +4952,11 @@
   renderRhythmMeta();
   requestAnimationFrame(drawEcg);
 
-  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질 <-> 약물) ---
+  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질 <-> 심장 진단검사 <-> 약물) ---
   const catBtns = document.querySelectorAll("#subject-adult > .cat-bar .cat-btn");
   const heartSubBar = document.getElementById("heart-subcat-bar");
   const viewAbe = document.getElementById("view-abe");
+  const viewCardioDx = document.getElementById("view-cardio-dx");
   const viewAdultMeds = document.getElementById("view-adult-meds");
 
   catBtns.forEach(btn => {
@@ -4961,8 +4970,18 @@
         viewArr.classList.remove("active");
         if (viewAngina) viewAngina.style.display = "none";
         ecgActive = false;
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewAdultMeds.style.display = "none";
         viewAbe.classList.add("active");
+      } else if (cat === "cardio_dx") {
+        heartSubBar.style.display = "none";
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
+        ecgActive = false;
+        viewAbe.classList.remove("active");
+        viewAdultMeds.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "flex";
       } else if (cat === "meds") {
         heartSubBar.style.display = "none";
         viewCirc.style.display = "none";
@@ -4970,9 +4989,11 @@
         if (viewAngina) viewAngina.style.display = "none";
         ecgActive = false;
         viewAbe.classList.remove("active");
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewAdultMeds.style.display = "flex";
       } else {
         viewAbe.classList.remove("active");
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewAdultMeds.style.display = "none";
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
