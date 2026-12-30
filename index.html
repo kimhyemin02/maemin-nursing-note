@@ -2918,11 +2918,14 @@
 
         <div class="elyte-card" style="gap:9px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:14.5px;color:var(--ink);">2. 저분자량 헤파린 (LMWH)</strong>
-            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">SC 전용</span>
+            <strong style="font-size:14.5px;color:#FEF08A;font-weight:900;">2. 저분자량 헤파린 (LMWH)</strong>
+            <span style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:11px;font-weight:800;color:#FEF08A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.5);border-radius:999px;padding:2px 8px;">국시에서 자주 나옴!</span>
+              <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">SC 전용</span>
+            </span>
           </div>
           <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
-            에녹사파린
+            <span style="color:#FEF08A;font-weight:900;">에녹사파린</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">정기 aPTT 불필요</span>
@@ -5444,7 +5447,7 @@
       summary: "산이 너무 많이 쌓이거나(DKA·신부전) 염기(HCO₃⁻)가 빠져나가서(설사) 혈액이 산성이 된 상태예요.",
       facts: [
         ["대표 원인", "설사(↓HCO₃⁻), DKA(케톤), 신부전, 쇼크(젖산)"],
-        ["호흡 보상", "쿠스마울 호흡 (깊고 빠르게 CO₂ 배출)"],
+        ["호흡 보상", "과호흡 (깊고 빠르게 CO₂ 배출)"],
         ["동반 전해질", "고칼륨혈증 (H⁺가 세포 안으로, K⁺는 밖으로)"],
         ["우선 치료", "원인 교정 · 필요 시 NaHCO₃ 투여"]
       ]
@@ -5482,7 +5485,7 @@
     },
     met_acid: {
       none:    { ex: "예시: pH 7.26 · PaCO₂ 40 · HCO₃⁻ 16", ph: [18, "↓ 감소", "#FCA5A5"], co2: [50, "정상", "#6EE7B7"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "미보상: 산(H⁺)이 쌓이거나 염기(HCO₃⁻)가 빠졌는데 폐의 호흡 보상이 아직 전이라 PaCO₂는 정상이야." },
-      partial: { ex: "예시: pH 7.32 · PaCO₂ 31 · HCO₃⁻ 16", ph: [31, "↓ 약간 감소", "#FDBA74"], co2: [26, "↓ 보상", "#FBBF24"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "부분보상: 폐가 쿠스마울 호흡으로 CO₂를 열심히 내보내 pH를 7.35 코앞까지 올렸지만 아직 살짝 낮아!" },
+      partial: { ex: "예시: pH 7.32 · PaCO₂ 31 · HCO₃⁻ 16", ph: [31, "↓ 약간 감소", "#FDBA74"], co2: [26, "↓ 보상", "#FBBF24"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "부분보상: 폐가 과호흡으로 CO₂를 열심히 내보내 pH를 7.35 코앞까지 올렸지만 아직 살짝 낮아!" },
       full:    { ex: "예시: pH 7.37 · PaCO₂ 27 · HCO₃⁻ 16", ph: [43, "정상(↓기움)", "#6EE7B7"], co2: [16, "↓ 보상", "#FBBF24"], hco3: [18, "↓ 감소", "#FCA5A5"], note: "완전보상: 폐가 CO₂를 쭉 빼 줘서 pH가 정상 안(7.37)으로 복귀! 그래도 7.40보다 왼쪽에 살짝 기울어 있어!" }
     },
     met_alk: {
@@ -5662,7 +5665,7 @@
         `;
       }
     } else if (key === "met_acid") {
-      badgeText = compOn ? "설사 HCO₃⁻↓ · 폐 쿠스마울 호흡!" : "H⁺ 축적 · 장으로 HCO₃⁻ 소실";
+      badgeText = compOn ? "설사 HCO₃⁻↓ · 폐 과호흡!" : "H⁺ 축적 · 장으로 HCO₃⁻ 소실";
       badgeColor = "#FCA5A5";
       // 8 evenly spaced HCO3- beads spawn smoothly in cecum -> glide around ENTIRE colon loop -> exit rectum!
       const colonTrainSvg = [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
@@ -5678,7 +5681,7 @@
           ${movingBead("p-airway-out", "CO₂", "#EF4444", "#FECACA", "#FFFFFF", 1.7, 0, 17, 11)}
           ${movingBead("p-airway-out", "CO₂", "#F87171", "#FFFFFF", "#0F172A", 1.7, 0.85, 16, 10.5)}
           <rect x="20" y="488" width="236" height="36" rx="10" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
-          <text x="138" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 쿠스마울 호흡 ↑</text>
+          <text x="138" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#FDE68A">폐 보상: 과호흡 ↑</text>
         `;
       }
     } else {
