@@ -1846,7 +1846,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:12</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:15</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -1860,12 +1860,12 @@
   <nav class="cat-bar" aria-label="과목 영역 선택">
     <button type="button" class="cat-btn active" data-cat="heart">심장</button>
     <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
-    <button type="button" class="cat-btn" data-cat="cardio_dx">심장 진단검사</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
   </nav>
 
   <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
     <button type="button" class="subcat-btn active" data-subcat="all" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">관련 수치 · 폐순환 · 심부전</button>
+    <button type="button" class="subcat-btn" data-subcat="cardio_dx" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">심장 진단검사</button>
     <button type="button" class="subcat-btn" data-subcat="arrhythmia" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">심전도 · 부정맥</button>
     <button type="button" class="subcat-btn" data-subcat="angina" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">협심증</button>
   </div>
@@ -4620,6 +4620,7 @@
   }
 
   const viewAngina = document.getElementById("view-angina");
+  const viewCardioDx = document.getElementById("view-cardio-dx");
   subBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       subBtns.forEach(b => b.classList.remove("active"));
@@ -4628,17 +4629,26 @@
       if (target === "arrhythmia") {
         viewCirc.style.display = "none";
         if (viewAngina) viewAngina.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewArr.classList.add("active");
         ecgActive = true;
         renderRhythmMeta();
       } else if (target === "angina") {
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         if (viewAngina) viewAngina.style.display = "flex";
+      } else if (target === "cardio_dx") {
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
+        ecgActive = false;
+        if (viewCardioDx) viewCardioDx.style.display = "flex";
       } else {
         viewArr.classList.remove("active");
         if (viewAngina) viewAngina.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewCirc.style.display = "";
         ecgActive = false;
       }
@@ -4952,11 +4962,10 @@
   renderRhythmMeta();
   requestAnimationFrame(drawEcg);
 
-  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질 <-> 심장 진단검사 <-> 약물) ---
+  // --- Top-level Category Switch (심장 <-> 산·염기 · 전해질 <-> 약물) ---
   const catBtns = document.querySelectorAll("#subject-adult > .cat-bar .cat-btn");
   const heartSubBar = document.getElementById("heart-subcat-bar");
   const viewAbe = document.getElementById("view-abe");
-  const viewCardioDx = document.getElementById("view-cardio-dx");
   const viewAdultMeds = document.getElementById("view-adult-meds");
 
   catBtns.forEach(btn => {
@@ -4969,31 +4978,21 @@
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
         if (viewAngina) viewAngina.style.display = "none";
-        ecgActive = false;
         if (viewCardioDx) viewCardioDx.style.display = "none";
+        ecgActive = false;
         viewAdultMeds.style.display = "none";
         viewAbe.classList.add("active");
-      } else if (cat === "cardio_dx") {
-        heartSubBar.style.display = "none";
-        viewCirc.style.display = "none";
-        viewArr.classList.remove("active");
-        if (viewAngina) viewAngina.style.display = "none";
-        ecgActive = false;
-        viewAbe.classList.remove("active");
-        viewAdultMeds.style.display = "none";
-        if (viewCardioDx) viewCardioDx.style.display = "flex";
       } else if (cat === "meds") {
         heartSubBar.style.display = "none";
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
         if (viewAngina) viewAngina.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         viewAbe.classList.remove("active");
-        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewAdultMeds.style.display = "flex";
       } else {
         viewAbe.classList.remove("active");
-        if (viewCardioDx) viewCardioDx.style.display = "none";
         viewAdultMeds.style.display = "none";
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
@@ -5002,15 +5001,24 @@
           viewArr.classList.add("active");
           viewCirc.style.display = "none";
           if (viewAngina) viewAngina.style.display = "none";
+          if (viewCardioDx) viewCardioDx.style.display = "none";
           ecgActive = true;
         } else if (activeSubVal === "angina") {
           viewArr.classList.remove("active");
           viewCirc.style.display = "none";
+          if (viewCardioDx) viewCardioDx.style.display = "none";
           if (viewAngina) viewAngina.style.display = "flex";
+          ecgActive = false;
+        } else if (activeSubVal === "cardio_dx") {
+          viewArr.classList.remove("active");
+          viewCirc.style.display = "none";
+          if (viewAngina) viewAngina.style.display = "none";
+          if (viewCardioDx) viewCardioDx.style.display = "flex";
           ecgActive = false;
         } else {
           viewArr.classList.remove("active");
           if (viewAngina) viewAngina.style.display = "none";
+          if (viewCardioDx) viewCardioDx.style.display = "none";
           viewCirc.style.display = "";
           ecgActive = false;
         }
