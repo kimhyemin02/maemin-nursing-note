@@ -1887,7 +1887,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:38</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:44</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2810,7 +2810,7 @@
             • <strong style="color:#FEF08A;">Troponin I / T</strong>: 가장 <button type="button" id="cdx-spec-btn" class="inline-drug" aria-expanded="false">특이적!</button> · 정확! (정상: I &lt; 0.04, T &lt; 0.01 ng/mL)<br>
             &nbsp;&nbsp;상승 3~6시간 · 정점 12~24시간 · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">지속 7~14일</span><br>
             • <strong style="color:#FEF08A;">CK-MB</strong>: <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:3px;">재경색 확인에 유용</span> (상승 4~6시간 · 정점 12~24시간 · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">2~3일 내 정상 복귀</span>)<br>
-            • <strong>Myoglobin</strong>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">가장 빨리 상승</span>(1~3시간)하나 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">특이도 낮음</span> (골격근 손상에도 ↑)<br>
+            • <strong style="color:#FEF08A;">Myoglobin</strong>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">가장 빨리 상승</span>(1~3시간)하나 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">특이도 낮음</span> (골격근 손상에도 ↑)<br>
             • <strong>LDH (젖산탈수소효소)</strong>: 늦게 상승(12~24시간) · 오래 지속(7~14일), <strong>비특이적</strong>(간·적혈구·골격근 손상에도 ↑ → 요즘은 잘 안 씀)
           </div>
         </div>
@@ -2830,11 +2830,125 @@
 
     <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
       <button type="button" class="meds-acc-btn" data-meds-target="cdx-ekg" aria-expanded="false">
-        <span>2. 심전도검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">추후 추가 예정</span></span>
+        <span>2. 심전도검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">기본파형 · 배지 눌러 설명 보기</span></span>
         <span class="meds-acc-chev">▾</span>
       </button>
-      <div id="cdx-ekg" class="elyte-card" style="display:none;gap:6px;padding:16px 14px;text-align:center;">
-        <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.5;">아직 비워 둔 칸이에요! 내용 보내 주면 바로 채워 넣을게요.</p>
+      <div id="cdx-ekg" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="gap:6px;">
+          <strong style="font-size:14px;color:var(--ink);">① 심전도의 정의</strong>
+          <p style="margin:0;font-size:12.5px;color:#CBD5E1;line-height:1.55;">피부에 전극을 부착하여, 심장에서 나타나는 전기적 활동을 감지해 그래프상에 파형으로 기록하는 검사방법</p>
+        </div>
+
+        <div class="ecg-basics-svg-wrap" style="padding:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:0 2px;">
+            <strong style="font-size:13.5px;color:#0F172A;line-height:1.3;">② 심전도의 기본파형</strong>
+            <span style="font-size:11px;font-weight:700;color:#BE123C;">배지를 누르면 아래에 설명이 나와!</span>
+          </div>
+          <svg id="cdx-ekg-svg" viewBox="0 0 360 226" width="100%" style="display:block;border-radius:8px;background:#FFFFFF;" aria-label="심전도의 기본파형 인터랙티브 그래프">
+            <defs>
+              <pattern id="cdxWaveSmall" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#FFE4E6" stroke-width="0.7"/>
+              </pattern>
+              <pattern id="cdxWaveLarge" width="50" height="50" patternUnits="userSpaceOnUse">
+                <rect width="50" height="50" fill="url(#cdxWaveSmall)"/>
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#FDA4AF" stroke-width="1.2"/>
+              </pattern>
+            </defs>
+            <rect width="360" height="226" fill="url(#cdxWaveLarge)"/>
+
+            <!-- Vertical guide lines -->
+            <line x1="56" y1="108" x2="56" y2="152" stroke="#2563EB" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/>
+            <line x1="106" y1="108" x2="106" y2="200" stroke="#475569" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+            <line x1="136" y1="108" x2="136" y2="176" stroke="#DC2626" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.5"/>
+            <line x1="164" y1="84" x2="164" y2="108" stroke="#7C3AED" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/>
+            <line x1="208" y1="108" x2="208" y2="200" stroke="#0F766E" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6"/>
+
+            <!-- RR interval bracket at top -->
+            <line x1="120" y1="22" x2="294" y2="22" stroke="#64748B" stroke-width="1.4"/>
+            <line x1="120" y1="17" x2="120" y2="27" stroke="#64748B" stroke-width="1.4"/>
+            <line x1="294" y1="17" x2="294" y2="27" stroke="#64748B" stroke-width="1.4"/>
+            <rect x="186" y="13" width="42" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.94"/>
+            <text x="207" y="24.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">RR간격</text>
+
+            <!-- Waveform with gentle U wave -->
+            <path d="M 8 108 L 56 108 Q 69 83 82 108 L 106 108 L 111 118 L 120 46 L 129 124 L 136 108 L 164 108 Q 186 70 208 108 L 214 108 Q 221 98 228 108 L 250 108 Q 260 88 270 108 L 281 108 L 286 118 L 294 46 L 303 124 L 310 108 L 336 108 Q 348 80 356 108"
+                  fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- PR interval bracket -->
+            <line x1="56" y1="150" x2="106" y2="150" stroke="#2563EB" stroke-width="2.2"/>
+            <line x1="56" y1="145" x2="56" y2="155" stroke="#2563EB" stroke-width="1.6"/>
+            <line x1="106" y1="145" x2="106" y2="155" stroke="#2563EB" stroke-width="1.6"/>
+
+            <!-- ST segment bracket -->
+            <line x1="136" y1="84" x2="164" y2="84" stroke="#7C3AED" stroke-width="2.2"/>
+            <line x1="136" y1="79" x2="136" y2="89" stroke="#7C3AED" stroke-width="1.6"/>
+            <line x1="164" y1="79" x2="164" y2="89" stroke="#7C3AED" stroke-width="1.6"/>
+
+            <!-- QT interval bracket -->
+            <line x1="106" y1="196" x2="208" y2="196" stroke="#0F766E" stroke-width="2.2"/>
+            <line x1="106" y1="191" x2="106" y2="201" stroke="#0F766E" stroke-width="1.6"/>
+            <line x1="208" y1="191" x2="208" y2="201" stroke="#0F766E" stroke-width="1.6"/>
+
+            <!-- Q / R / S small letter markers -->
+            <text x="103" y="131" text-anchor="middle" font-size="9" font-weight="800" fill="#B91C1C">Q</text>
+            <text x="120" y="39" text-anchor="middle" font-size="10.5" font-weight="900" fill="#B91C1C">R</text>
+            <text x="137" y="135" text-anchor="middle" font-size="9" font-weight="800" fill="#B91C1C">S</text>
+
+            <!-- Clickable badges (NO J Point!) -->
+            <g class="cdx-ekg-badge" data-ekgpart="p" style="cursor:pointer;">
+              <rect x="52" y="61" width="34" height="19" rx="9.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="69" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">P파</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="pr" style="cursor:pointer;">
+              <rect x="47" y="156" width="54" height="19" rx="9.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="74" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">PR간격</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="qrs" style="cursor:pointer;">
+              <rect x="112" y="156" width="52" height="19" rx="9.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="138" y="169" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">QRS파</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="st" style="cursor:pointer;">
+              <rect x="128" y="57" width="46" height="19" rx="9.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="151" y="70" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">ST분절</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="t" style="cursor:pointer;">
+              <rect x="172" y="45" width="32" height="19" rx="9.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="188" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">T파</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="qt" style="cursor:pointer;">
+              <rect x="131" y="201" width="54" height="19" rx="9.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="158" y="214" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">QT간격</text>
+            </g>
+
+            <g class="cdx-ekg-badge" data-ekgpart="u" style="cursor:pointer;">
+              <rect x="213" y="76" width="32" height="19" rx="9.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text x="229" y="89" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">U파</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="cdx-ekg-info" class="elyte-card" style="gap:6px;border-color:rgba(59,130,246,0.55);transition:border-color 0.2s ease;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong id="cdx-ekg-info-title" style="font-size:14.5px;color:#93C5FD;">P파</strong>
+            <span id="cdx-ekg-info-norm" style="font-size:11px;font-weight:700;color:#CBD5E1;background:rgba(148,163,184,0.16);border-radius:999px;padding:2px 8px;display:none;"></span>
+          </div>
+          <p id="cdx-ekg-info-desc" style="margin:0;font-size:12.5px;color:#E2E8F0;line-height:1.58;">심방의 탈분극 (심방수축)</p>
+        </div>
+
+        <div class="elyte-card" style="gap:6px;">
+          <strong style="font-size:14px;color:var(--ink);">③ 심전도에서의 심박수 계산</strong>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
+            • 분당 심박수 = <strong>6초 동안의 QRS군 개수 × 10</strong><br>
+            • 분당 심박수 = <strong>1500 ÷ R 사이 작은 네모칸 수</strong><br>
+            • 분당 심박수 = <strong>300 ÷ R 사이 큰 네모칸 수</strong><br>
+            • 분당 심박수 = <strong>60 ÷ R 사이 간격(초)</strong>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -5344,6 +5458,52 @@
     });
   });
   renderAnginaModel("normal");
+
+  const cdxEkgData = {
+    p:   { title: "P파",    norm: "",                   color: "#93C5FD", border: "rgba(59,130,246,0.55)",  desc: "심방의 탈분극 (심방수축)" },
+    pr:  { title: "PR간격", norm: "정상 0.12~0.2초",    color: "#93C5FD", border: "rgba(37,99,235,0.55)",   desc: "동방결절에서 방실결절까지의 전도시간" },
+    qrs: { title: "QRS파",  norm: "정상 0.06~0.12초",   color: "#FCA5A5", border: "rgba(220,38,38,0.55)",   desc: "심실의 탈분극 (심실수축)" },
+    st:  { title: "ST분절", norm: "",                   color: "#C4B5FD", border: "rgba(124,58,237,0.55)",  desc: "심실의 탈분극 후 재분극이 나타나기 전까지의 전기적 침묵기" },
+    t:   { title: "T파",    norm: "",                   color: "#6EE7B7", border: "rgba(15,118,110,0.6)",   desc: "심실의 재분극" },
+    qt:  { title: "QT간격", norm: "",                   color: "#5EEAD4", border: "rgba(13,148,136,0.6)",   desc: "심실의 탈분극에서 재분극까지의 전체 시간" },
+    u:   { title: "U파",    norm: "",                   color: "#FDE68A", border: "rgba(217,119,6,0.6)",    desc: "없거나 T파 후에 보일 수 있는 작은 파형" }
+  };
+  const cdxEkgBadges = document.querySelectorAll("#cdx-ekg-svg .cdx-ekg-badge");
+  const cdxEkgTitle = document.getElementById("cdx-ekg-info-title");
+  const cdxEkgNorm = document.getElementById("cdx-ekg-info-norm");
+  const cdxEkgDesc = document.getElementById("cdx-ekg-info-desc");
+  const cdxEkgCard = document.getElementById("cdx-ekg-info");
+  if (cdxEkgBadges.length && cdxEkgTitle && cdxEkgDesc && cdxEkgCard) {
+    const selectCdxEkg = (key) => {
+      const info = cdxEkgData[key];
+      if (!info) return;
+      cdxEkgBadges.forEach(g => {
+        const active = g.getAttribute("data-ekgpart") === key;
+        const rect = g.querySelector("rect");
+        if (rect) {
+          rect.setAttribute("stroke", active ? "#FEF08A" : "#FFFFFF");
+          rect.setAttribute("stroke-width", active ? "2.6" : "1.4");
+        }
+        g.style.opacity = active ? "1" : "0.86";
+      });
+      cdxEkgTitle.textContent = info.title;
+      cdxEkgTitle.style.color = info.color;
+      cdxEkgCard.style.borderColor = info.border;
+      if (cdxEkgNorm) {
+        if (info.norm) {
+          cdxEkgNorm.textContent = info.norm;
+          cdxEkgNorm.style.display = "";
+        } else {
+          cdxEkgNorm.style.display = "none";
+        }
+      }
+      cdxEkgDesc.textContent = info.desc;
+    };
+    cdxEkgBadges.forEach(g => {
+      g.addEventListener("click", () => selectCdxEkg(g.getAttribute("data-ekgpart")));
+    });
+    selectCdxEkg("p");
+  }
 
   const cdxSpecBtn = document.getElementById("cdx-spec-btn");
   const cdxSpecPop = document.getElementById("cdx-pop-spec");
