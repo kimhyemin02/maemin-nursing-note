@@ -2073,7 +2073,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:11</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:14</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3097,58 +3097,59 @@
   </section>
 
   <section id="view-valve" style="display:none;flex-direction:column;gap:10px;" aria-label="판막성 심질환">
-    <div class="elyte-card" style="gap:7px;">
-      <strong style="font-size:14.5px;color:var(--ink);">승모판협착증</strong>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
-        • 가장 흔함, 좌심방 → 좌심실로 가는 혈액흐름의 폐쇄<br>
-        • 류마티스열에 의해 발생함, 여성 &gt; 남성
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="valve-acc-types" aria-expanded="false">
+        <span>질환 종류 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">승모판 · 대동맥판 4종</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="valve-acc-types" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="gap:7px;">
+          <strong style="font-size:14.5px;color:var(--ink);">승모판협착증</strong>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
+            • 가장 흔함, 좌심방 → 좌심실로 가는 혈액흐름의 폐쇄<br>
+            • 류마티스열에 의해 발생함, 여성 &gt; 남성
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:7px;">
+          <strong style="font-size:14.5px;color:var(--ink);">승모판기능부전</strong>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
+            • 수축기 동안 좌심실 → 좌심방으로 혈액이 역류함<br>
+            • 류마티스 심질환에 의해 발생하는 경우가 많음
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:7px;border-color:rgba(251,191,36,0.52);background:rgba(245,158,11,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FEF08A;">대동맥판협착증</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:2px 8px;">핵심 강조</span>
+          </div>
+          <div style="font-size:12.5px;color:#E2E8F0;line-height:1.62;">
+            • <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">좌심실 → 대동맥을 통한 혈액분출의 어려움</span><br>
+            • 노인에게 호발(퇴행성 병변으로 인함)<br>
+            • <strong>증상</strong>: <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">심박출량 감소, 호흡곤란, 실신, 흉통 등</span>
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:7px;">
+          <strong style="font-size:14.5px;color:var(--ink);">대동맥판막기능부전</strong>
+          <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
+            • <strong>증상</strong>: <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">경한 경우 무증상, 피로감, 호흡곤란, 흉통 등</span><br>
+            • 이완기 동안 대동맥 → 좌심실로 혈액이 역류함
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="elyte-card" style="gap:7px;">
-      <strong style="font-size:14.5px;color:var(--ink);">승모판기능부전</strong>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
-        • 수축기 동안 좌심실 → 좌심방으로 혈액이 역류함<br>
-        • 류마티스 심질환에 의해 발생하는 경우가 많음
-      </div>
-    </div>
-
-    <div class="elyte-card" style="gap:7px;border-color:rgba(251,191,36,0.52);background:rgba(245,158,11,0.08);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:14.5px;color:#FEF08A;">대동맥판협착증</strong>
-        <span style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:2px 8px;">핵심 강조</span>
-      </div>
-      <div style="font-size:12.5px;color:#E2E8F0;line-height:1.62;">
-        • <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">좌심실 → 대동맥을 통한 혈액분출의 어려움</span><br>
-        • 노인에게 호발(퇴행성 병변으로 인함)<br>
-        • <strong>증상</strong>: <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">심박출량 감소, 호흡곤란, 실신, 흉통 등</span>
-      </div>
-    </div>
-
-    <div class="elyte-card" style="gap:7px;">
-      <strong style="font-size:14.5px;color:var(--ink);">대동맥판막기능부전</strong>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
-        • <strong>증상</strong>: <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">경한 경우 무증상, 피로감, 호흡곤란, 흉통 등</span><br>
-        • 이완기 동안 대동맥 → 좌심실로 혈액이 역류함
-      </div>
-    </div>
-
-    <div class="elyte-card" style="gap:7px;">
-      <strong style="font-size:14px;color:var(--ink);">② 발생빈도 · ③ 공통 증상</strong>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.6;">
-        • <strong>빈도</strong>: 승모판협착증 &gt; 승모판기능부전 &gt; 대동맥판협착증 &gt; 대동맥판막기능부전<br>
-        • <strong>증상</strong>: 활동 시 호흡곤란, 심박출량 감소, 객혈, 협심증, 피로, 기좌호흡, 발작성 야간 호흡곤란, 폐부종, 간비대, 운동 시 실신, 우심부전 등
-      </div>
-    </div>
-
-    <div class="elyte-card" style="gap:8px;">
-      <strong style="font-size:14px;color:var(--ink);">④ 중재 · 판막치환술</strong>
-      <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
-        • <strong>일반 중재</strong>: 염분제한, 충분한 휴식, 운동제한, <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button>, 산소 공급, 약물투여(digitalis, 혈관확장제, <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag">항응고제</button>), 수술요법(판막성형술, 판륜성형술, 판막치환술) 등<br>
-        • <strong>판막치환술</strong> (병변 판막 제거 후 다른 판막 삽입)<br>
-        &nbsp;&nbsp;- <strong>조직판막</strong>: <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">혈전형성 위험 적음</span> / <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">내구성이 약해 일정기간 후 재수술 필요</span><br>
-        &nbsp;&nbsp;- <strong>기계판막</strong>: 내구성 좋아 반영구적 / 혈전형성 위험 있어 수술 후 <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">warfarin</button> <strong>평생 복용</strong>(출혈 주의)<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;※ warfarin(coumadin) 용량: PT가 일반인 정상수치보다 <strong>1.5~2배</strong>로 유지
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="valve-acc-sx" aria-expanded="false">
+        <span>판막성 심질환의 증상</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="valve-acc-sx" class="elyte-card" style="display:none;gap:7px;">
+        <div style="font-size:12.5px;color:#CBD5E1;line-height:1.62;">
+          • 활동 시 호흡곤란, 심박출량 감소, 객혈, 협심증, 피로, 기좌호흡, 발작성 야간 호흡곤란, 폐부종, 간비대, 운동 시 실신, 우심부전 등
+        </div>
       </div>
     </div>
   </section>
