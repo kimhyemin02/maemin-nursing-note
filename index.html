@@ -2016,6 +2016,13 @@
     font-weight: 800;
     color: #F8FAFC;
   }
+  .search-hit.is-main {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  .search-hit.is-main .search-hit-title {
+    color: #FEF08A;
+  }
   .search-hit-snippet {
     font-size: 11.5px;
     color: #CBD5E1;
@@ -2039,7 +2046,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 02:55</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 02:57</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -6826,6 +6833,33 @@
   const buildSearchIndex = () => {
     const items = [];
     const seen = new Set();
+
+    // 1. Primary Titles (Subjects, Tabs, Sub-tabs, Diseases, Accordions, Arrhythmias)
+    const mainEntries = [
+      { title: "심장 · 폐순환 · 심부전", path: "성인간호학 > 심장", text: "심장 관련 수치 폐순환 심부전 좌심부전 우심부전 전부하 후부하", nav: { subj: "adult", cat: "heart", subcat: "all" } },
+      { title: "심장 진단검사", path: "성인간호학 > 심장", text: "심장 진단검사 혈액검사 심전도검사 심도자술 운동부하검사 중심정맥압 CVP", nav: { subj: "adult", cat: "heart", subcat: "cardio_dx" } },
+      { title: "심전도 · 부정맥", path: "성인간호학 > 심장", text: "심전도 부정맥 EKG 정상 동리듬 심방세동 심방조동 PVC VT VF 심실무수축 박동조율기", nav: { subj: "adult", cat: "heart", subcat: "arrhythmia" } },
+      { title: "허혈성 심질환 (IHD)", path: "성인간호학 > 심장", text: "허혈성 심질환 관상동맥질환 협심증 심근경색증", nav: { subj: "adult", cat: "heart", subcat: "ihd", ihdSub: "angina" } },
+      { title: "협심증 (Angina)", path: "성인간호학 > 허혈성 심질환", text: "협심증 안정형 불안정형 변이형 Prinzmetal 관상동맥 NTG PCI CABG", nav: { subj: "adult", cat: "heart", subcat: "ihd", ihdSub: "angina" } },
+      { title: "심근경색증 (MI)", path: "성인간호학 > 허혈성 심질환", text: "심근경색증 심근경색 MI STEMI 관상동맥 완전 폐쇄 비가역적 손상", nav: { subj: "adult", cat: "heart", subcat: "ihd", ihdSub: "mi" } },
+      { title: "산·염기 · 전해질 (ABGA)", path: "성인간호학", text: "산 염기 ABGA 호흡성 산증 알칼리증 대사성 산증 알칼리증 전해질 칼륨 나트륨 칼슘", nav: { subj: "adult", cat: "abe" } },
+      { title: "약물 (성인간호학)", path: "성인간호학", text: "약물 이뇨제 항응고제 혈전용해제 항혈소판제 항부정맥제 진통제", nav: { subj: "adult", cat: "meds" } },
+      { title: "정신간호학", path: "과목", text: "정신간호학 방어기전 치료적 의사소통 정신약물 주요 질환", nav: { subj: "psych" } }
+    ];
+    mainEntries.forEach(m => {
+      items.push({
+        isMain: true,
+        title: m.title,
+        path: "📌 메인 · " + m.path,
+        text: m.text,
+        lower: m.text.toLowerCase(),
+        titleLower: m.title.toLowerCase(),
+        el: null,
+        nav: m.nav,
+        accId: null
+      });
+    });
+
     const sections = [
       { id: "view-circulation", path: "성인 · 폐순환 · 심부전", nav: { subj: "adult", cat: "heart", subcat: "all" } },
       { id: "view-cardio-dx",   path: "성인 · 심장 진단검사",     nav: { subj: "adult", cat: "heart", subcat: "cardio_dx" } },
@@ -6840,6 +6874,25 @@
     sections.forEach(sec => {
       const root = document.getElementById(sec.id);
       if (!root) return;
+
+      // Also index accordion header titles as main entries!
+      root.querySelectorAll(".meds-acc-btn").forEach(btn => {
+        const accId = btn.getAttribute("data-meds-target");
+        const rawTitle = normText(btn.textContent).replace(/▾|▴/g, "").trim();
+        if (!rawTitle || !accId) return;
+        items.push({
+          isMain: true,
+          title: rawTitle.slice(0, 48),
+          path: "📌 항목 · " + sec.path,
+          text: rawTitle,
+          lower: rawTitle.toLowerCase(),
+          titleLower: rawTitle.toLowerCase(),
+          el: btn,
+          nav: sec.nav,
+          accId
+        });
+      });
+
       const cards = root.querySelectorAll(".elyte-card, .panel, .def-card");
       cards.forEach(card => {
         if (seen.has(card)) return;
@@ -6850,9 +6903,28 @@
         const headEl = card.querySelector("strong, h2, h3, .def-term");
         const title = normText(headEl ? headEl.textContent : (accTitle || sec.path)).slice(0, 48);
         const fullPath = accTitle ? `${sec.path} > ${accTitle.split("  ")[0].slice(0, 18)}` : sec.path;
-        items.push({ title, path: fullPath, text: txt, lower: txt.toLowerCase(), titleLower: title.toLowerCase(), el: card, nav: sec.nav, accId });
+        items.push({ isMain: false, title, path: fullPath, text: txt, lower: txt.toLowerCase(), titleLower: title.toLowerCase(), el: card, nav: sec.nav, accId });
       });
     });
+
+    // Also index arrhythmia rhythm buttons as main entries!
+    document.querySelectorAll("#view-arrhythmia [data-rhythm]").forEach(btn => {
+      const rKey = btn.getAttribute("data-rhythm");
+      const rTitle = normText(btn.textContent);
+      if (!rKey || !rTitle) return;
+      items.push({
+        isMain: true,
+        title: rTitle,
+        path: "📌 부정맥 · 심전도",
+        text: rTitle,
+        lower: rTitle.toLowerCase(),
+        titleLower: rTitle.toLowerCase(),
+        el: btn,
+        nav: { subj: "adult", cat: "heart", subcat: "arrhythmia", rhythm: rKey },
+        accId: null
+      });
+    });
+
     return items;
   };
 
@@ -6868,7 +6940,7 @@
 
   const jumpToSearchItem = (item) => {
     closeSearch();
-    const { subj, cat, subcat, ihdSub } = item.nav;
+    const { subj, cat, subcat, ihdSub, rhythm } = item.nav;
     const sBtn = document.querySelector(`.subject-btn[data-subject="${subj}"]`);
     if (sBtn) sBtn.click();
     if (subj === "adult" && cat) {
@@ -6881,8 +6953,12 @@
           const iBtn = document.querySelector(`#ihd-subcat-bar .subcat-btn[data-ihd="${ihdSub}"]`);
           if (iBtn) iBtn.click();
         }
+        if (subcat === "arrhythmia" && rhythm) {
+          const rBtn = document.querySelector(`#view-arrhythmia [data-rhythm="${rhythm}"]`);
+          if (rBtn) rBtn.click();
+        }
       }
-      if (cat === "abe" && item.el.closest("#view-abe-elyte")) {
+      if (cat === "abe" && item.el && item.el.closest("#view-abe-elyte")) {
         const eb = document.querySelector('#view-abe [data-abesub="elyte"]');
         if (eb) eb.click();
       }
@@ -6899,9 +6975,13 @@
       }
     }
     setTimeout(() => {
-      item.el.scrollIntoView({ behavior: "smooth", block: "center" });
-      item.el.classList.add("search-flash");
-      setTimeout(() => item.el.classList.remove("search-flash"), 1600);
+      if (item.el) {
+        item.el.scrollIntoView({ behavior: "smooth", block: "center" });
+        item.el.classList.add("search-flash");
+        setTimeout(() => item.el.classList.remove("search-flash"), 1600);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }, 90);
   };
 
@@ -6915,8 +6995,11 @@
     if (!searchIndex) searchIndex = buildSearchIndex();
     const hits = searchIndex
       .filter(it => it.titleLower.includes(q) || it.lower.includes(q) || it.path.toLowerCase().includes(q))
-      .sort((a, b) => (b.titleLower.includes(q) ? 1 : 0) - (a.titleLower.includes(q) ? 1 : 0))
-      .slice(0, 24);
+      .sort((a, b) => {
+        const score = (x) => (x.isMain && x.titleLower.includes(q) ? 4 : 0) + (x.isMain ? 2 : 0) + (x.titleLower.includes(q) ? 1 : 0);
+        return score(b) - score(a);
+      })
+      .slice(0, 26);
     if (!hits.length) {
       searchResults.innerHTML = `<p style="margin:16px 8px;font-size:12.5px;color:#94A3B8;text-align:center;">'${escHtml(searchInput.value.trim())}'에 맞는 항목이 아직 없어!</p>`;
       return;
@@ -6925,8 +7008,9 @@
     hits.forEach(it => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "search-hit";
-      b.innerHTML = `<span class="search-hit-path">${escHtml(it.path)}</span><span class="search-hit-title">${escHtml(it.title)}</span><span class="search-hit-snippet">${makeSnippet(it.text, q)}</span>`;
+      b.className = it.isMain ? "search-hit is-main" : "search-hit";
+      const snippetHtml = it.isMain ? "" : `<span class="search-hit-snippet">${makeSnippet(it.text, q)}</span>`;
+      b.innerHTML = `<span class="search-hit-path">${escHtml(it.path)}</span><span class="search-hit-title">${escHtml(it.title)}</span>${snippetHtml}`;
       b.addEventListener("click", () => jumpToSearchItem(it));
       searchResults.appendChild(b);
     });
