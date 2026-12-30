@@ -723,31 +723,28 @@
     display: inline;
     font-family: inherit;
     font-size: inherit;
-    font-weight: 800;
+    font-weight: 700;
     line-height: inherit;
-    color: #93C5FD;
-    background: rgba(59, 130, 246, 0.16);
-    border: 1px solid rgba(96, 165, 250, 0.42);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-    padding: 0 5px;
-    margin: 0 1px;
+    color: #E2E8F0;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-bottom: 1.5px solid rgba(148, 163, 184, 0.55);
+    border-radius: 3px;
+    padding: 0 3px;
+    margin: 0;
     cursor: pointer;
     vertical-align: baseline;
-    transition: filter 0.12s ease, background 0.12s ease;
+    transition: background 0.12s ease, border-color 0.12s ease;
   }
   .inline-drug:active {
-    filter: brightness(1.2);
+    background: rgba(148, 163, 184, 0.26);
   }
-  .inline-drug.amber {
-    color: #FDE68A;
-    background: rgba(245, 158, 11, 0.16);
-    border-color: rgba(251, 191, 36, 0.48);
-  }
+  .inline-drug.amber,
   .inline-drug.rose {
-    color: #FDA4AF;
-    background: rgba(244, 63, 94, 0.16);
-    border-color: rgba(251, 113, 133, 0.48);
+    color: #E2E8F0;
+    background: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.28);
+    border-bottom-color: rgba(148, 163, 184, 0.55);
   }
 
   .tap-badge {
@@ -1915,7 +1912,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 01:07</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 02:48</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
