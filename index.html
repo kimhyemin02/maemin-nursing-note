@@ -814,6 +814,36 @@
   .ecg-speech-bubble.amber::before { border-color: rgba(252, 211, 77, 0.65); }
   .ecg-speech-bubble.rose { border-color: rgba(253, 164, 175, 0.65); }
   .ecg-speech-bubble.rose::before { border-color: rgba(253, 164, 175, 0.65); }
+  .ecg-speech-bubble.floating-pop {
+    position: fixed !important;
+    z-index: 9500;
+    margin-top: 0 !important;
+    width: min(300px, calc(100vw - 24px));
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .ecg-speech-bubble.floating-pop::before {
+    top: -8px;
+    left: var(--tail-x, 28px);
+    bottom: auto;
+    border-left: 1.5px solid rgba(125, 211, 252, 0.55);
+    border-top: 1.5px solid rgba(125, 211, 252, 0.55);
+    border-right: none;
+    border-bottom: none;
+  }
+  .ecg-speech-bubble.floating-pop.rose::before { border-color: rgba(253, 164, 175, 0.65); }
+  .ecg-speech-bubble.floating-pop.amber::before { border-color: rgba(252, 211, 77, 0.65); }
+  .ecg-speech-bubble.floating-pop.above::before {
+    top: auto;
+    bottom: -8px;
+    border-left: none;
+    border-top: none;
+    border-right: 1.5px solid rgba(125, 211, 252, 0.55);
+    border-bottom: 1.5px solid rgba(125, 211, 252, 0.55);
+  }
+  .ecg-speech-bubble.floating-pop.above.rose::before { border-color: rgba(253, 164, 175, 0.65); }
+  .ecg-speech-bubble.floating-pop.above.amber::before { border-color: rgba(252, 211, 77, 0.65); }
   .ecg-speech-head {
     display: flex;
     align-items: center;
@@ -1885,7 +1915,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 00:40</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 00:42</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2553,7 +2583,7 @@
           <button type="button" id="angina-pci-btn" class="tap-badge" aria-expanded="false">피부경유관상동맥중재(PCI)</button>
           <button type="button" id="angina-cabg-btn" class="tap-badge rose" aria-expanded="false">관상동맥우회술(CABG)</button>
         </div>
-        <div id="angina-pop-pci" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:6px;--tail-x:64px;margin-top:2px;">
+        <div id="angina-pop-pci" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;">
           <div class="ecg-speech-head" style="margin-bottom:2px;">
             <strong style="color:#93C5FD;font-size:13px;">피부경유관상동맥중재(PCI)</strong>
             <button type="button" id="angina-pci-close" class="ecg-speech-close" aria-label="닫기">×</button>
@@ -2561,7 +2591,7 @@
           <div>· 관상동맥의 재협착 방지를 위해 <strong>피부경유관상동맥성형(PTCA)</strong>을 시행하면서 <strong>스텐트를 삽입</strong></div>
           <div>· 스텐트 삽입 후 혈전증을 예방하기 위해 <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug rose" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린</button> 등을 <strong>시술 전·중</strong>에 투여하며, 시술 후 <strong>6~9개월 동안</strong> <button type="button" class="inline-drug amber" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-aspirin">아스피린</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet" data-medcard="med-card-clopidogrel">클로피도그렐(플라빅스)</button>을 복용!</div>
         </div>
-        <div id="angina-pop-cabg" class="ecg-speech-bubble rose" style="display:none;flex-direction:column;gap:6px;--tail-x:210px;margin-top:2px;">
+        <div id="angina-pop-cabg" class="ecg-speech-bubble rose floating-pop" style="display:none;flex-direction:column;gap:6px;">
           <div class="ecg-speech-head" style="margin-bottom:2px;">
             <strong style="color:#FDA4AF;font-size:13px;">관상동맥우회술(CABG)</strong>
             <button type="button" id="angina-cabg-close" class="ecg-speech-close" aria-label="닫기">×</button>
@@ -2834,7 +2864,7 @@
             • <strong style="color:#FEF08A;">Myoglobin</strong>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">가장 빨리 상승</span>(1~3시간)하나 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:3px;">특이도 낮음</span> (골격근 손상에도 ↑)<br>
             • <strong>LDH (젖산탈수소효소)</strong>: 늦게 상승(12~24시간) · 오래 지속(7~14일), <strong>비특이적</strong>(간·적혈구·골격근 손상에도 ↑ → 요즘은 잘 안 씀)
           </div>
-          <div id="cdx-pop-spec" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:5px;--tail-x:120px;margin-top:4px;font-size:12px;">
+          <div id="cdx-pop-spec" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:5px;font-size:12px;">
             <div class="ecg-speech-head" style="margin-bottom:2px;">
               <strong style="color:#7DD3FC;font-size:12.8px;">특이도 (Specificity)란?</strong>
               <button type="button" id="cdx-spec-close" class="ecg-speech-close" aria-label="닫기">×</button>
@@ -5535,17 +5565,94 @@
     selectCdxEkg("p");
   }
 
+  const activeFloating = { pop: null, btn: null };
+  const closeFloatingPop = () => {
+    if (activeFloating.pop) {
+      activeFloating.pop.style.display = "none";
+      activeFloating.pop.classList.remove("above");
+    }
+    if (activeFloating.btn) activeFloating.btn.setAttribute("aria-expanded", "false");
+    activeFloating.pop = null;
+    activeFloating.btn = null;
+  };
+  const openFloatingPop = (btn, pop) => {
+    if (!btn || !pop) return;
+    if (activeFloating.pop === pop && pop.style.display === "flex") {
+      closeFloatingPop();
+      return;
+    }
+    closeFloatingPop();
+    // Portal once to document.body so no parent transform/overflow clips or limits it
+    if (pop.parentElement !== document.body) document.body.appendChild(pop);
+    pop.style.display = "flex";
+    pop.style.visibility = "hidden";
+    pop.classList.remove("above");
+    const rect = btn.getBoundingClientRect();
+    const popW = pop.offsetWidth || 280;
+    const popH = pop.offsetHeight || 160;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = rect.left + rect.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(vw - popW - 12, left));
+    let top = rect.bottom + 10;
+    let isAbove = false;
+    if (top + popH > vh - 14 && rect.top - popH - 10 > 12) {
+      top = rect.top - popH - 10;
+      isAbove = true;
+    }
+    const tailX = Math.max(16, Math.min(popW - 28, rect.left + rect.width / 2 - left - 7));
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.style.setProperty("--tail-x", tailX + "px");
+    pop.classList.toggle("above", isAbove);
+    pop.style.visibility = "visible";
+    btn.setAttribute("aria-expanded", "true");
+    activeFloating.pop = pop;
+    activeFloating.btn = btn;
+  };
+  document.addEventListener("click", (e) => {
+    if (!activeFloating.pop) return;
+    if (e.target.closest("[data-medjump], [data-open-ntg]")) {
+      closeFloatingPop();
+      return;
+    }
+    if (activeFloating.pop.contains(e.target)) return;
+    if (activeFloating.btn && activeFloating.btn.contains(e.target)) return;
+    closeFloatingPop();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeFloatingPop();
+  });
+  window.addEventListener("scroll", () => {
+    if (activeFloating.pop && activeFloating.btn) {
+      const btn = activeFloating.btn;
+      const pop = activeFloating.pop;
+      const rect = btn.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) { closeFloatingPop(); return; }
+      const popW = pop.offsetWidth || 280;
+      const popH = pop.offsetHeight || 160;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = Math.max(12, Math.min(vw - popW - 12, rect.left + rect.width / 2 - popW / 2));
+      let top = rect.bottom + 10;
+      let isAbove = false;
+      if (top + popH > vh - 14 && rect.top - popH - 10 > 12) {
+        top = rect.top - popH - 10;
+        isAbove = true;
+      }
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+      pop.style.setProperty("--tail-x", Math.max(16, Math.min(popW - 28, rect.left + rect.width / 2 - left - 7)) + "px");
+      pop.classList.toggle("above", isAbove);
+    }
+  }, { passive: true });
+
   const cdxSpecBtn = document.getElementById("cdx-spec-btn");
   const cdxSpecPop = document.getElementById("cdx-pop-spec");
   const cdxSpecClose = document.getElementById("cdx-spec-close");
   if (cdxSpecBtn && cdxSpecPop) {
-    const toggleSpec = (forceOpen) => {
-      const open = typeof forceOpen === "boolean" ? forceOpen : cdxSpecPop.style.display !== "flex";
-      cdxSpecPop.style.display = open ? "flex" : "none";
-      cdxSpecBtn.setAttribute("aria-expanded", String(open));
-    };
-    cdxSpecBtn.addEventListener("click", () => toggleSpec());
-    if (cdxSpecClose) cdxSpecClose.addEventListener("click", () => toggleSpec(false));
+    cdxSpecBtn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(cdxSpecBtn, cdxSpecPop); });
+    if (cdxSpecClose) cdxSpecClose.addEventListener("click", () => closeFloatingPop());
   }
 
   const anginaNtgBtn = document.getElementById("angina-ntg-btn");
@@ -5578,31 +5685,13 @@
   const anginaCabgBtn = document.getElementById("angina-cabg-btn");
   const anginaCabgPop = document.getElementById("angina-pop-cabg");
   const anginaCabgClose = document.getElementById("angina-cabg-close");
-  const setPciOpen = (open) => {
-    if (!anginaPciPop || !anginaPciBtn) return;
-    anginaPciPop.style.display = open ? "flex" : "none";
-    anginaPciBtn.setAttribute("aria-expanded", String(open));
-  };
-  const setCabgOpen = (open) => {
-    if (!anginaCabgPop || !anginaCabgBtn) return;
-    anginaCabgPop.style.display = open ? "flex" : "none";
-    anginaCabgBtn.setAttribute("aria-expanded", String(open));
-  };
   if (anginaPciBtn && anginaPciPop) {
-    anginaPciBtn.addEventListener("click", () => {
-      const open = anginaPciPop.style.display !== "flex";
-      setCabgOpen(false);
-      setPciOpen(open);
-    });
-    if (anginaPciClose) anginaPciClose.addEventListener("click", () => setPciOpen(false));
+    anginaPciBtn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(anginaPciBtn, anginaPciPop); });
+    if (anginaPciClose) anginaPciClose.addEventListener("click", () => closeFloatingPop());
   }
   if (anginaCabgBtn && anginaCabgPop) {
-    anginaCabgBtn.addEventListener("click", () => {
-      const open = anginaCabgPop.style.display !== "flex";
-      setPciOpen(false);
-      setCabgOpen(open);
-    });
-    if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => setCabgOpen(false));
+    anginaCabgBtn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(anginaCabgBtn, anginaCabgPop); });
+    if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => closeFloatingPop());
   }
 
   // --- Electrolyte EKG card flip toggle ---
