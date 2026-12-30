@@ -2046,7 +2046,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 02:57</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 03:01</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2725,6 +2725,18 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" id="angina-pci-btn" class="tap-badge" aria-expanded="false">피부경유관상동맥중재(PCI)</button>
           <button type="button" id="angina-cabg-btn" class="tap-badge rose" aria-expanded="false">관상동맥우회술(CABG)</button>
+          <button type="button" id="angina-postcare-btn" class="tap-badge amber" aria-expanded="false">시술 후 간호</button>
+        </div>
+        <div id="ihd-pop-postcare" class="ecg-speech-bubble amber floating-pop" style="display:none;flex-direction:column;gap:6px;">
+          <div class="ecg-speech-head" style="margin-bottom:2px;">
+            <strong style="color:#FDE68A;font-size:13px;">시술 후 간호</strong>
+            <button type="button" id="ihd-postcare-close" class="ecg-speech-close" aria-label="닫기">×</button>
+          </div>
+          <div>· <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:3px;">6시간 동안 절대안정</span>, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">시술부위 굴곡 금지</span>, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:3px;">모래주머니 압박</span> → <strong>출혈 예방</strong></div>
+          <div>· 양측 <strong>족배동맥(발등동맥)</strong>에서 말초맥박 확인 및 피부색·감각 등 사정 비교</div>
+          <div>· <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">heparin</button>(혈전 예방), <button type="button" class="inline-drug" data-open-ntg="true">NTG</button> 투여(관상동맥 경련 예방)</div>
+          <div>· <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">충분한 수분섭취 권장</span> → <strong>조영제 배출 촉진</strong></div>
+          <div>· 생활습관 개선 및 지속적인 증상관리 필요성 설명</div>
         </div>
         <div id="angina-pop-pci" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;">
           <div class="ecg-speech-head" style="margin-bottom:2px;">
@@ -3038,6 +3050,20 @@
       <strong style="font-size:14.5px;color:#FDA4AF;">합병증</strong>
       <div style="font-size:12.5px;color:#E2E8F0;line-height:1.6;">
         • <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">부정맥 (가장 흔함)</span>, 심인성 쇼크, 폐수종, 심부전, 폐색전증
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="mi-acc-care" aria-expanded="false" style="border-color:rgba(96,165,250,0.45);">
+        <span>치료 및 간호</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="mi-acc-care" class="elyte-card" style="display:none;gap:10px;padding:12px 14px;border-color:rgba(96,165,250,0.42);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" id="mi-pci-btn" class="tap-badge" aria-expanded="false">피부경유관상동맥중재(PCI)</button>
+          <button type="button" id="mi-cabg-btn" class="tap-badge rose" aria-expanded="false">관상동맥우회술(CABG)</button>
+          <button type="button" id="mi-postcare-btn" class="tap-badge amber" aria-expanded="false">시술 후 간호</button>
+        </div>
       </div>
     </div>
   </section>
@@ -5937,14 +5963,25 @@
   const anginaCabgBtn = document.getElementById("angina-cabg-btn");
   const anginaCabgPop = document.getElementById("angina-pop-cabg");
   const anginaCabgClose = document.getElementById("angina-cabg-close");
-  if (anginaPciBtn && anginaPciPop) {
-    anginaPciBtn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(anginaPciBtn, anginaPciPop); });
-    if (anginaPciClose) anginaPciClose.addEventListener("click", () => closeFloatingPop());
-  }
-  if (anginaCabgBtn && anginaCabgPop) {
-    anginaCabgBtn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(anginaCabgBtn, anginaCabgPop); });
-    if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => closeFloatingPop());
-  }
+  const anginaPostBtn = document.getElementById("angina-postcare-btn");
+  const ihdPostPop = document.getElementById("ihd-pop-postcare");
+  const ihdPostClose = document.getElementById("ihd-postcare-close");
+  const miPciBtn = document.getElementById("mi-pci-btn");
+  const miCabgBtn = document.getElementById("mi-cabg-btn");
+  const miPostBtn = document.getElementById("mi-postcare-btn");
+
+  const bindFloat = (btn, pop) => {
+    if (btn && pop) btn.addEventListener("click", (e) => { e.stopPropagation(); openFloatingPop(btn, pop); });
+  };
+  bindFloat(anginaPciBtn, anginaPciPop);
+  bindFloat(miPciBtn, anginaPciPop);
+  if (anginaPciClose) anginaPciClose.addEventListener("click", () => closeFloatingPop());
+  bindFloat(anginaCabgBtn, anginaCabgPop);
+  bindFloat(miCabgBtn, anginaCabgPop);
+  if (anginaCabgClose) anginaCabgClose.addEventListener("click", () => closeFloatingPop());
+  bindFloat(anginaPostBtn, ihdPostPop);
+  bindFloat(miPostBtn, ihdPostPop);
+  if (ihdPostClose) ihdPostClose.addEventListener("click", () => closeFloatingPop());
 
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
