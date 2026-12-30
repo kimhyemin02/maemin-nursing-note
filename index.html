@@ -1846,7 +1846,7 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:17</span>
+      <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.30 21:23</span>
     </div>
     <div class="subject-bar" role="tablist" aria-label="과목 선택">
       <button type="button" class="subject-btn active" data-subject="adult">성인간호학</button>
@@ -2789,10 +2789,19 @@
             <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.35);border-radius:999px;padding:2px 8px;">국시 단골</span>
           </div>
           <div style="font-size:12.5px;color:#CBD5E1;line-height:1.58;">
-            • <strong style="color:#FEF08A;">Troponin I / T</strong>: <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:3px;">가장 특이적 · 정확!</span> (정상: I &lt; 0.04, T &lt; 0.01 ng/mL)<br>
+            • <strong style="color:#FEF08A;">Troponin I / T</strong>: 가장 <button type="button" id="cdx-spec-btn" class="inline-drug" aria-expanded="false">특이적!</button> · 정확! (정상: I &lt; 0.04, T &lt; 0.01 ng/mL)<br>
             &nbsp;&nbsp;상승 3~6시간 · 정점 12~24시간 · 지속 <strong>7~14일</strong><br>
             • <strong style="color:#FEF08A;">CK-MB</strong>: 재경색 확인에 유용 (상승 4~6시간 · 정점 12~24시간 · 2~3일 내 정상 복귀)<br>
             • <strong>Myoglobin</strong>: <strong>가장 빨리 상승</strong>(1~3시간)하나 특이도 낮음 (골격근 손상에도 ↑)
+          </div>
+          <div id="cdx-pop-spec" class="ecg-speech-bubble" style="display:none;flex-direction:column;gap:6px;--tail-x:135px;margin-top:4px;">
+            <div class="ecg-speech-head">
+              <strong style="color:#7DD3FC;font-size:13.5px;">특이도 (Specificity)란?</strong>
+              <button type="button" id="cdx-spec-close" class="ecg-speech-close" aria-label="닫기">×</button>
+            </div>
+            <div>· <strong>정의</strong>: 병이 없는(정상) 사람을 <strong>'음성(정상)'</strong>으로 정확히 가려내는 능력 <span style="color:#94A3B8;font-size:11.5px;">(가짜 양성이 적음!)</span></div>
+            <div>· <strong style="color:#6EE7B7;">특이도 높음</strong> (예: Troponin): 엉뚱한 원인엔 잘 안 오르고 <strong>심장근육 손상일 때만 딱 ↑</strong> → <strong>양성이면 심근경색 가능성 매우 높음 (확진 유리!)</strong></div>
+            <div>· <strong style="color:#FCA5A5;">특이도 낮음</strong> (예: Myoglobin): 운동·골격근 손상 등 <strong>다른 이유로도 쉽게 ↑</strong> → <strong>양성만으로 단정 X</strong> (위양성 ↑ · 대신 음성이면 배제 도움)</div>
           </div>
         </div>
         <div class="elyte-card" style="gap:8px;">
@@ -5325,6 +5334,19 @@
     });
   });
   renderAnginaModel("normal");
+
+  const cdxSpecBtn = document.getElementById("cdx-spec-btn");
+  const cdxSpecPop = document.getElementById("cdx-pop-spec");
+  const cdxSpecClose = document.getElementById("cdx-spec-close");
+  if (cdxSpecBtn && cdxSpecPop) {
+    const toggleSpec = (forceOpen) => {
+      const open = typeof forceOpen === "boolean" ? forceOpen : cdxSpecPop.style.display !== "flex";
+      cdxSpecPop.style.display = open ? "flex" : "none";
+      cdxSpecBtn.setAttribute("aria-expanded", String(open));
+    };
+    cdxSpecBtn.addEventListener("click", () => toggleSpec());
+    if (cdxSpecClose) cdxSpecClose.addEventListener("click", () => toggleSpec(false));
+  }
 
   const anginaNtgBtn = document.getElementById("angina-ntg-btn");
   const anginaNtgPop = document.getElementById("angina-pop-ntg");
