@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:56</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:01</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4120,12 +4120,12 @@
                 <span class="tamp-label" style="color:#6EE7B7;">증상</span>
                 <div class="tamp-body">
                   발열, 오한, 떨림, 피로, 허약, 구강점막 궤양, 연하곤란, 빈맥, 설사 등<br>
-                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호중구 500/mm³ 이하 → 심한 세균성 패혈증 초래!</span>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호중구 500/mm³ 이하 → 심한 세균성 패혈증 초래! · 격리 (역격리, 보호격리) 필요!</span>
                 </div>
               </div>
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">진단</span>
-                <div class="tamp-body">WBC 감소(500~3,000/mm³), 골수검사, 소변·혈액 배양검사(<strong>세균 검출</strong>)</div>
+                <div class="tamp-body">WBC 감소(500~3,000/mm³), 골수검사, <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">소변 · 혈액 배양검사 (세균 검출)</span></div>
               </div>
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">중재</span>
@@ -4178,9 +4178,20 @@
             <strong style="font-size:13.5px;color:#6EE7B7;">조혈모세포 이식</strong>
             <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
               · <strong>목적</strong> : 고용량 항암제·면역억제제로 골수·백혈병 세포 제거 후 건강한 조혈모세포 주입<br>
-              · <strong>공여자 기준</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">대상자와 동일한 HLA형</span> (ABO형은 일치하지 않을 수 있음)<br>
+              · <strong>공여자(기증자) 기준</strong> : 대상자와 동일한 <button type="button" id="hsct-hla-btn" class="elyte-sign-badge compact" aria-expanded="false">HLA형</button> (ABO형은 일치하지 않을 수 있음)<br>
               · <strong>합병증</strong> : 거부반응, 감염, 폐렴, 이식편대숙주질환 등<br>
-              · <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">이식편대숙주질환</span> : 공여자 림프구가 숙주(수혜자)를 외부물질로 인식해 공격 (피부 발진, 발열, 간/위장관 이상, 설사, 범혈구 감소증)
+              · <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">이식편대숙주질환</span> : 공여자(기증자) 림프구가 숙주(수혜자)를 외부물질로 인식해 공격 (피부 발진, 발열, 간/위장관 이상, 설사, 범혈구 감소증) → <strong style="color:#FDE68A;">치료</strong> : <strong>면역억제제(고용량 스테로이드 · 사이클로스포린 · 타크로리무스)</strong> + 피부 보호 · 수분/전해질 균형 · 감염 예방
+            </div>
+            <div id="hsct-pop-hla" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:7px;padding:12px 13px;width:min(325px,calc(100vw - 24px));max-width:325px;border-color:rgba(167,139,250,0.68);background:#0F172A;word-break:keep-all;">
+              <div class="ecg-speech-head" style="margin-bottom:0;">
+                <strong style="color:#DDD6FE;font-size:13px;">HLA형 (인간백혈구항원)</strong>
+                <button type="button" id="hsct-hla-close" class="ecg-speech-close" aria-label="닫기">×</button>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;line-height:1.58;">
+                우리 몸 모든 세포 표면에 있는 <strong style="color:#FDE68A;">'내 세포 신분증(주민등록번호)'</strong> 같은 단백질이에요!<br>
+                · 조혈모세포 이식은 <strong>ABO 혈액형보다 HLA 일치</strong>가 훨씬 중요해요.<br>
+                · HLA가 다르면 서로 '외부 침입자'로 오해해서 <strong>거부반응</strong>이나 <strong>이식편대숙주질환(GVHD)</strong>이 생겨요.
+              </div>
             </div>
           </div>
 
@@ -7895,6 +7906,11 @@
   const hemoCoombsClose = document.getElementById("hemo-coombs-close");
   bindFloat(hemoCoombsBtn, hemoCoombsPop);
   if (hemoCoombsClose) hemoCoombsClose.addEventListener("click", () => closeFloatingPop());
+  const hsctHlaBtn = document.getElementById("hsct-hla-btn");
+  const hsctHlaPop = document.getElementById("hsct-pop-hla");
+  const hsctHlaClose = document.getElementById("hsct-hla-close");
+  bindFloat(hsctHlaBtn, hsctHlaPop);
+  if (hsctHlaClose) hsctHlaClose.addEventListener("click", () => closeFloatingPop());
   if (padLegToggle && padLegSvg) {
     padLegToggle.addEventListener("click", () => {
       const lowered = padLegSvg.classList.toggle("is-lowered");
