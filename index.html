@@ -2154,7 +2154,8 @@
   #view-valve,
   #view-tamponade,
   #view-abe,
-  #view-adult-meds {
+  #view-adult-meds,
+  #view-labs {
     padding-top: 4px;
   }
 </style>
@@ -2165,7 +2166,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:52</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:54</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2187,6 +2188,7 @@
     <button type="button" class="cat-btn active" data-cat="heart">심장</button>
     <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
+    <button type="button" class="cat-btn" data-cat="labs">진단검사 모음</button>
   </nav>
 
   <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
@@ -3998,6 +4000,48 @@
             • <strong>이상증세 시 우선 중재</strong>: <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">PCA 주입량 확인!</span><br>
             • <strong>사정</strong>: 통증 점수 + <strong>호흡수(RR) · SpO₂ · 의식수준</strong> 정기 확인 · 잠금시간(Lockout interval) 작동 확인
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-labs" style="display:none;flex-direction:column;gap:10px;" aria-label="진단검사 모음">
+    <div style="font-size:12px;color:#CBD5E1;background:rgba(15,23,42,0.65);border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:8px 12px;word-break:keep-all;">
+      <strong style="color:#7DD3FC;">진단검사 모음</strong> · 혈액 · 소변 · 화학 검사항목 총정리
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="labs-acc-blood" aria-expanded="false">
+        <span>혈액검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">CBC · 응고 · 빈혈 등</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="labs-acc-blood" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="padding:16px 14px;text-align:center;">
+          <span style="font-size:12.5px;color:#94A3B8;word-break:keep-all;">아직 비워 둔 칸이야! 사진이나 검사항목 보내 주면 바로 채워 올릴게.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="labs-acc-urine" aria-expanded="false">
+        <span>소변검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">UA · 비중 · 단백 · 당 등</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="labs-acc-urine" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="padding:16px 14px;text-align:center;">
+          <span style="font-size:12.5px;color:#94A3B8;word-break:keep-all;">아직 비워 둔 칸이야! 사진이나 검사항목 보내 주면 바로 채워 올릴게.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="meds-acc-btn" data-meds-target="labs-acc-chem" aria-expanded="false">
+        <span>화학검사 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">간 · 신장 · 전해질 · 혈당 등</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="labs-acc-chem" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+        <div class="elyte-card" style="padding:16px 14px;text-align:center;">
+          <span style="font-size:12.5px;color:#94A3B8;word-break:keep-all;">아직 비워 둔 칸이야! 사진이나 검사항목 보내 주면 바로 채워 올릴게.</span>
         </div>
       </div>
     </div>
@@ -5847,6 +5891,7 @@
   const heartSubBar = document.getElementById("heart-subcat-bar");
   const viewAbe = document.getElementById("view-abe");
   const viewAdultMeds = document.getElementById("view-adult-meds");
+  const viewLabs = document.getElementById("view-labs");
 
   catBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -5865,6 +5910,7 @@
         if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         viewAdultMeds.style.display = "none";
+        if (viewLabs) viewLabs.style.display = "none";
         viewAbe.classList.add("active");
       } else if (cat === "meds") {
         heartSubBar.style.display = "none";
@@ -5878,10 +5924,26 @@
         if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         viewAbe.classList.remove("active");
+        if (viewLabs) viewLabs.style.display = "none";
         viewAdultMeds.style.display = "flex";
+      } else if (cat === "labs") {
+        heartSubBar.style.display = "none";
+        if (ihdSubBar) ihdSubBar.style.display = "none";
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        if (viewAngina) viewAngina.style.display = "none";
+        if (viewMi) viewMi.style.display = "none";
+        if (viewValve) viewValve.style.display = "none";
+        if (viewTamp) viewTamp.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "none";
+        ecgActive = false;
+        viewAbe.classList.remove("active");
+        viewAdultMeds.style.display = "none";
+        if (viewLabs) viewLabs.style.display = "flex";
       } else {
         viewAbe.classList.remove("active");
         viewAdultMeds.style.display = "none";
+        if (viewLabs) viewLabs.style.display = "none";
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
         const activeSubVal = activeSub ? activeSub.getAttribute("data-subcat") : "all";
@@ -6401,8 +6463,11 @@
       if (!st) return;
       const heartTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="heart"]');
       if (st.adultCat === "abe") {
-        const abeTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-adult-cat="abe"]');
+        const abeTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="abe"]');
         if (abeTab) abeTab.click();
+      } else if (st.adultCat === "labs") {
+        const labsTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="labs"]');
+        if (labsTab) labsTab.click();
       } else {
         if (heartTab) heartTab.click();
         if (st.subcat) {
@@ -6443,7 +6508,7 @@
       ecgquiz: "부정맥 문제"
     };
     const activeAdultCat = document.querySelector("#subject-adult > .cat-bar .cat-btn.active");
-    const adultCatKey = activeAdultCat ? activeAdultCat.getAttribute("data-adult-cat") : "heart";
+    const adultCatKey = activeAdultCat ? activeAdultCat.getAttribute("data-cat") : "heart";
     const activeIhd = document.querySelector("#ihd-subcat-bar .subcat-btn.active");
     const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
     const ihdKey = (subKey === "ihd" && activeIhd) ? activeIhd.getAttribute("data-ihd") : null;
@@ -7280,6 +7345,7 @@
       { id: "view-tamponade",   path: "성인 · 심낭압전",          nav: { subj: "adult", cat: "heart", subcat: "tamponade" } },
       { id: "view-abe",         path: "성인 · 산·염기 · 전해질",  nav: { subj: "adult", cat: "abe" } },
       { id: "view-adult-meds",  path: "성인 · 약물",              nav: { subj: "adult", cat: "meds" } },
+      { id: "view-labs",        path: "성인 · 진단검사 모음",     nav: { subj: "adult", cat: "labs" } },
       { id: "subject-psych",    path: "정신간호학",               nav: { subj: "psych" } }
     ];
 
