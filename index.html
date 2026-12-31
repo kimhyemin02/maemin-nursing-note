@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:17</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:23</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4579,10 +4579,30 @@
     </div>
   </section>
 
+  <div id="resp-subcat-bar" class="subcat-bar" style="display:none;border-left:3px solid #34D399;padding-left:6px;" role="tablist" aria-label="호흡기 세부 분류">
+    <button type="button" class="subcat-btn active" data-respsub="upper">상부호흡기질환</button>
+    <button type="button" class="subcat-btn" data-respsub="lower">하부호흡기질환</button>
+    <button type="button" class="subcat-btn" data-respsub="dx">진단검사</button>
+  </div>
+
   <section id="view-resp" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="호흡기">
-    <div class="elyte-card" style="gap:8px;padding:18px 14px;text-align:center;">
-      <strong style="font-size:15px;color:#6EE7B7;">🫁 호흡기 파트</strong>
-      <div style="font-size:12.6px;color:#94A3B8;line-height:1.6;">여기에 7장 호흡기능장애 내용을 채울 예정이야!<br>요약집 사진 보내 주면 바로 정리해서 올릴게.</div>
+    <div id="resp-panel-upper" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:8px;padding:18px 14px;text-align:center;">
+        <strong style="font-size:15px;color:#6EE7B7;">상부호흡기질환</strong>
+        <div style="font-size:12.6px;color:#94A3B8;line-height:1.6;">여기에 상부호흡기질환 내용을 채울 예정이야!<br>요약집 사진 보내 주면 바로 정리해서 올릴게.</div>
+      </div>
+    </div>
+    <div id="resp-panel-lower" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:8px;padding:18px 14px;text-align:center;">
+        <strong style="font-size:15px;color:#6EE7B7;">하부호흡기질환</strong>
+        <div style="font-size:12.6px;color:#94A3B8;line-height:1.6;">여기에 하부호흡기질환 내용을 채울 예정이야!<br>요약집 사진 보내 주면 바로 정리해서 올릴게.</div>
+      </div>
+    </div>
+    <div id="resp-panel-dx" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:8px;padding:18px 14px;text-align:center;">
+        <strong style="font-size:15px;color:#6EE7B7;">호흡기 진단검사</strong>
+        <div style="font-size:12.6px;color:#94A3B8;line-height:1.6;">여기에 호흡기 진단검사 내용을 채울 예정이야!<br>요약집 사진 보내 주면 바로 정리해서 올릴게.</div>
+      </div>
     </div>
   </section>
 
@@ -7840,7 +7860,27 @@
   const viewVessel = document.getElementById("view-vessel");
   const bloodSubBar = document.getElementById("blood-subcat-bar");
   const viewBlood = document.getElementById("view-blood");
+  const respSubBar = document.getElementById("resp-subcat-bar");
   const viewResp = document.getElementById("view-resp");
+
+  if (respSubBar) {
+    const respSubBtns = respSubBar.querySelectorAll(".subcat-btn");
+    const respPanels = {
+      upper: document.getElementById("resp-panel-upper"),
+      lower: document.getElementById("resp-panel-lower"),
+      dx: document.getElementById("resp-panel-dx")
+    };
+    respSubBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        respSubBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const k = btn.getAttribute("data-respsub");
+        Object.keys(respPanels).forEach(key => {
+          if (respPanels[key]) respPanels[key].style.display = key === k ? "flex" : "none";
+        });
+      });
+    });
+  }
 
   if (bloodSubBar) {
     const bloodSubBtns = bloodSubBar.querySelectorAll(".subcat-btn");
@@ -7871,6 +7911,7 @@
     if (viewVessel) viewVessel.style.display = "none";
     if (bloodSubBar) bloodSubBar.style.display = "none";
     if (viewBlood) viewBlood.style.display = "none";
+    if (respSubBar) respSubBar.style.display = "none";
     if (viewResp) viewResp.style.display = "none";
   };
   const hideHeartViews = () => {
@@ -7908,6 +7949,7 @@
       } else if (cat === "resp") {
         hideHeartViews();
         hideAllNonHeart();
+        if (respSubBar) respSubBar.style.display = "";
         if (viewResp) viewResp.style.display = "flex";
       } else if (cat === "meds") {
         hideHeartViews();
