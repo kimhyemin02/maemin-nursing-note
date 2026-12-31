@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:03</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:14</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4235,7 +4235,19 @@
             <div class="tamp-rows">
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">정의</span>
-                <div class="tamp-body">혈관 내 <strong>혈전</strong>과 동시에 <strong>출혈</strong>이 나타나는 질환</div>
+                <div class="tamp-body">혈관 내 <strong>혈전</strong>과 동시에 <strong>출혈</strong>이 나타나는 질환 <button type="button" id="dic-analogy-btn" class="elyte-sign-badge compact" aria-expanded="false">비유로 이해하기</button></div>
+              </div>
+              <div id="dic-pop-analogy" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:7px;padding:12px 13px;width:min(340px,calc(100vw - 24px));max-width:340px;border-color:rgba(167,139,250,0.68);background:#0F172A;word-break:keep-all;">
+                <div class="ecg-speech-head" style="margin-bottom:0;">
+                  <strong style="color:#DDD6FE;font-size:13px;">도로 아스팔트 비유로 보는 DIC</strong>
+                  <button type="button" id="dic-analogy-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <div style="font-size:12px;color:#CBD5E1;line-height:1.58;">
+                  <strong style="color:#7DD3FC;">1. 오작동 공사</strong> : 수리할 필요 없는 도로에 <strong>아스팔트(혈전)</strong>를 마구 부어 곳곳에 쓸데없는 덩어리가 생겨 혈관이 막혀요! <span style="font-size:11.2px;color:#94A3B8;">(→ 초기엔 더 못 굳게 <strong>LMWH</strong> 투여)</span><br>
+                  <strong style="color:#FDE68A;">2. 재고 바닥</strong> : 정작 창고의 <strong>아스팔트(혈소판 · 섬유소원)가 바닥!</strong> <span style="font-size:11.2px;color:#94A3B8;">(→ <strong>PT↑ · PTT↑</strong>)</span><br>
+                  <strong style="color:#FDA4AF;">3. 진짜 출혈</strong> : 막상 진짜 도로가 갈라졌을 때 메울 아스팔트가 없어서 <strong>출혈이 안 멈춰요!</strong><br>
+                  <strong style="color:#6EE7B7;">4. 부스러기 (FDP↑)</strong> : 굳은 아스팔트를 부숴 치우느라 <strong>돌가루(FDP)</strong>가 온몸에 흩어져요!
+                </div>
               </div>
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">증상</span>
@@ -8030,6 +8042,11 @@
   const hsctHlaClose = document.getElementById("hsct-hla-close");
   bindFloat(hsctHlaBtn, hsctHlaPop);
   if (hsctHlaClose) hsctHlaClose.addEventListener("click", () => closeFloatingPop());
+  const dicAnalogyBtn = document.getElementById("dic-analogy-btn");
+  const dicAnalogyPop = document.getElementById("dic-pop-analogy");
+  const dicAnalogyClose = document.getElementById("dic-analogy-close");
+  bindFloat(dicAnalogyBtn, dicAnalogyPop);
+  if (dicAnalogyClose) dicAnalogyClose.addEventListener("click", () => closeFloatingPop());
   if (padLegToggle && padLegSvg) {
     padLegToggle.addEventListener("click", () => {
       const lowered = padLegSvg.classList.toggle("is-lowered");
