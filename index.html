@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:27</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:33</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4587,9 +4587,165 @@
 
   <section id="view-resp" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="호흡기">
     <div id="resp-panel-upper" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
-      <div class="elyte-card" style="gap:8px;padding:18px 14px;text-align:center;">
-        <strong style="font-size:15px;color:#6EE7B7;">상부호흡기질환</strong>
-        <div style="font-size:12.6px;color:#94A3B8;line-height:1.6;">여기에 상부호흡기질환 내용을 채울 예정이야!<br>요약집 사진 보내 주면 바로 정리해서 올릴게.</div>
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="resp-upper-sinus" aria-expanded="false">
+          <span>1. 부비동염 <span style="font-size:11px;font-weight:600;color:#94A3B8;margin-left:4px;">14·16 기출</span></span>
+          <span class="meds-acc-arrow">▾</span>
+        </button>
+        <div id="resp-upper-sinus" class="meds-acc-body" style="display:none;">
+          <div class="elyte-card" style="gap:9px;padding:13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">부비동 점막의 염증성 변화가 일어난 상태</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDE68A;">증상</span>
+                <div class="tamp-body">주증상은 <strong>비루(콧물)</strong>, <strong>상악동 부위</strong>에 호발</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+                <div class="tamp-body">
+                  · 비염 이환 후 발생하기 쉬움<br>
+                  · 만성 진행 시 염증 반복으로 비점막이 두꺼워짐
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#A7F3D0;">중재</span>
+                <div class="tamp-body">
+                  · 부비동 세척<br>
+                  · <button type="button" class="inline-drug" data-jump-target="adult-meds-antibiotic" data-jump-group="adult-meds-antibiotic" data-jump-cat="meds">항생제</button>, 울혈 제거제, <button type="button" class="inline-drug" data-jump-target="adult-meds-immuno" data-jump-group="adult-meds-immuno" data-jump-cat="meds">비강 내 스테로이드 스프레이</button>, <button type="button" class="inline-drug" data-jump-target="adult-meds-analgesics" data-jump-group="adult-meds-analgesics" data-jump-cat="meds">진통제</button><br>
+                  · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">따뜻하고 습하게 (건조하지 않은 환경)</span>, 금연<br>
+                  · 만성 부비동염 → <strong>상악동염 수술</strong> 시행
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDA4AF;">수술 후</span>
+                <div class="tamp-body">
+                  · 출혈, 부종, 호흡곤란 사정<br>
+                  · <strong>반좌위</strong> (배액 증진, 부종 감소)<br>
+                  · 냉찜질 : 수술 후 <strong>24시간 동안</strong> 적용<br>
+                  · 구강간호, 부드러운 음식 · 수분섭취 권장<br>
+                  · 분비물은 <strong>삼키지 말고 뱉도록</strong> 설명<br>
+                  · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">코풀기, 재채기, 과도한 활동, 배변 시 힘주기 피함</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="resp-upper-tonsil" aria-expanded="false">
+          <span>2. 편도선염 <span style="font-size:11px;font-weight:600;color:#94A3B8;margin-left:4px;">13·16·19 기출</span></span>
+          <span class="meds-acc-arrow">▾</span>
+        </button>
+        <div id="resp-upper-tonsil" class="meds-acc-body" style="display:none;">
+          <div class="elyte-card" style="gap:9px;padding:13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDE68A;">증상</span>
+                <div class="tamp-body">연하곤란, 인후통, 권태감, 이통, 미각 감소, 인후건조, 피로, 경부 림프선 비대 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">진단</span>
+                <div class="tamp-body">
+                  · 전혈구 검사, 분비물 배양검사, 흉부 방사선 검사<br>
+                  · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">ASO titer ↑, ESR ↑, WBC ↑</span>
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#A7F3D0;">중재</span>
+                <div class="tamp-body">
+                  · 충분한 휴식 및 수분섭취 증가<br>
+                  · 목에 <strong>얼음칼라</strong> 적용, 출혈 증상 관찰<br>
+                  · 생리식염수 함수, 인후세척, 부드럽고 자극적이지 않은 음식<br>
+                  · <button type="button" class="inline-drug" data-jump-target="adult-meds-antibiotic" data-jump-group="adult-meds-antibiotic" data-jump-cat="meds">penicillin · erythromycin(에리스로마이신)</button>, <button type="button" class="inline-drug" data-jump-target="adult-meds-analgesics" data-jump-group="adult-meds-analgesics" data-jump-cat="meds">진통제</button>, 해열제<br>
+                  · 만성 편도선염 → <strong>편도선 절제술</strong> 시행
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDA4AF;">절제술 후</span>
+                <div class="tamp-body">
+                  · <strong>출혈 합병증 관리</strong><br>
+                  &nbsp;&nbsp;- <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">자주 삼키는 행위 → 출혈 의미 → 의사에게 즉시 보고!</span><br>
+                  &nbsp;&nbsp;- <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">빨대 사용 금지</span> (상처 자극 · 출혈 조장)<br>
+                  &nbsp;&nbsp;- 1~2주간 심한 기침 · 코풀기 제한<br>
+                  &nbsp;&nbsp;- 거친 음식 · 산성주스(오렌지 주스) 제한<br>
+                  · 수술 후 보이는 <strong>검은 변</strong>은 삼킨 혈액으로 며칠간 나타날 수 있음<br>
+                  · 의식회복 후 얼음조각 · 아이스크림 · 수분섭취 권장<br>
+                  · 통증 관리 : <button type="button" class="inline-drug" data-jump-target="med-card-acetaminophen" data-jump-group="adult-meds-analgesics" data-jump-cat="meds">acetaminophen</button> 투여 / <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;"><button type="button" class="inline-drug" data-jump-target="med-card-aspirin" data-jump-group="adult-meds-antiplatelet" data-jump-cat="meds">aspirin</button> 출혈 위험으로 금기!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="resp-upper-larynx" aria-expanded="false">
+          <span>3. 후두암 <span style="font-size:10.5px;font-weight:900;color:#FEF08A;background:rgba(245,158,11,0.22);border:1px solid rgba(251,191,36,0.55);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle;">25 기출</span></span>
+          <span class="meds-acc-arrow">▾</span>
+        </button>
+        <div id="resp-upper-larynx" class="meds-acc-body" style="display:none;">
+          <div class="elyte-card" style="gap:9px;padding:13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#94A3B8;">위험요인</span>
+                <div class="tamp-body">흡연, 음주, 유해물질 흡입, 방사선 노출, 만성 후두염 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDE68A;">증상</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">쉰 목소리 (2주 이상 지속)</span><br>
+                  · 목에서 발견되는 덩어리, 지속적인 기침<br>
+                  · 인후통, 연하곤란, 호흡곤란, 체중감소, 객혈 등
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">진단·치료</span>
+                <div class="tamp-body">
+                  · 진단 : <strong>후두경검사</strong><br>
+                  · 치료 : 후두절제술, 항암화학요법, 방사선요법
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#C4B5FD;">절제술</span>
+                <div class="tamp-body">
+                  · <strong>부분 절제</strong> : 연하곤란, 목소리 변화, <span style="color:#FDA4AF;font-weight:800;">흡인 위험성 증가</span><br>
+                  · <strong>전체 절제</strong> : 목소리 상실, 감각 감소(미각·후각), <span style="color:#A7F3D0;font-weight:800;">흡인 위험성 낮음</span> (기도와 식도 연결 없음), 영구적인 개구부 형성
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDA4AF;">수술 간호</span>
+                <div class="tamp-body">
+                  · 수술 전후 변화 · 제한점 · 주의사항 설명<br>
+                  · <strong>흡인</strong> (기도 개방 유지) · <strong>가습기</strong> (점막 건조 방지)<br>
+                  · 기침 · 심호흡 · 조기이상 격려 (폐 합병증 예방)<br>
+                  · 수술 부위 · 배액관 · 개구부 주의 깊게 사정 · 관리<br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">기관절개관 발관 주의! 발관 시 기도 개방을 위해 즉시 치혈집게(hemostatic forceps)로 기관 절개부위 개구부를 벌려줌</span><br>
+                  · 활력징후 측정 · 출혈 등 합병증 사정<br>
+                  · <strong>침상머리 30~45° 상승</strong> (배액 증진, 봉합부위 압력 감소)<br>
+                  · 체위 변경 시 <strong>머리 부분 지지</strong> (봉합부위 압력 감소)<br>
+                  · 필요시 <button type="button" class="inline-drug" data-jump-target="adult-meds-analgesics" data-jump-group="adult-meds-analgesics" data-jump-cat="meds">진통제</button> 투여<br>
+                  · <strong>언어재활 (전체후두절제술 시 필수)</strong><br>
+                  &nbsp;&nbsp;- <span style="color:#FDE68A;font-weight:800;">식도발성</span> : 인두와 식도의 진동으로 소리<br>
+                  &nbsp;&nbsp;- <span style="color:#FDE68A;font-weight:800;">전자후두</span> : 턱 밑에 진동 판을 대어 소리<br>
+                  &nbsp;&nbsp;- <span style="color:#FDE68A;font-weight:800;">기관식도발성</span> : 기관과 식도 사이 장치(TEP valve) 삽입<br>
+                  · 운동 교육 : 어깨와 목운동, 손가락으로 벽 오르기 등
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">방사선 후</span>
+                <div class="tamp-body">
+                  · 피부간호 : 치료 범위 표식 유지, 청결 · 건조, 태양 직접 노출 금지<br>
+                  · 구강간호 시행 (감염 예방)<br>
+                  · 충분한 영양 · 열량 제공, <strong>소량씩 자주</strong> 식사 격려
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div id="resp-panel-lower" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
