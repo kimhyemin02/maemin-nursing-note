@@ -2269,7 +2269,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:34</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:38</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3751,13 +3751,308 @@
       </div>
     </div>
 
-    <div id="blood-panel-rbc" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">적혈구 질환</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div id="blood-panel-rbc" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="rbc-acc-ida" aria-expanded="false">
+          <span>① 철분결핍성 빈혈 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">가장 흔함 · Vit.C · Z트랙 IM</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="rbc-acc-ida" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">특징</span>
+                <div class="tamp-body"><strong>가장 흔한 빈혈</strong>의 형태</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">
+                  · 철분 섭취 부족, 부적절한 식이<br>
+                  · 요구량 증가 (사춘기, 유아, 임신)<br>
+                  · 소화 흡수장애 (만성 설사, 위절제술, 지방변증)<br>
+                  · 출혈로 인한 소실 (소화성 궤양, 월경 과다, <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet">아스피린</button> 장기 복용)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">빈맥, 피로감, 창백, 권태, 운동성 호흡곤란, <strong>이미증</strong>(흙 등 주워 먹음), 연하곤란, 구내염, 위축성 설염, 면역력 저하</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <strong>경구용 철분제제 투여</strong><br>
+                  - <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">비타민 C</span> 함께 섭취 시 흡수 증가<br>
+                  - 공복에 흡수율↑, 위장 자극하므로 <strong>대개 식후 복용</strong><br>
+                  - <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">변의 색이 검게</span> 변할 수 있음을 교육<br>
+                  - 액체인 경우 <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">빨대로 복용</span> (치아 변색 예방)<br>
+                  - 부작용(변비·설사·복부 불편감) → 고섬유식이 권장<br>
+                  · 철분 고함량 식이 (간, 살코기, 흰 콩, 잎 많은 채소, 건포도, 당근, 계란 노른자 등)<br>
+                  · 필요시 <strong>철분 주사제</strong> (<span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">Z트랙 IM</span>) · 수혈
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="rbc-acc-aplastic" aria-expanded="false">
+          <span>② 재생불량성 빈혈 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">범혈구 감소 · ANC 500 역격리</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="rbc-acc-aplastic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">특징</span>
+                <div class="tamp-body">적혈구·백혈구·혈소판 등 <strong>범혈구 감소증</strong>이 발생하는 빈혈</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">자가면역질환, 항암제, 골수억압약물, 살충제, 화학약품(벤젠), 바이러스성 간염, 속립성 폐결핵 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">
+                  서서히 발현됨<br>
+                  · <strong>적혈구 감소</strong> → 빈혈, 창백, 피로, 운동성 호흡곤란<br>
+                  · <strong>백혈구 감소</strong> → 감염 위험 증가, 염증, 발열 (<span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">ANC 500 이하 시 역격리!</span>)<br>
+                  · <strong>혈소판 감소</strong> → 피부·점막·잇몸 출혈 경향 (점상출혈, 반상출혈)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · 면역억제제, 조혈모세포 이식, 비장절제술, 수혈 등<br>
+                  · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">감염 예방 · 출혈 예방 · 피로 예방</span>에 초점<br>
+                  · 고단백식이, 고비타민식이 제공
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="rbc-acc-mega" aria-expanded="false">
+          <span>③ 거대적아구성 빈혈 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">Vit.B₁₂ · 엽산 · 쉴링 테스트</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="rbc-acc-mega" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <strong style="font-size:13.5px;color:#6EE7B7;">A. Vit. B₁₂ 결핍성 빈혈 (악성빈혈)</strong>
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body"><strong>비타민 B₁₂</strong> 체내 부족 (악성빈혈: 위 내적인자 부족)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">빈혈증상 + <strong>신경계증상</strong>(사지 감각이상, 저림, 마비) + 소화계증상</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">쉴링 테스트 (Schilling test)</span> : 내적인자 부족 시(+), 악성빈혈 진단에 가장 유용!<br>
+                  · 혈액검사 : 적혈구/혈색소 감소, <strong>평균적혈구용적(MCV) 증가</strong>
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · Vit. B₁₂ 경구 보충 (간, 내장, 견과류, 녹황색 채소)<br>
+                  · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">Vit. B₁₂ 근육주사</span> (내적인자가 없으므로 경구 복용 효과 없음!)
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="elyte-card" style="gap:7px;padding:12px 13px;">
+            <strong style="font-size:13.5px;color:#6EE7B7;">B. 엽산결핍성 빈혈</strong>
+            <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+              엽산 섭취 부족·요구량 증가·흡수장애로 발생 → 엽산 다량 함유 식품 섭취. 흡수장애인 경우 <strong>근육주사</strong>로 보충, <strong>알코올중독자</strong>는 지속적인 투여 필요.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="rbc-acc-hemolytic" aria-expanded="false">
+          <span>④ 용혈성 빈혈 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">적혈구 파괴 · 쿰스 검사</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="rbc-acc-hemolytic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">여러 원인으로 적혈구가 파괴되어 발생</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">종류</span>
+                <div class="tamp-body">유전성 / 후천성 용혈성 빈혈</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">일반적 빈혈 증상, <strong>황달</strong>, 비장 비대</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">혈청 빌리루빈 상승 · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">쿰스 검사 (Coombs' test)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="rbc-acc-pv" aria-expanded="false">
+          <span>⑤ 진성 적혈구증가증 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">정맥절개술 · 수분 3L</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="rbc-acc-pv" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body"><strong>골수증식성 장애</strong></div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">피부·점막 붉은 빛, <strong>혈액점도·혈액량 증가</strong>, 혈전성 정맥염 위험↑, 전신 소양증, 두통, 이명 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">혈색소·Hct 증가, 골수검사(모든 계열 세포 증식), 유전자 돌연변이</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <strong>정맥절개술</strong>(혈액 제거 → 혈량 감소, 혈전 예방)<br>
+                  · <strong>1일 3L 충분한 수분 섭취</strong>(혈액 점성 높음), 조이는 옷 피하기, 항고혈압제<br>
+                  · 하지 상승, 처방 운동(흉통 시 즉시 중단)<br>
+                  · 전기면도기 사용, 치실 금지, 부드러운 칫솔 → 출혈 예방<br>
+                  · 적절한 활동 → 혈관상태 증진, 혈액정체 예방
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div id="blood-panel-wbc" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">백혈구 질환</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+
+    <div id="blood-panel-wbc" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="wbc-acc-agran" aria-expanded="false">
+          <span>① 과립구 감소증 & 무과립구증 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">호중구 500↓ · 역격리</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="wbc-acc-agran" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">과립구 수가 급격히 감소 (<strong>호중구 감소증</strong>으로 지칭하기도 함)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">자가면역장애, 골수 이상, 암, 감염, 방사선 노출, 화학물질 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">
+                  발열, 오한, 떨림, 피로, 허약, 구강점막 궤양, 연하곤란, 빈맥, 설사 등<br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호중구 500/mm³ 이하 → 심한 세균성 패혈증 초래!</span>
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">WBC 감소(500~3,000/mm³), 골수검사, 소변·혈액 배양검사(<strong>세균 검출</strong>)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · 원인 약물 중단 시 <strong>2~3주 안에 증상 호전</strong><br>
+                  · <strong>감염 예방</strong> : 균배양 후 항생제, <strong>격리 · 방문객 제한 · 생과일/생채소/꽃/화분 금지</strong>, 체온 측정<br>
+                  · <strong>약물</strong> : G-CSF, GM-CSF (면역력 증가)<br>
+                  · <strong>식이</strong> : 고단백·고비타민·고탄수화물, 충분한 수분<br>
+                  · <strong>변비예방</strong> : 대변완화제 사용 (장/직장점막 손상 → 감염 예방)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="wbc-acc-leukemia" aria-expanded="false">
+          <span>② 백혈병 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">ALL·CLL·AML·CML · 이식 · 출혈예방</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="wbc-acc-leukemia" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:8px;padding:13px 13px;">
+            <strong style="font-size:13.5px;color:#6EE7B7;">백혈병 4종 비교</strong>
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">ALL</span>
+                <div class="tamp-body"><strong>급성 림프구 백혈병</strong> — 소아기 흔함(2~10세), 미성숙 림프구 골수 축적</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">CLL</span>
+                <div class="tamp-body"><strong>만성 림프구 백혈병</strong> — 노인 흔함(50~70세), 비정상 B림프구 축적, 잠행성 발병</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDE68A;">AML</span>
+                <div class="tamp-body"><strong>급성 골수세포 백혈병</strong> — <span style="color:#FDE68A;font-weight:900;">성인에게 가장 흔함!</span> 미성숙 과립구 비정상 증식(조혈 방해)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#7DD3FC;">CML</span>
+                <div class="tamp-body"><strong>만성 골수세포 백혈병</strong> — 성숙 과립구 과다 축적, 급성보다 증상 경함</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#CBD5E1;border-top:1px solid rgba(148,163,184,0.18);padding-top:6px;">
+              · <strong>증상</strong> : 빈혈, 감염, 출혈, 발열, 피로, 권태, 중추신경계 침범 등<br>
+              · <strong>치료적 중재</strong> : 항암화학요법, 방사선요법
+            </div>
+          </div>
+
+          <div class="elyte-card" style="gap:8px;padding:13px 13px;">
+            <strong style="font-size:13.5px;color:#6EE7B7;">조혈모세포 이식</strong>
+            <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+              · <strong>목적</strong> : 고용량 항암제·면역억제제로 골수·백혈병 세포 제거 후 건강한 조혈모세포 주입<br>
+              · <strong>공여자 기준</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">대상자와 동일한 HLA형</span> (ABO형은 일치하지 않을 수 있음)<br>
+              · <strong>합병증</strong> : 거부반응, 감염, 폐렴, 이식편대숙주질환 등<br>
+              · <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">이식편대숙주질환</span> : 공여자 림프구가 숙주(수혜자)를 외부물질로 인식해 공격 (피부 발진, 발열, 간/위장관 이상, 설사, 범혈구 감소증)
+            </div>
+          </div>
+
+          <div class="elyte-card" style="gap:8px;padding:13px 13px;">
+            <strong style="font-size:13.5px;color:#6EE7B7;">백혈병의 간호중재</strong>
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">감염예방</span>
+                <div class="tamp-body">감염징후 모니터링, 무균술, 방문객 제한, <strong>생과일/생채소/꽃/화분 금지</strong>, 필요시 역격리, 항생제, 심호흡·기침, 구강·회음부간호</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#FDA4AF;">출혈예방</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">근육주사 · 피하주사 · 직장체온 · 침습적 처치 제한</span><br>
+                  · 전기면도기 · 부드러운 칫솔 사용, 변비예방, 필요시 수혈<br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">아스피린 · 항응고제 금지</span><br>
+                  · <strong>비타민 K 풍부 음식 섭취</strong> (출혈예방)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">통증·식이</span>
+                <div class="tamp-body">
+                  · 통증관리 : <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button><br>
+                  · 식이 : 고단백·고칼로리(필요시 TPN), 오심/구토 시 진토제 + <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">좋아하는 음식을 소량씩 자주 제공</span>, 충분한 수분<br>
+                  · 충분한 휴식·수면, 정서적 지지
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="blood-panel-platelet" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
       <strong style="font-size:14.5px;color:#6EE7B7;">혈소판과 지혈 및 응고관련질환</strong>
