@@ -2401,16 +2401,16 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:10</span>
-        <button type="button" id="feedback-btn" class="search-icon-btn feedback-icon-btn" aria-label="의견 보내기" title="의견 · 건의함">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-        </button>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:12</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
             <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+          </svg>
+        </button>
+        <button type="button" id="feedback-btn" class="search-icon-btn feedback-icon-btn" aria-label="의견 보내기" title="의견 · 건의함">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
           </svg>
         </button>
       </div>
@@ -9656,17 +9656,17 @@
 
     const openFb = () => {
       if (!fbOverlay) return;
-      fbOverlay.classList.add("open");
+      fbOverlay.classList.add("show");
       if (fbStatus) { fbStatus.className = "feedback-status"; fbStatus.innerHTML = ""; }
       setTimeout(() => fbMsg?.focus(), 60);
     };
-    const closeFb = () => fbOverlay?.classList.remove("open");
+    const closeFb = () => fbOverlay?.classList.remove("show");
 
     fbBtn?.addEventListener("click", openFb);
     fbClose?.addEventListener("click", closeFb);
     fbOverlay?.addEventListener("click", (e) => { if (e.target === fbOverlay) closeFb(); });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && fbOverlay?.classList.contains("open")) closeFb();
+      if (e.key === "Escape" && fbOverlay?.classList.contains("show")) closeFb();
     });
 
     fbCatBtns.forEach(btn => {
