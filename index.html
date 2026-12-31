@@ -2269,7 +2269,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:06</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:11</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3998,18 +3998,32 @@
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">진단</span>
                 <div class="tamp-body">
-                  · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">Homan's sign (+)</span> : 누워서 다리를 들고 발을 <strong>배굴</strong>할 때 종아리 통증이 있으면 양성 → DVT 의심<br>
+                  · <button type="button" id="dvt-homans-btn" class="elyte-sign-badge compact" aria-expanded="false">Homan's sign (+)</button> : 누워서 다리를 들고 발을 <strong>배굴</strong>할 때 종아리 통증이 있으면 양성 → DVT 의심<br>
                   · 도플러 초음파 검사 (혈관 폐쇄 확인)
                 </div>
               </div>
+              <div id="dvt-pop-homans" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;padding:10px;width:min(290px,calc(100vw - 28px));max-width:290px;border-color:rgba(167,139,250,0.68);background:#0F172A;">
+                <div class="ecg-speech-head" style="margin-bottom:0;">
+                  <strong style="color:#DDD6FE;font-size:12.5px;">Homan's sign (호만스 징후)</strong>
+                  <button type="button" id="dvt-homans-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <img src="homans-sign.jpg" alt="Homan's sign 호만스 징후 그림" style="width:100%;height:auto;display:block;border-radius:8px;background:#FFFFFF;">
+              </div>
               <div class="tamp-row">
                 <span class="tamp-label" style="color:#6EE7B7;">중재</span>
-                <div class="tamp-body">
-                  · 탄력스타킹 착용, 하지 정맥주사 피함, 조기이상, 침상 내 배굴운동, 간헐적 공기압축기 사용<br>
-                  · 온습포 적용, 꼭 끼는 옷 금지, <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">하지를 심장보다 높게!</span><br>
-                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">혈전 시 마사지 금함!</span> (색전 초래 → 예: <strong>폐색전증</strong>) · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">침상안정</span><br>
-                  · <strong>항응고요법</strong> : <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">heparin</button>(aPTT · 프로타민) / <span style="color:#FDE68A;font-weight:800;">저분자량 heparin (LMWH)</span>(에녹사파린·달테파린, 피하주사) / <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">warfarin</button>(PT · 비타민 K) / DOAC(다비가트란 · 리바록사반 · 아픽사반 · 에독사반)<br>
-                  · <button type="button" class="inline-drug" data-medjump="adult-meds-thrombo">혈전용해제</button>(streptokinase, urokinase, t-PA) · 외과적: 혈전제거술
+                <div class="tamp-body" style="display:flex;flex-direction:column;gap:7px;">
+                  <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);border-radius:8px;padding:7px 9px;">
+                    <strong style="color:#7DD3FC;font-size:12px;">① 발생 전 예방</strong><br>
+                    탄력스타킹 착용, 하지 정맥주사 피함, 조기이상, 침상 내 배굴운동 권장, 간헐적 공기압축기 사용, 꼭 끼는 옷 금지
+                  </div>
+                  <div style="background:rgba(244,63,94,0.07);border:1px solid rgba(251,113,133,0.28);border-radius:8px;padding:7px 9px;">
+                    <strong style="color:#FDA4AF;font-size:12px;">② 발생 후 중재</strong><br>
+                    · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">혈전 시 마사지 금함!</span> (색전 초래 → <strong>폐색전증</strong> 위험)<br>
+                    · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">침상안정</span> · <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">하지를 심장보다 높게!</span><br>
+                    · 온습포 적용, <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button><br>
+                    · <strong>항응고요법</strong> : <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">heparin</button>(aPTT · 프로타민) / <span style="color:#FDE68A;font-weight:800;">저분자량 heparin (LMWH)</span>(에녹사파린·달테파린, 피하주사) / <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">warfarin</button>(PT · 비타민 K) / DOAC(다비가트란 · 리바록사반 · 아픽사반 · 에독사반)<br>
+                    · <button type="button" class="inline-drug" data-medjump="adult-meds-thrombo">혈전용해제</button>(streptokinase, urokinase, t-PA) · 외과적: 혈전제거술
+                  </div>
                 </div>
               </div>
             </div>
@@ -7265,6 +7279,11 @@
   const padStenTag = document.getElementById("pad-stenosis-tag");
   bindFloat(padLegBtn, padLegPop);
   if (padLegClose) padLegClose.addEventListener("click", () => closeFloatingPop());
+  const dvtHomansBtn = document.getElementById("dvt-homans-btn");
+  const dvtHomansPop = document.getElementById("dvt-pop-homans");
+  const dvtHomansClose = document.getElementById("dvt-homans-close");
+  bindFloat(dvtHomansBtn, dvtHomansPop);
+  if (dvtHomansClose) dvtHomansClose.addEventListener("click", () => closeFloatingPop());
   if (padLegToggle && padLegSvg) {
     padLegToggle.addEventListener("click", () => {
       const lowered = padLegSvg.classList.toggle("is-lowered");
