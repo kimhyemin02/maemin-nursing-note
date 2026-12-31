@@ -2199,7 +2199,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:12</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:15</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3630,13 +3630,180 @@
   </section>
 
   <section id="view-vessel" style="display:none;flex-direction:column;gap:10px;" aria-label="혈관">
-    <div id="vessel-panel-htn" class="elyte-card" style="gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">고혈압</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div id="vessel-panel-htn" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:9px;padding:14px 13px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+          <strong style="font-size:15px;color:#6EE7B7;">고혈압</strong>
+          <span style="font-size:11px;color:#94A3B8;">정상 : 120/80 mmHg 미만</span>
+        </div>
+        <div class="tamp-rows">
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+            <div class="tamp-body">수축기/이완기혈압 <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">140/90 mmHg 이상</span>일 때</div>
+          </div>
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">종류</span>
+            <div class="tamp-body">
+              · <strong>일차성(본태성)</strong> : 90~95%, 원인불명의 특발성<br>
+              · <strong>이차성</strong> : 신장질환, 임신성 고혈압, 약물 영향 등
+            </div>
+          </div>
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">위험</span>
+            <div class="tamp-body">
+              · <strong>조절 가능</strong> : 흡연, 비만, 알코올, 스트레스, 고지혈증<span style="font-size:11px;color:#94A3B8;">(총 콜레스테롤 ≥240 · 중성지방 ≥200)</span>, 활동 부족<br>
+              · <strong>조절 불가</strong> : 가족력, 연령, 인종(흑인), 성별(남성)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;padding:14px 13px;border-color:rgba(52,211,153,0.42);background:rgba(16,185,129,0.06);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(52,211,153,0.22);">
+          <strong style="font-size:14px;color:#6EE7B7;">① 비약물요법 (생활습관 교정)</strong>
+          <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 7px;">이게 먼저!</span>
+        </div>
+        <div style="font-size:12.4px;color:#E2E8F0;line-height:1.65;">
+          · 염분 및 지방/알코올 섭취 제한, 적절한 체중 유지<br>
+          · 규칙적인 운동, 스트레스 조절, 금연<br>
+          · <strong style="color:#FDE68A;">DASH 식이요법</strong> : 채소 · 과일 · 견과류 · 전곡류 · 저지방 유제품 ↑ / 포화지방 · 단당류 · 염분 ↓
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;padding:14px 13px;">
+        <div style="padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+          <strong style="font-size:14px;color:#7DD3FC;">② 약물요법</strong>
+        </div>
+        <div style="font-size:12.4px;color:#E2E8F0;line-height:1.65;">
+          · 연령, 동반질환, 혈압 정도, 비용 등을 고려해 선택<br>
+          · 복용약물 : <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button>, 칼슘길항제, ACE 억제제, 베타차단제, 혈관확장제 등<br>
+          · <strong>복용 시 주의사항</strong><br>
+          <span style="display:inline-block;padding-left:8px;">㉠ 꾸준한 복용 : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">임의 중단 시 반동성 고혈압 발생!</span></span><br>
+          <span style="display:inline-block;padding-left:8px;">㉡ 복용 직후 체위성 저혈압 · 현기증 주의</span>
+        </div>
+      </div>
     </div>
-    <div id="vessel-panel-artery" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">동맥질환</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+
+    <div id="vessel-panel-artery" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="artery-acc-aneurysm" aria-expanded="false">
+          <span>동맥류 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">동맥벽 약화 · 늘어남</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="artery-acc-aneurysm" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">동맥벽이 부분적으로 약해져 늘어난 상태</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body"><strong>죽상경화증(가장 흔함)</strong>, 선천성 기형, 매독성 대동맥염, 감염, 결체조직 질환 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">
+                  · <strong>복부 대동맥류</strong> : 복부에서 심장 뛰는 듯한 박동·덩어리, 심한 복부 통증<br>
+                  · <strong>파열</strong> → 출혈성 쇼크(저혈압, 발한, 빈맥, 부정맥, 의식소실)<br>
+                  · <strong>기관 · 식도 압박</strong> → 호흡곤란, 쇳소리 기침, 쉰 목소리, 연하곤란
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <strong>내과적</strong> : 크기 사정, 금연, 혈압 조절(<button type="button" class="inline-drug" data-medjump="adult-meds-antiarrhythmic">베타차단제 propranolol</button> 등 → 혈압·심박동수·혈관압력 ↓)<br>
+                  · <strong>외과적</strong> : 복부 대동맥류 지름 <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">5~6 cm 이상</span>이거나 점점 커지면 수술 · 스텐트 삽입
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="artery-acc-pad" aria-expanded="false">
+          <span>말초동맥질환 (PAD) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">ABI · 5P · 간헐적 파행증</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="artery-acc-pad" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">
+                  · <strong>급성</strong> : 동맥 폐색으로 갑자기 혈류 차단<br>
+                  · <strong>만성</strong> : 동맥 폐색으로 혈류가 만성적으로 차단
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">
+                  · <strong>급성</strong> : 색전(가장 흔함), 동맥경화증 등<br>
+                  · <strong>만성</strong> : 죽상경화증(주 원인, 주로 하지 침범: 대퇴·장골·슬와동맥)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">
+                  · <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">발목상완지수 (ABI)</span> <span style="font-size:11px;color:#FDE68A;font-weight:700;">(= 발목 / 상완)</span> : 정상 <strong>1 ~ 1.3</strong> (<span style="color:#FDA4AF;font-weight:800;">&lt; 0.9</span> 시 동맥 협착/폐색 시사)<br>
+                  · 도플러 초음파검사 등
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">
+                  · <strong>급성 5P</strong> : <span style="color:#FDE68A;font-weight:800;">통증(Pain), 창백(Pallor), 감각이상(Paresthesia), 맥박소실(Pulselessness), 마비(Paralysis)</span><br>
+                  · <strong>만성</strong> : 초기 무증상 → <strong>간헐적 파행증</strong>(운동 시 근육통, 휴식 시 완화) → 안정 시 통증(자다 통증으로 깸) → 모세혈관 재충전 지연 → 괴사(발가락·발등·발뒤꿈치 궤양)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">금연</span>, 규칙적 운동, 발 관리, 적절한 체중 유지, 저지방식이(포화지방 ↓), <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">다리를 심장보다 낮춰줌</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="artery-acc-buerger" aria-expanded="false">
+          <span>폐쇄성 혈전혈관염 (버거씨병) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">금연 · 레이노현상</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="artery-acc-buerger" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">직경이 작은 혈관에 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">염증</span>이 생겨 혈류 방해 (주로 동맥 침범)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">원인불명, <strong>흡연</strong>, 유전, 자가면역 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">
+                  간헐적 파행증(발·종아리), 휴식 중 통증, 추위 노출 시 <strong>레이노현상</strong>, 밤에 악화, 궤양, 감각이상, 사지 청색증, 다리 경련, 말단→상부로 진행<br>
+                  <span style="font-size:11.8px;color:#CBD5E1;">· <strong>레이노현상</strong> : 소동맥 갑작스런 경련(추위·스트레스·카페인·흡연 시 악화) → 치료 : <strong>혈관이완제</strong></span>
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">금연 : 가장 중요한 중재!</span> (흡연은 질병 악화)<br>
+                  · 통증관리 : <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, 혈관확장제 투여<br>
+                  · <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">추위 피하기</span><br>
+                  · 수술요법 : 우회로수술, 교감신경 차단술, 절단술(최후의 방법)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="vessel-panel-vein" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
       <strong style="font-size:14.5px;color:#6EE7B7;">정맥질환</strong>
@@ -6775,6 +6942,9 @@
       if (st.adultCat === "abe") {
         const abeTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="abe"]');
         if (abeTab) abeTab.click();
+      } else if (st.adultCat === "vessel") {
+        const vesselTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="vessel"]');
+        if (vesselTab) vesselTab.click();
       } else if (st.adultCat === "labs") {
         const labsTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="labs"]');
         if (labsTab) labsTab.click();
@@ -6833,15 +7003,17 @@
     if (jumpBackBtn && jumpBackBar) {
       const originLabel = adultCatKey === "abe"
         ? "산·염기·전해질"
-        : adultCatKey === "labs"
-          ? "진단검사 모음"
-          : subKey === "ihd"
-            ? (ihdKey === "mi" ? "심근경색증" : "협심증")
-            : subKey === "valve"
-              ? "판막성 심질환"
-              : subKey === "tamponade"
-                ? "심낭압전"
-                : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
+        : adultCatKey === "vessel"
+          ? "혈관"
+          : adultCatKey === "labs"
+            ? "진단검사 모음"
+            : subKey === "ihd"
+              ? (ihdKey === "mi" ? "심근경색증" : "협심증")
+              : subKey === "valve"
+                ? "판막성 심질환"
+                : subKey === "tamponade"
+                  ? "심낭압전"
+                  : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
       const josa = adultCatKey === "abe" ? "로" : "으로";
       jumpBackBtn.textContent = `← ${originLabel}${josa} 돌아가기`;
       jumpBackBar.classList.add("show");
