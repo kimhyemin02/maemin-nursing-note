@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:14</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:17</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4359,9 +4359,66 @@
         </div>
       </div>
     </div>
-    <div id="blood-panel-hema" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">조혈기관 및 림프종</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div id="blood-panel-hema" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="hema-acc-mm" aria-expanded="false">
+          <span>① 다발성 골수종 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">뼈 침윤 · 골절 · 신부전</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="hema-acc-mm" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">골수 내 형질세포가 비정상적으로 증식·분화되는 혈액암 (비정상 면역글로불린 ↑ · 정상 ↓)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body"><strong>뼈 침윤 → 골절 및 뼈 통증</strong>, 척추신경 압박, 골수 억제 증상, 빈혈, 피로, 식욕부진, 오심·구토, 체중감소, <strong>신부전 증상</strong> 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">골절 및 감염 예방, 통증관리(<button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>), 충분한 수분섭취 권장, 출혈예방 등</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="hema-acc-lymphoma" aria-expanded="false">
+          <span>② 악성 림프종 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">호지킨 vs 비호지킨 · RS세포</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="hema-acc-lymphoma" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div style="font-size:12.4px;color:#CBD5E1;line-height:1.58;">
+              · <strong>정의</strong> : 림프계에 발생한 종양 (림프절 또는 전신 어느 장기에서나 발생 가능 · 대개 <strong>단단한 덩어리</strong> 확인)
+            </div>
+            <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+              <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.34);border-radius:9px;padding:9px 10px;">
+                <strong style="font-size:13.2px;color:#6EE7B7;">호지킨 림프종 (Hodgkin)</strong>
+                <div style="font-size:12.1px;color:#CBD5E1;line-height:1.58;margin-top:4px;">
+                  · 20대 초반, 50대 이후 호발 (남성 &gt; 여성)<br>
+                  · 주로 <strong>림프계 내 국한</strong>되어 발생<br>
+                  · <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">무통성 림프절 비대</span><br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">리드-슈테른베르크세포 (Reed-Sternberg cell) 존재!</span>
+                </div>
+              </div>
+              <div style="background:rgba(245,158,11,0.07);border:1px solid rgba(251,191,36,0.32);border-radius:9px;padding:9px 10px;">
+                <strong style="font-size:13.2px;color:#FDE68A;">비호지킨 림프종 (Non-Hodgkin)</strong>
+                <div style="font-size:12.1px;color:#CBD5E1;line-height:1.58;margin-top:4px;">
+                  · 10세 전후~청소년 시기까지 발생률 증가<br>
+                  · 주로 림프절 침범, <strong>전신의 여러 장기</strong>에서 발생 가능<br>
+                  · <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">무통성 림프절 비대</span><br>
+                  · 리드-슈테른베르크세포 <strong>없음</strong> (호지킨과 구별되는 점!)<br>
+                  · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호지킨병보다 예후가 좋지 않음</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
