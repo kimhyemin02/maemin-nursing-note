@@ -2153,10 +2153,43 @@
   #view-mi,
   #view-valve,
   #view-tamponade,
+  #view-vessel,
   #view-abe,
   #view-adult-meds,
   #view-labs {
     padding-top: 4px;
+  }
+  #vessel-subcat-bar {
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid rgba(148, 163, 184, 0.34);
+    border-left: 2.5px solid rgba(52, 211, 153, 0.55);
+    padding-left: 8px;
+    margin-bottom: 2px;
+  }
+  .elyte-sign-badge.compact {
+    margin: 0;
+    padding: 3px 8px;
+    font-size: 10.8px;
+  }
+  .elyte-sign-badge.rose {
+    border-color: rgba(253, 164, 175, 0.72);
+    background: linear-gradient(180deg, rgba(244, 63, 94, 0.42), rgba(225, 29, 72, 0.3));
+    color: #FFF1F2;
+    box-shadow: 0 3px 0 rgba(159, 18, 57, 0.85), 0 6px 14px rgba(244, 63, 94, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .elyte-sign-badge.rose:active,
+  .elyte-sign-badge.rose[aria-expanded="true"] {
+    box-shadow: 0 1px 0 rgba(159, 18, 57, 0.85), 0 2px 8px rgba(244, 63, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .elyte-sign-badge.sky {
+    border-color: rgba(125, 211, 252, 0.75);
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.44), rgba(2, 132, 199, 0.32));
+    color: #F0F9FF;
+    box-shadow: 0 3px 0 rgba(7, 89, 133, 0.88), 0 6px 14px rgba(14, 165, 233, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .elyte-sign-badge.sky:active,
+  .elyte-sign-badge.sky[aria-expanded="true"] {
+    box-shadow: 0 1px 0 rgba(7, 89, 133, 0.88), 0 2px 8px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 </style>
 </head>
@@ -2166,7 +2199,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:02</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:12</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2187,9 +2220,17 @@
   <nav class="cat-bar" aria-label="과목 영역 선택">
     <button type="button" class="cat-btn active" data-cat="heart">심장</button>
     <button type="button" class="cat-btn" data-cat="abe">산·염기 · 전해질</button>
+    <button type="button" class="cat-btn" data-cat="vessel">혈관</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
     <button type="button" class="cat-btn" data-cat="labs">진단검사 모음</button>
   </nav>
+
+  <div class="subcat-bar" id="vessel-subcat-bar" style="display:none;" aria-label="혈관 세부 주제">
+    <button type="button" class="subcat-btn active" data-vsub="htn" style="font-size:12px;padding:6px 13px;">고혈압</button>
+    <button type="button" class="subcat-btn" data-vsub="artery" style="font-size:12px;padding:6px 13px;">동맥질환</button>
+    <button type="button" class="subcat-btn" data-vsub="vein" style="font-size:12px;padding:6px 13px;">정맥질환</button>
+    <button type="button" class="subcat-btn" data-vsub="lymph" style="font-size:12px;padding:6px 13px;">림프부종</button>
+  </div>
 
   <div class="subcat-bar" id="heart-subcat-bar" aria-label="심장 세부 주제">
     <button type="button" class="subcat-btn active" data-subcat="all" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">관련 수치 · 폐순환 · 심부전</button>
@@ -3588,6 +3629,25 @@
     </div>
   </section>
 
+  <section id="view-vessel" style="display:none;flex-direction:column;gap:10px;" aria-label="혈관">
+    <div id="vessel-panel-htn" class="elyte-card" style="gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
+      <strong style="font-size:14.5px;color:#6EE7B7;">고혈압</strong>
+      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    </div>
+    <div id="vessel-panel-artery" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
+      <strong style="font-size:14.5px;color:#6EE7B7;">동맥질환</strong>
+      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    </div>
+    <div id="vessel-panel-vein" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
+      <strong style="font-size:14.5px;color:#6EE7B7;">정맥질환</strong>
+      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    </div>
+    <div id="vessel-panel-lymph" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
+      <strong style="font-size:14.5px;color:#6EE7B7;">림프부종</strong>
+      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    </div>
+  </section>
+
   <section id="view-adult-meds" style="display:none;flex-direction:column;gap:10px;" aria-label="성인간호학 약물">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,0.65);border:1px solid rgba(52,211,153,0.32);border-radius:10px;padding:8px 12px;font-size:12px;color:#CBD5E1;">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -4024,13 +4084,28 @@
           <div style="display:flex;flex-direction:column;gap:9px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
             <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
-                <strong style="color:#F8FAFC;">WBC (백혈구)</strong>
+                <button type="button" id="labs-wbc-btn" class="elyte-sign-badge sky compact" aria-expanded="false">WBC (백혈구)</button>
                 <div style="text-align:right;line-height:1.25;">
                   <span style="color:#7DD3FC;font-weight:800;">5,000 ~ 10,000 /mm³</span><br>
                   <span style="font-size:10.5px;color:#94A3B8;font-weight:600;">(5천 ~ 1만)</span>
                 </div>
               </div>
               <div style="font-size:12px;color:#CBD5E1;">· 증가 : 급성감염증, 백혈병 등<br>· 감소 : 재생불량성 빈혈 등</div>
+              <div id="labs-pop-wbc" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;word-break:keep-all;border-color:rgba(125,211,252,0.65);background:linear-gradient(180deg,#0C4A6E,#0F172A);">
+                <div class="ecg-speech-head" style="margin-bottom:1px;">
+                  <strong style="color:#BAE6FD;font-size:13px;">WBC (백혈구) 핵심 정리</strong>
+                  <button type="button" id="labs-wbc-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <div style="font-size:12.1px;line-height:1.58;color:#E2E8F0;">
+                  · <strong>기능</strong> : <strong>식균작용</strong>으로 세균·이물질 방어<br>
+                  · <strong>과립구</strong> : <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호중구</span> · 호산구 · 호염구<br>
+                  · <strong>무과립구</strong> : 림프구 · 단핵구
+                </div>
+                <div style="font-size:12px;line-height:1.55;color:#F8FAFC;padding-top:5px;border-top:1px dashed rgba(125,211,252,0.3);">
+                  · <strong style="color:#FDA4AF;">ANC (절대호중구수)</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">500 미만</span>이면 <strong>격리(역격리 · 보호격리)</strong> 필수!<br>
+                  <span style="font-size:11.3px;color:#CBD5E1;">→ 이유 : 호중구 수 감소로 <strong>감염에 매우 취약</strong>하기 때문!</span>
+                </div>
+              </div>
             </div>
             <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
@@ -4163,14 +4238,25 @@
                 <strong style="color:#F8FAFC;">Ammonia (암모니아 · NH₃)</strong>
                 <span style="color:#6EE7B7;font-weight:800;">10 ~ 80 μg/dL</span>
               </div>
-              <div style="font-size:12px;color:#CBD5E1;">· 상승 : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간성뇌증(간성혼수)</span>, 중증 간질환<br>· 간호 : <strong>락툴로오스(Lactulose)</strong> 투여로 대변 배출 촉진 · 단백질 제한 <span style="font-size:10.5px;color:#94A3B8;">(병원별 15~45 μg/dL)</span></div>
+              <div style="font-size:12px;color:#CBD5E1;">· 상승 : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간성뇌증(간성혼수)</span>, 중증 간질환<br>· 간호 : <strong>락툴로오스(Lactulose)</strong> 투여로 대변 배출 촉진 · <button type="button" id="labs-protein-btn" class="elyte-sign-badge compact" aria-expanded="false">단백질 제한</button> <span style="font-size:10.5px;color:#94A3B8;">(병원별 15~45 μg/dL)</span></div>
+              <div id="labs-pop-protein" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;word-break:keep-all;border-color:rgba(167,139,250,0.65);background:linear-gradient(180deg,#1E1B4B,#172554);">
+                <div class="ecg-speech-head" style="margin-bottom:1px;">
+                  <strong style="color:#DDD6FE;font-size:13px;">단백질을 제한하는 이유</strong>
+                  <button type="button" id="labs-protein-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <div style="font-size:12.1px;line-height:1.58;color:#E2E8F0;">
+                  단백질이 장내 세균에 의해 분해되면 <strong style="color:#FDA4AF;">암모니아(NH₃)</strong>가 생성돼!<br>
+                  간 기능이 떨어지면 암모니아를 요소로 해독하지 못해 혈중 수치가 치솟고, 이게 뇌로 들어가 <strong style="color:#FDE68A;">간성뇌증(혼수)</strong>을 악화시키기 때문에 단백질 섭취를 제한하는 거야!
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="elyte-card" style="gap:10px;padding:13px 13px;word-break:keep-all;border-color:rgba(251,113,133,0.42);background:rgba(244,63,94,0.06);">
-          <div style="padding-bottom:6px;border-bottom:1px solid rgba(251,113,133,0.22);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(251,113,133,0.22);">
             <strong style="font-size:14px;color:#FDA4AF;">심근경색(MI) · 심장 표지자</strong>
+            <button type="button" id="labs-jump-mi-btn" class="elyte-sign-badge rose compact">심근경색 바로가기 →</button>
           </div>
           <div style="display:flex;flex-direction:column;gap:9px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
             <div style="padding-bottom:8px;border-bottom:1px dashed rgba(251,113,133,0.2);">
@@ -6081,6 +6167,28 @@
   const viewAbe = document.getElementById("view-abe");
   const viewAdultMeds = document.getElementById("view-adult-meds");
   const viewLabs = document.getElementById("view-labs");
+  const vesselSubBar = document.getElementById("vessel-subcat-bar");
+  const viewVessel = document.getElementById("view-vessel");
+
+  const hideAllNonHeart = () => {
+    viewAbe.classList.remove("active");
+    viewAdultMeds.style.display = "none";
+    if (viewLabs) viewLabs.style.display = "none";
+    if (vesselSubBar) vesselSubBar.style.display = "none";
+    if (viewVessel) viewVessel.style.display = "none";
+  };
+  const hideHeartViews = () => {
+    heartSubBar.style.display = "none";
+    if (ihdSubBar) ihdSubBar.style.display = "none";
+    viewCirc.style.display = "none";
+    viewArr.classList.remove("active");
+    if (viewAngina) viewAngina.style.display = "none";
+    if (viewMi) viewMi.style.display = "none";
+    if (viewValve) viewValve.style.display = "none";
+    if (viewTamp) viewTamp.style.display = "none";
+    if (viewCardioDx) viewCardioDx.style.display = "none";
+    ecgActive = false;
+  };
 
   catBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -6088,51 +6196,24 @@
       btn.classList.add("active");
       const cat = btn.getAttribute("data-cat");
       if (cat === "abe") {
-        heartSubBar.style.display = "none";
-        if (ihdSubBar) ihdSubBar.style.display = "none";
-        viewCirc.style.display = "none";
-        viewArr.classList.remove("active");
-        if (viewAngina) viewAngina.style.display = "none";
-        if (viewMi) viewMi.style.display = "none";
-        if (viewValve) viewValve.style.display = "none";
-        if (viewTamp) viewTamp.style.display = "none";
-        if (viewCardioDx) viewCardioDx.style.display = "none";
-        ecgActive = false;
-        viewAdultMeds.style.display = "none";
-        if (viewLabs) viewLabs.style.display = "none";
+        hideHeartViews();
+        hideAllNonHeart();
         viewAbe.classList.add("active");
+      } else if (cat === "vessel") {
+        hideHeartViews();
+        hideAllNonHeart();
+        if (vesselSubBar) vesselSubBar.style.display = "";
+        if (viewVessel) viewVessel.style.display = "flex";
       } else if (cat === "meds") {
-        heartSubBar.style.display = "none";
-        if (ihdSubBar) ihdSubBar.style.display = "none";
-        viewCirc.style.display = "none";
-        viewArr.classList.remove("active");
-        if (viewAngina) viewAngina.style.display = "none";
-        if (viewMi) viewMi.style.display = "none";
-        if (viewValve) viewValve.style.display = "none";
-        if (viewTamp) viewTamp.style.display = "none";
-        if (viewCardioDx) viewCardioDx.style.display = "none";
-        ecgActive = false;
-        viewAbe.classList.remove("active");
-        if (viewLabs) viewLabs.style.display = "none";
+        hideHeartViews();
+        hideAllNonHeart();
         viewAdultMeds.style.display = "flex";
       } else if (cat === "labs") {
-        heartSubBar.style.display = "none";
-        if (ihdSubBar) ihdSubBar.style.display = "none";
-        viewCirc.style.display = "none";
-        viewArr.classList.remove("active");
-        if (viewAngina) viewAngina.style.display = "none";
-        if (viewMi) viewMi.style.display = "none";
-        if (viewValve) viewValve.style.display = "none";
-        if (viewTamp) viewTamp.style.display = "none";
-        if (viewCardioDx) viewCardioDx.style.display = "none";
-        ecgActive = false;
-        viewAbe.classList.remove("active");
-        viewAdultMeds.style.display = "none";
+        hideHeartViews();
+        hideAllNonHeart();
         if (viewLabs) viewLabs.style.display = "flex";
       } else {
-        viewAbe.classList.remove("active");
-        viewAdultMeds.style.display = "none";
-        if (viewLabs) viewLabs.style.display = "none";
+        hideAllNonHeart();
         heartSubBar.style.display = "";
         const activeSub = heartSubBar.querySelector(".subcat-btn.active");
         const activeSubVal = activeSub ? activeSub.getAttribute("data-subcat") : "all";
@@ -6589,6 +6670,46 @@
   const elyteTetanyClose = document.getElementById("elyte-tetany-close");
   bindFloat(elyteTetanyBtn, elyteTetanyPop);
   if (elyteTetanyClose) elyteTetanyClose.addEventListener("click", () => closeFloatingPop());
+  const labsWbcBtn = document.getElementById("labs-wbc-btn");
+  const labsWbcPop = document.getElementById("labs-pop-wbc");
+  const labsWbcClose = document.getElementById("labs-wbc-close");
+  bindFloat(labsWbcBtn, labsWbcPop);
+  if (labsWbcClose) labsWbcClose.addEventListener("click", () => closeFloatingPop());
+  const labsProteinBtn = document.getElementById("labs-protein-btn");
+  const labsProteinPop = document.getElementById("labs-pop-protein");
+  const labsProteinClose = document.getElementById("labs-protein-close");
+  bindFloat(labsProteinBtn, labsProteinPop);
+  if (labsProteinClose) labsProteinClose.addEventListener("click", () => closeFloatingPop());
+
+  // Vessel sub-category tabs
+  document.querySelectorAll("#vessel-subcat-bar .subcat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#vessel-subcat-bar .subcat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const v = btn.getAttribute("data-vsub");
+      ["htn", "artery", "vein", "lymph"].forEach(k => {
+        const el = document.getElementById(`vessel-panel-${k}`);
+        if (el) el.style.display = (k === v) ? "flex" : "none";
+      });
+    });
+  });
+
+  // MI jump honey-badge inside Diagnostic Labs -> Chemistry
+  document.getElementById("labs-jump-mi-btn")?.addEventListener("click", () => {
+    closeFloatingPop();
+    jumpReturnState = {
+      adultCat: "labs",
+      scrollY: window.scrollY || window.pageYOffset || 0
+    };
+    if (jumpBackBtn && jumpBackBar) {
+      jumpBackBtn.textContent = "← 진단검사 모음으로 돌아가기";
+      jumpBackBar.classList.add("show");
+    }
+    document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="heart"]')?.click();
+    document.querySelector('#heart-subcat-bar .subcat-btn[data-subcat="ihd"]')?.click();
+    document.querySelector('#ihd-subcat-bar .subcat-btn[data-ihd="mi"]')?.click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
@@ -7535,6 +7656,7 @@
       { id: "view-valve",       path: "성인 · 판막성 심질환",     nav: { subj: "adult", cat: "heart", subcat: "valve" } },
       { id: "view-tamponade",   path: "성인 · 심낭압전",          nav: { subj: "adult", cat: "heart", subcat: "tamponade" } },
       { id: "view-abe",         path: "성인 · 산·염기 · 전해질",  nav: { subj: "adult", cat: "abe" } },
+      { id: "view-vessel",      path: "성인 · 혈관",              nav: { subj: "adult", cat: "vessel" } },
       { id: "view-adult-meds",  path: "성인 · 약물",              nav: { subj: "adult", cat: "meds" } },
       { id: "view-labs",        path: "성인 · 진단검사 모음",     nav: { subj: "adult", cat: "labs" } },
       { id: "subject-psych",    path: "정신간호학",               nav: { subj: "psych" } }
