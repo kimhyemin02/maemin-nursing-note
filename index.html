@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:17</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:22</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5368,6 +5368,152 @@
           <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
             · <strong>기전</strong> : 말초 동맥 직접 이완 → <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">후부하 감소</span> (임신성 고혈압 사용 가능)<br>
             · <strong>부작용</strong> : 반사성 빈맥 · 두통 · <strong>루푸스 유사 증후군</strong> 주의
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-cardiac-btn" class="meds-acc-btn" data-meds-target="adult-meds-cardiac" aria-expanded="false">
+        <span>강심제 (디곡신 · Digoxin) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">수축력 ↑ · 맥박 60↓ 보류</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-cardiac" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div id="med-card-digoxin" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FDE68A;">디곡신 (Digoxin · 디기탈리스)</strong>
+            <span style="font-size:11px;font-weight:800;color:#FEF08A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.5);border-radius:999px;padding:2px 8px;">국시 1순위!</span>
+          </div>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>기전</strong> : 심근 수축력 증가(심박출량 ↑) · 심박수 감소<br>
+            · <strong>치료범위</strong> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">0.8 ~ 2.0 ng/mL</span> (매우 좁아 독성 주의!)<br>
+            · <strong>투여 전 간호</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">심첨맥박 1분 측정 · 성인 60회/분 미만 시 보류 후 보고!</span><br>
+            · <strong>독성 유발</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">저칼륨혈증(K⁺ ↓)</span> 시 독성 ↑ (이뇨제 병용 시 칼륨 수치 필수 확인!)<br>
+            · <strong>독성 증상</strong> : 오심·구토·식욕부진(초기) · <strong>황시·녹시(시야 황록색)</strong> · 서맥·부정맥<br>
+            · <strong>해독제</strong> : <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">Digibind (디곡신 면역 Fab)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-immuno-btn" class="meds-acc-btn" data-meds-target="adult-meds-immuno" aria-expanded="false">
+        <span>면역억제제 · 스테로이드 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">염증·거부반응 억제</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-immuno" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div id="med-card-steroid" class="elyte-card" style="gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FDE68A;">1. 코르티코스테로이드 (프레드니손 · 덱사메타손)</strong>
+            <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);border-radius:999px;padding:2px 8px;">서서히 감량!</span>
+          </div>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>적응증</strong> : 중증 염증 · 자가면역질환 · <strong>GVHD · 장기이식</strong> 등<br>
+            · <strong>부작용</strong> : 문페이스·중심성 비만 · <strong>고혈당</strong> · <strong>감염 취약</strong> · 위장관 궤양/출혈 · 골다공증 · 부종<br>
+            · <strong>핵심 주의</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">갑자기 중단 금지! (부신위기 예방 → 서서히 감량)</span> · 식후 복용
+          </div>
+        </div>
+        <div id="med-card-cyclosporine" class="elyte-card" style="gap:9px;">
+          <strong style="font-size:14.5px;color:#FDE68A;">2. 사이클로스포린 · 타크로리무스</strong>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>적응증</strong> : 조혈모세포/장기이식 거부반응 · <strong>GVHD</strong> · 재생불량성 빈혈<br>
+            · <strong>부작용 · 주의</strong> : 신독성(BUN/Cr 확인) · 감염 취약(생과일·생채소 주의) · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">자몽주스 금지!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-antibiotic-btn" class="meds-acc-btn" data-meds-target="adult-meds-antibiotic" aria-expanded="false">
+        <span>항생제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">균배양 후 투여 · 내성 예방</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-antibiotic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:8px;">
+          <strong style="font-size:14px;color:#FDE68A;">1. 반코마이신 (Vancomycin)</strong>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · MRSA 등 중증 감염 · 너무 빨리 주입 시 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">레드맨 증후군</span>(안면/상체 홍조·가려움) → <strong>천천히 IV 주입!</strong><br>
+            · 부작용 : <strong>신독성 · 이독성</strong> (혈중 최저농도 확인)
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:8px;">
+          <strong style="font-size:14px;color:#FDE68A;">2. 페니실린 · 세팔로스포린계</strong>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · 투여 전 알레르기 확인 · <strong>과민반응(아나필락시스)</strong> 주의 · 교차알레르기 확인
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:8px;">
+          <strong style="font-size:14px;color:#FDE68A;">3. 아미노글리코사이드계 (겐타마이신 등)</strong>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · 대표 부작용 : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">신독성 · 이독성</span> (소변량·이명·청력 저하 사정)
+          </div>
+        </div>
+        <div style="font-size:11.8px;color:#7DD3FC;padding:2px 4px;line-height:1.5;">
+          · <strong>공통 원칙</strong> : 가능하면 <strong>균배양 검사 후</strong> 투여 · 증상 호전돼도 <strong>처방 일수 끝까지 복용</strong>(내성 예방)
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-statin-btn" class="meds-acc-btn" data-meds-target="adult-meds-statin" aria-expanded="false">
+        <span>항지질혈증제 (스타틴계) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">-statin · 저녁 복용</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-statin" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div id="med-card-statin" class="elyte-card" style="gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FDE68A;">스타틴계 (아토르바스타틴 · 로수바스타틴)</strong>
+            <span style="font-size:11.5px;font-weight:900;color:#A7F3D0;background:rgba(52,211,153,0.2);border:1px solid rgba(52,211,153,0.48);border-radius:999px;padding:2px 9px;">-스타틴 (-statin)</span>
+          </div>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>기전</strong> : 간에서 콜레스테롤(LDL) 합성 억제 → 동맥경화 · 협심증 · MI 예방<br>
+            · <strong>복용시간</strong> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">저녁 / 취침 전 복용</span> (콜레스테롤은 밤에 주로 합성)<br>
+            · <strong>핵심 부작용</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">횡문근융해증</span> (심한 근육통 · 근력약화 · 콜라색 소변 → 즉시 보고!) · <strong>간수치(AST/ALT)</strong> 모니터링 · <strong>자몽주스 주의</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <button type="button" id="adult-meds-antidote-btn" class="meds-acc-btn" data-meds-target="adult-meds-antidote" aria-expanded="false" style="border-color:rgba(251,191,36,0.52);background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(139,92,246,0.16));">
+        <span style="color:#FEF08A;">해독제가 어렵다면? <span style="font-size:12px;font-weight:600;color:#FDE68A;margin-left:5px;">국시 1초 치트키 표</span></span>
+        <span class="meds-acc-chev" style="color:#FDE68A;">▾</span>
+      </button>
+      <div id="adult-meds-antidote" class="meds-group-box" style="display:none;flex-direction:column;gap:8px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:8px;padding:12px 13px;">
+          <div class="tamp-rows">
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">헤파린</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">프로타민 설페이트</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">와파린</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">비타민 K</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">혈전용해제</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">아미노카프로산</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">마약성 진통제</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">날록손 (Naloxone)</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">아세트아미노펜</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">NAC (아세틸시스테인)</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">벤조디아제핀</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">플루마제닐</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">디곡신 (Digoxin)</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">Digibind (디곡신 면역 Fab)</strong></div>
+            </div>
+            <div class="tamp-row">
+              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">황산마그네슘</span>
+              <div class="tamp-body"><strong style="color:#FEF08A;">글루콘산칼슘</strong></div>
+            </div>
           </div>
         </div>
       </div>
