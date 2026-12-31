@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 02:29</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 02:32</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4960,8 +4960,8 @@
             </div>
             <div class="tamp-row" style="grid-template-columns:78px minmax(0,1fr);column-gap:12px;">
               <span class="tamp-label" style="color:#FDE68A;">호흡운동</span>
-              <div class="tamp-body" style="line-height:1.72;">
-                · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">입술 오므리기 호흡 (pursed lip breathing)</span> <span style="font-size:10px;color:#94A3B8;">(14·20·24)</span><br>
+              <div class="tamp-body" style="line-height:1.78;">
+                · <button type="button" id="copd-plb-btn" class="elyte-sign-badge compact rose" aria-expanded="false">입술 오므리기 호흡 (pursed lip breathing)</button> <span style="font-size:10px;color:#94A3B8;">(14·20·24)</span><br>
                 &nbsp;&nbsp;→ 세기관지 허탈 방지, 효과적 공기 배출<br>
                 · <strong>복식호흡</strong>
               </div>
@@ -6578,6 +6578,18 @@
 <div id="jump-back-bar" class="jump-back-bar" role="status" aria-live="polite">
   <button type="button" id="jump-back-btn" class="jump-back-btn">← 돌아가기</button>
   <button type="button" id="jump-back-close" class="jump-back-close" aria-label="닫기">×</button>
+</div>
+
+<div id="copd-pop-plb" class="ecg-speech-bubble floating-pop rose" role="dialog" aria-label="입술 오므리기 호흡 기전" style="display:none;flex-direction:column;gap:6px;width:min(330px,calc(100vw - 24px));max-width:330px;padding:12px 14px;word-break:keep-all;border-color:rgba(253,164,175,0.7);background:linear-gradient(180deg,#0F172A,#2D1220);">
+  <div class="ecg-speech-head" style="margin-bottom:0;">
+    <strong style="font-size:13.3px;color:#FECDD3;">입술 오므리기 호흡 (PLB) 기전</strong>
+    <button type="button" class="ecg-speech-close" id="copd-plb-close" aria-label="닫기">×</button>
+  </div>
+  <div style="font-size:12.5px;color:#E2E8F0;line-height:1.68;">
+    · <strong>방법</strong> : 코로 천천히 마시고, 입술을 오므려 <strong>'후~~' 천천히 길게 내쉬기</strong> (들숨 : 날숨 = <strong>1 : 2 이상</strong>)<br>
+    · <strong>기전</strong> : 오므린 입술의 <strong>약한 양압</strong>이 기도를 버텨 줘서 <strong>세기관지 허탈 방지</strong><br>
+    · <strong>효과</strong> : 내쉬는 양이 증가 → 폐에 갇혀 있던 공기 &amp; <span style="color:#FDE68A;font-weight:800;">이산화탄소(CO₂)를 많이 배출</span>할 수 있어!
+  </div>
 </div>
 
 <div id="copd-pft-pop" class="ecg-speech-bubble floating-pop" role="dialog" aria-label="폐기능검사 지표 설명" style="display:none;flex-direction:column;gap:6px;width:min(330px,calc(100vw - 24px));max-width:330px;padding:12px 14px;word-break:keep-all;border-color:rgba(125,211,252,0.7);background:linear-gradient(180deg,#0F172A,#172554);">
@@ -10586,6 +10598,60 @@
     window.addEventListener("resize", () => {
       if (pop.style.display === "flex" && activeBtn) placePop(activeBtn);
     });
+
+    const plbBtn = document.getElementById("copd-plb-btn");
+    const plbPop = document.getElementById("copd-pop-plb");
+    const plbClose = document.getElementById("copd-plb-close");
+    if (plbBtn && plbPop) {
+      function placePlb() {
+        plbPop.style.display = "flex";
+        plbPop.style.visibility = "hidden";
+        plbPop.classList.remove("above");
+        const r = plbBtn.getBoundingClientRect();
+        const pw = Math.min(330, window.innerWidth - 24);
+        plbPop.style.width = pw + "px";
+        const ph = plbPop.offsetHeight || 130;
+        let left = r.left + r.width / 2 - pw / 2;
+        left = Math.max(12, Math.min(left, window.innerWidth - pw - 12));
+        let top = r.bottom + 10;
+        if (top + ph > window.innerHeight - 16 && r.top - ph - 10 > 12) {
+          top = r.top - ph - 10;
+          plbPop.classList.add("above");
+        } else if (top + ph > window.innerHeight - 16) {
+          top = Math.max(12, window.innerHeight - ph - 16);
+        }
+        const tailX = Math.max(16, Math.min(pw - 16, r.left + r.width / 2 - left));
+        plbPop.style.setProperty("--tail-x", tailX + "px");
+        plbPop.style.left = left + "px";
+        plbPop.style.top = top + "px";
+        plbPop.style.visibility = "visible";
+      }
+      plbBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        pop.style.display = "none";
+        activeBtn = null;
+        if (plbPop.style.display === "flex") {
+          plbPop.style.display = "none";
+          return;
+        }
+        placePlb();
+      });
+      plbClose?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        plbPop.style.display = "none";
+      });
+      document.addEventListener("click", (e) => {
+        if (plbPop.style.display === "flex" && !plbPop.contains(e.target) && !plbBtn.contains(e.target)) {
+          plbPop.style.display = "none";
+        }
+      });
+      window.addEventListener("scroll", () => {
+        if (plbPop.style.display === "flex") placePlb();
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        if (plbPop.style.display === "flex") placePlb();
+      });
+    }
   })();
 
 </script>
