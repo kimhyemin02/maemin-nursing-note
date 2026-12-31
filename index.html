@@ -152,18 +152,18 @@
     color: #D1FAE5;
   }
 
-  /* Level 4 category hierarchy (연한 노란색): e.g. 협심증 / 심근경색증 */
-  #ihd-subcat-bar {
+  /* Level 4 category hierarchy (연한 노란색): e.g. 협심증 / 심근경색증, 하부호흡기질환 */
+  #ihd-subcat-bar, #resp-lower-bar {
     background: rgba(250, 204, 21, 0.05) !important;
     border: 1px solid rgba(253, 224, 71, 0.24) !important;
     padding: 6px 8px !important;
     border-radius: 12px !important;
   }
-  #ihd-subcat-bar .subcat-btn {
+  #ihd-subcat-bar .subcat-btn, #resp-lower-bar .subcat-btn {
     border-color: rgba(253, 224, 71, 0.16);
     color: #CBD5E1;
   }
-  #ihd-subcat-bar .subcat-btn.active {
+  #ihd-subcat-bar .subcat-btn.active, #resp-lower-bar .subcat-btn.active {
     background: rgba(253, 224, 71, 0.18);
     border-color: rgba(254, 240, 138, 0.72);
     color: #FEF9C3;
@@ -175,7 +175,7 @@
     padding-left: 8px;
     border-left: 2.5px solid rgba(52, 211, 153, 0.45);
   }
-  #ihd-subcat-bar {
+  #ihd-subcat-bar, #resp-lower-bar {
     border-left: 2.5px solid rgba(253, 224, 71, 0.6) !important;
   }
 
@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:40</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:42</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4749,46 +4749,28 @@
       </div>
     </div>
     <div id="resp-panel-lower" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-asthma" aria-expanded="false"><span>1. 천식 (Asthma)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-asthma" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div class="subcat-bar" id="resp-lower-bar" style="flex-wrap:wrap;gap:6px;" aria-label="하부호흡기질환 세부 주제">
+        <button type="button" class="subcat-btn active" data-rlow="asthma" style="font-size:12px;padding:6px 12px;">천식</button>
+        <button type="button" class="subcat-btn" data-rlow="copd" style="font-size:12px;padding:6px 12px;">COPD</button>
+        <button type="button" class="subcat-btn" data-rlow="pneumonia" style="font-size:12px;padding:6px 12px;">폐렴</button>
+        <button type="button" class="subcat-btn" data-rlow="tb" style="font-size:12px;padding:6px 12px;">폐결핵</button>
+        <button type="button" class="subcat-btn" data-rlow="effusion" style="font-size:12px;padding:6px 12px;">흉막삼출</button>
+        <button type="button" class="subcat-btn" data-rlow="pneumo" style="font-size:12px;padding:6px 12px;">기흉</button>
+        <button type="button" class="subcat-btn" data-rlow="hemo" style="font-size:12px;padding:6px 12px;">혈흉</button>
+        <button type="button" class="subcat-btn" data-rlow="pe" style="font-size:12px;padding:6px 12px;">폐색전증</button>
+        <button type="button" class="subcat-btn" data-rlow="ards" style="font-size:12px;padding:6px 12px;">ARDS</button>
+        <button type="button" class="subcat-btn" data-rlow="cancer" style="font-size:12px;padding:6px 12px;">폐암</button>
       </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-copd" aria-expanded="false"><span>2. 만성폐쇄성폐질환 (COPD)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-copd" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-pneumonia" aria-expanded="false"><span>3. 폐렴 (Pneumonia)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-pneumonia" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-tb" aria-expanded="false"><span>4. 폐결핵 (Pulmonary TB)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-tb" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-effusion" aria-expanded="false"><span>5. 흉막삼출 (Pleural effusion)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-effusion" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-pneumo" aria-expanded="false"><span>6. 기흉 (Pneumothorax)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-pneumo" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-hemo" aria-expanded="false"><span>7. 혈흉 (Hemothorax)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-hemo" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-pe" aria-expanded="false"><span>8. 폐색전증 (PE)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-pe" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-ards" aria-expanded="false"><span>9. 급성호흡곤란증후군 (ARDS)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-ards" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
-      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="meds-acc-btn" data-meds-target="resp-lower-cancer" aria-expanded="false"><span>10. 폐암 (Lung cancer)</span><span class="meds-acc-arrow">▾</span></button>
-        <div id="resp-lower-cancer" class="meds-acc-body" style="display:none;"><div class="elyte-card" style="padding:13px;font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      </div>
+      <div id="resp-low-asthma" class="elyte-card" style="display:flex;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">천식 (Asthma)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-copd" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">만성폐쇄성폐질환 (COPD)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-pneumonia" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐렴 (Pneumonia)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-tb" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐결핵 (Pulmonary TB)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-effusion" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">흉막삼출 (Pleural effusion)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">기흉 (Pneumothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-hemo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">혈흉 (Hemothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-pe" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐색전증 (PE)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-ards" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">급성호흡곤란증후군 (ARDS)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-cancer" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐암 (Lung cancer)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
     </div>
     <div id="resp-panel-dx" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
       <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
@@ -8199,6 +8181,22 @@
         const k = btn.getAttribute("data-respsub");
         Object.keys(respPanels).forEach(key => {
           if (respPanels[key]) respPanels[key].style.display = key === k ? "flex" : "none";
+        });
+      });
+    });
+  }
+  const respLowerBar = document.getElementById("resp-lower-bar");
+  if (respLowerBar) {
+    const rLowBtns = respLowerBar.querySelectorAll(".subcat-btn");
+    const rLowKeys = ["asthma","copd","pneumonia","tb","effusion","pneumo","hemo","pe","ards","cancer"];
+    rLowBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        rLowBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const k = btn.getAttribute("data-rlow");
+        rLowKeys.forEach(key => {
+          const el = document.getElementById("resp-low-" + key);
+          if (el) el.style.display = key === k ? "flex" : "none";
         });
       });
     });
