@@ -2199,7 +2199,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:15</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 15:24</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3659,7 +3659,7 @@
       </div>
 
       <div class="elyte-card" style="gap:9px;padding:14px 13px;border-color:rgba(52,211,153,0.42);background:rgba(16,185,129,0.06);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(52,211,153,0.22);">
+        <div style="display:flex;align-items:center;justify-content:flex-start;gap:7px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(52,211,153,0.22);">
           <strong style="font-size:14px;color:#6EE7B7;">① 비약물요법 (생활습관 교정)</strong>
           <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 7px;">이게 먼저!</span>
         </div>
@@ -3676,7 +3676,7 @@
         </div>
         <div style="font-size:12.4px;color:#E2E8F0;line-height:1.65;">
           · 연령, 동반질환, 혈압 정도, 비용 등을 고려해 선택<br>
-          · 복용약물 : <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button>, 칼슘길항제, ACE 억제제, 베타차단제, 혈관확장제 등<br>
+          · 복용약물 : <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button>, 칼슘길항제, <button type="button" class="inline-drug" data-medjump="adult-meds-htn" data-medcard="med-card-acei">ACE 억제제</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn" data-medcard="med-card-arb">ARB</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-antiarrhythmic">베타차단제</button>, 혈관확장제 등<br>
           · <strong>복용 시 주의사항</strong><br>
           <span style="display:inline-block;padding-left:8px;">㉠ 꾸준한 복용 : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">임의 중단 시 반동성 고혈압 발생!</span></span><br>
           <span style="display:inline-block;padding-left:8px;">㉡ 복용 직후 체위성 저혈압 · 현기증 주의</span>
@@ -4226,6 +4226,66 @@
             • <strong>대리 누름 금지</strong>: 반드시 <strong>환자 본인만</strong> 버튼 누르도록 교육 (보호자/간호사 대리 누름 시 과진정 · 호흡억제 위험)<br>
             • <strong>이상증세 시 우선 중재</strong>: <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:3px;">PCA 주입량 확인!</span><br>
             • <strong>사정</strong>: 통증 점수 + <strong>호흡수(RR) · SpO₂ · 의식수준</strong> 정기 확인 · 잠금시간(Lockout interval) 작동 확인
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-htn-btn" class="meds-acc-btn" data-meds-target="adult-meds-htn" aria-expanded="false">
+        <span>항고혈압제 (ACEI · ARB) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">RAAS 억제 · 혈관 이완</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+
+      <div id="adult-meds-htn" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 2px;">
+          <span style="font-size:11.5px;color:#94A3B8;">신장 → 혈압 조절 경로를 한눈에 보려면?</span>
+          <button type="button" id="meds-raas-btn" class="elyte-sign-badge compact" aria-expanded="false">RAAS 기전</button>
+        </div>
+        <div id="meds-pop-raas" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:6px;word-break:keep-all;border-color:rgba(167,139,250,0.65);background:linear-gradient(180deg,#1E1B4B,#172554);">
+          <div class="ecg-speech-head" style="margin-bottom:1px;">
+            <strong style="color:#DDD6FE;font-size:13px;">RAAS (레닌-안지오텐신-알도스테론계)</strong>
+            <button type="button" id="meds-raas-close" class="ecg-speech-close" aria-label="닫기">×</button>
+          </div>
+          <div style="font-size:12px;line-height:1.62;color:#E2E8F0;">
+            1. 신장 혈류 ↓ → <strong>레닌(Renin)</strong> 분비<br>
+            2. 안지오텐시노겐 → <strong>안지오텐신 I</strong><br>
+            3. <strong style="color:#FDE68A;">ACE (전환효소)</strong> → <strong>안지오텐신 II</strong> <span style="font-size:11px;color:#94A3B8;">(← ACEI 차단!)</span><br>
+            4. 수용체 결합 <span style="font-size:11px;color:#94A3B8;">(← ARB 차단!)</span> → <strong>강력한 혈관수축 + 알도스테론 분비</strong><br>
+            5. 알도스테론 → <strong>Na⁺ · 물 재흡수 ↑, K⁺ 배출 ↑ → 혈압 ↑!</strong>
+          </div>
+          <div style="font-size:11.2px;color:#CBD5E1;padding-top:4px;border-top:1px dashed rgba(196,181,253,0.28);">
+            ※ 그래서 ACEI·ARB는 혈관 이완 + 알도스테론 ↓ → <strong style="color:#FDA4AF;">고칼륨혈증 주의!</strong>
+          </div>
+        </div>
+
+        <div id="med-card-acei" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FDE68A;">1. ACEI (안지오텐신 전환효소 억제제)</strong>
+            <span style="font-size:11px;font-weight:700;color:#7DD3FC;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:2px 8px;">-pril</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            캡토프릴 (Captopril) / 에날라프릴 (Enalapril) / 리시노프릴 (Lisinopril)
+          </div>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>기전</strong> : 안지오텐신 I → II 전환 차단 (혈관 이완 · 알도스테론 ↓)<br>
+            · <strong>부작용</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">마른기침 (브래디키닌 축적!)</span>, 고칼륨혈증, 혈관부종, 저혈압<br>
+            · <strong>주의</strong> : 임신부 금기 · 기침 심하면 <strong>ARB로 교체</strong>!
+          </div>
+        </div>
+
+        <div id="med-card-arb" class="elyte-card" style="gap:9px;transition:box-shadow 0.35s ease,border-color 0.35s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:14.5px;color:#FDE68A;">2. ARB (안지오텐신 II 수용체 차단제)</strong>
+            <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">-sartan</span>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#E2E8F0;line-height:1.5;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.18);border-radius:9px;padding:7px 10px;">
+            로사르탄 (Losartan) / 발사르탄 (Valsartan) / 칸데사르탄 (Candesartan)
+          </div>
+          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
+            · <strong>기전</strong> : 안지오텐신 II 수용체 직접 차단 (혈관 이완 · 알도스테론 ↓)<br>
+            · <strong>장점</strong> : <span style="color:#6EE7B7;font-weight:900;text-decoration:underline;text-underline-offset:2px;">마른기침 거의 없음!</span> (ACEI 부작용 대체약)<br>
+            · <strong>주의</strong> : 고칼륨혈증 · 저혈압 · 임신부 금기 (ACEI와 동일)
           </div>
         </div>
       </div>
@@ -6847,6 +6907,11 @@
   const labsProteinClose = document.getElementById("labs-protein-close");
   bindFloat(labsProteinBtn, labsProteinPop);
   if (labsProteinClose) labsProteinClose.addEventListener("click", () => closeFloatingPop());
+  const medsRaasBtn = document.getElementById("meds-raas-btn");
+  const medsRaasPop = document.getElementById("meds-pop-raas");
+  const medsRaasClose = document.getElementById("meds-raas-close");
+  bindFloat(medsRaasBtn, medsRaasPop);
+  if (medsRaasClose) medsRaasClose.addEventListener("click", () => closeFloatingPop());
 
   // Vessel sub-category tabs
   document.querySelectorAll("#vessel-subcat-bar .subcat-btn").forEach(btn => {
