@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:22</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:25</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5480,41 +5480,58 @@
         <span class="meds-acc-chev" style="color:#FDE68A;">▾</span>
       </button>
       <div id="adult-meds-antidote" class="meds-group-box" style="display:none;flex-direction:column;gap:8px;word-break:keep-all;">
-        <div class="elyte-card" style="gap:8px;padding:12px 13px;">
-          <div class="tamp-rows">
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">헤파린</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">프로타민 설페이트</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">와파린</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">비타민 K</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">혈전용해제</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">아미노카프로산</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">마약성 진통제</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">날록손 (Naloxone)</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">아세트아미노펜</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">NAC (아세틸시스테인)</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">벤조디아제핀</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">플루마제닐</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">디곡신 (Digoxin)</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">Digibind (디곡신 면역 Fab)</strong></div>
-            </div>
-            <div class="tamp-row">
-              <span class="tamp-label" style="color:#FDA4AF;min-width:112px;">황산마그네슘</span>
-              <div class="tamp-body"><strong style="color:#FEF08A;">글루콘산칼슘</strong></div>
-            </div>
-          </div>
+        <div class="elyte-card" style="padding:10px 8px;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.45;table-layout:fixed;">
+            <thead>
+              <tr style="border-bottom:1.5px solid rgba(251,191,36,0.45);color:#FEF08A;">
+                <th style="text-align:left;padding:7px 6px;font-weight:900;width:30%;">약물명</th>
+                <th style="text-align:left;padding:7px 6px;font-weight:900;width:34%;">독성</th>
+                <th style="text-align:left;padding:7px 6px;font-weight:900;width:36%;">해독제</th>
+              </tr>
+            </thead>
+            <tbody style="color:#E2E8F0;">
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">헤파린</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">출혈 (aPTT 연장)</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">프로타민 설페이트</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">와파린</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">출혈 (PT/INR 연장)</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">비타민 K</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">혈전용해제</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">심한 출혈</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">아미노카프로산</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">마약성 진통제</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">호흡억제 · 의식저하</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">날록손 (Naloxone)</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">아세트아미노펜</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">간독성</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">NAC (아세틸시스테인)</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">벤조디아제핀</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">과진정 · 호흡억제</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">플루마제닐</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(148,163,184,0.18);">
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">디곡신</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">오심·황시·서맥·부정맥</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">Digibind</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 6px;font-weight:800;color:#FDA4AF;vertical-align:top;">황산마그네슘</td>
+                <td style="padding:8px 6px;color:#CBD5E1;vertical-align:top;">심부건반사↓ · 호흡억제</td>
+                <td style="padding:8px 6px;font-weight:800;color:#6EE7B7;vertical-align:top;">글루콘산칼슘</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
