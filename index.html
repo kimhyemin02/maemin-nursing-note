@@ -2071,6 +2071,65 @@
     border-bottom: 1.5px solid rgba(148, 163, 184, 0.34);
     margin-bottom: 2px;
   }
+  /* Inviting 3D clickable badge for Trousseau & Chvostek signs */
+  .elyte-sign-badge {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0 3px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(196, 181, 253, 0.72);
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.42), rgba(99, 102, 241, 0.32));
+    color: #F5F3FF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(67, 56, 202, 0.85), 0 6px 14px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .elyte-sign-badge:hover { filter: brightness(1.1); }
+  .elyte-sign-badge:active,
+  .elyte-sign-badge[aria-expanded="true"] {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(67, 56, 202, 0.85), 0 2px 8px rgba(99, 102, 241, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .elyte-sign-badge .sign-cue {
+    font-size: 9.5px;
+    opacity: 0.85;
+  }
+  /* Mobile-friendly row layout for Cardiac Tamponade */
+  .tamp-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .tamp-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    font-size: 12.8px;
+    color: #E2E8F0;
+    line-height: 1.62;
+  }
+  .tamp-label {
+    font-weight: 800;
+    color: #FDA4AF;
+    font-size: 12px;
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+  .tamp-body {
+    min-width: 0;
+  }
   #ihd-subcat-bar {
     margin-top: -6px !important;
     margin-bottom: 2px !important;
@@ -2106,7 +2165,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:32</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:36</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3014,9 +3073,26 @@
               <button type="button" class="elyte-ekg-btn" aria-label="저칼슘혈증 EKG 보기">EKG</button>
               <div class="elyte-text">
                 <b>↓ 저칼슘혈증</b>
-                갑상선절제술·급성 췌장염(비누화)<br>
-                <strong>트루소 · 크보스텍 징후</strong> (+)<br>
+                갑상선절제술 · 급성 췌장염(비누화)<br>
+                <button type="button" id="elyte-tetany-btn" class="elyte-sign-badge" aria-expanded="false">트루소 · 크보스테크 징후 (+)<span class="sign-cue">?</span></button><br>
                 강직(테타니) · QT 간격 연장
+              </div>
+              <div id="elyte-pop-tetany" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:7px;word-break:keep-all;border-color:rgba(167,139,250,0.65);background:linear-gradient(180deg,#1E1B4B,#172554);">
+                <div class="ecg-speech-head" style="margin-bottom:1px;">
+                  <strong style="color:#DDD6FE;font-size:13px;">저칼슘혈증 대표 징후</strong>
+                  <button type="button" id="elyte-tetany-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <div style="font-size:12.2px;line-height:1.58;color:#E2E8F0;">
+                  · <strong style="color:#C4B5FD;">트루소 징후 (Trousseau)</strong><br>
+                  위팔에 <strong style="color:#FDE68A;">혈압계 커프</strong>를 수축기혈압 이상으로 감아 <strong>3분 유지</strong> → 손목 굽힘 · 손가락 모음(<strong style="color:#FDE68A;">산파손</strong>, 수근경련)
+                </div>
+                <div style="font-size:12.2px;line-height:1.58;color:#E2E8F0;">
+                  · <strong style="color:#C4B5FD;">크보스테크 징후 (Chvostek)</strong><br>
+                  <strong style="color:#FDE68A;">귀 앞 볼(안면신경 부위)</strong>을 톡톡 두드림 → 같은 쪽 <strong>입꼬리 · 얼굴 근육 경련</strong>
+                </div>
+                <div style="font-size:11.2px;color:#CBD5E1;line-height:1.45;padding-top:4px;border-top:1px dashed rgba(196,181,253,0.28);">
+                  ※ 저칼슘혈증으로 신경·근육 흥분성 ↑ 때문에 발생! (<strong>혈압계=트루소 / 볼 톡톡=크보스테크</strong>)
+                </div>
               </div>
               <div class="elyte-ekg-view">
                 <div class="elyte-ekg-title">↓ 저칼슘혈증 EKG</div>
@@ -3235,24 +3311,40 @@
   </section>
 
   <section id="view-tamponade" style="display:none;flex-direction:column;gap:10px;" aria-label="심낭압전">
-    <div class="elyte-card" style="gap:9px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong style="font-size:15px;color:#FDA4AF;">심낭압전</strong>
-        <span style="font-size:11.5px;font-weight:700;color:#CBD5E1;">(심장압전, 심장눌림증)</span>
+    <div class="elyte-card" style="gap:11px;padding:15px 14px;">
+      <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.2);">
+        <strong style="font-size:15.5px;color:#FDA4AF;letter-spacing:-0.01em;">심낭압전</strong>
+        <span style="font-size:11.5px;font-weight:700;color:#CBD5E1;">(심장압전 · 심장눌림증)</span>
       </div>
-      <div style="font-size:12.5px;color:#E2E8F0;line-height:1.7;">
-        • <strong>정의</strong> : 심낭강 내에 혈액·액체가 고여 심장을 압박 → <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">심실 이완 장애 · 심박출량 급감</span>하는 응급 상태<br>
-        • <strong>원인</strong> : 폐암, 흉부외상 등<br>
-        • <strong>증상</strong> : 저혈압, CVP 상승, 경정맥 팽창, <button type="button" id="tamp-paradox-btn" class="tap-badge amber" style="font-size:11.5px;padding:2px 8px;vertical-align:middle;" aria-expanded="false">기이맥</button> <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 6px;vertical-align:middle;">26 국시 나옴!</span>, 빈맥, 호흡곤란, 청색증 등<br>
-        • <strong>중재</strong> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">심낭천자</span>, 개흉술
+      <div class="tamp-rows">
+        <div class="tamp-row">
+          <span class="tamp-label">정의</span>
+          <div class="tamp-body">심낭강 내에 혈액·액체가 고여 심장을 압박 → <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:3px;">심실 이완 장애 · 심박출량 급감</span>하는 응급 상태</div>
+        </div>
+        <div class="tamp-row">
+          <span class="tamp-label">원인</span>
+          <div class="tamp-body">폐암, 흉부외상 등</div>
+        </div>
+        <div class="tamp-row">
+          <span class="tamp-label">증상</span>
+          <div class="tamp-body">
+            저혈압, CVP 상승, 경정맥 팽창,<br>
+            <button type="button" id="tamp-paradox-btn" class="tap-badge amber" style="font-size:11.5px;padding:2px 8px;margin:2px 0;vertical-align:middle;" aria-expanded="false">기이맥</button> <span style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.42);border-radius:999px;padding:1px 6px;vertical-align:middle;white-space:nowrap;">26 국시 나옴!</span>,<br>
+            빈맥, 호흡곤란, 청색증 등
+          </div>
+        </div>
+        <div class="tamp-row">
+          <span class="tamp-label">중재</span>
+          <div class="tamp-body"><span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:3px;">심낭천자</span>, 개흉술</div>
+        </div>
       </div>
-      <div id="tamp-pop-paradox" class="ecg-speech-bubble amber floating-pop" style="display:none;flex-direction:column;gap:6px;">
+      <div id="tamp-pop-paradox" class="ecg-speech-bubble amber floating-pop" style="display:none;flex-direction:column;gap:6px;word-break:keep-all;">
         <div class="ecg-speech-head" style="margin-bottom:2px;">
           <strong style="color:#FDE68A;font-size:13px;">기이맥 (Pulsus paradoxus)</strong>
           <button type="button" id="tamp-paradox-close" class="ecg-speech-close" aria-label="닫기">×</button>
         </div>
         <div>· <strong>뜻</strong> : <strong>흡기(숨 들이마실 때)</strong>에 수축기혈압(SBP)이 <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">10 mmHg 이상</span> 뚝 떨어지는 현상</div>
-        <div>· <strong>기전</strong> : 흡기 시 흉강 음압 → 우심실 혈류 ↑ → 심실중격이 왼쪽으로 밀림 → <strong>심낭압전</strong>에선 바깥에서 심장이 꽉 눌려 있어 좌심실이 더 못 채워짐 → 심박출량·혈압 급감!</div>
+        <div>· <strong>기전</strong> : 흡기 시 흉강 음압 → 우심실 혈류 ↑ → 심실중격이 왼쪽으로 밀림 → <strong>심낭압전</strong>에선 바깥에서 심장이 꽉 눌려 있어 좌심실이 더 못 채워짐 → 심박출량 · 혈압 급감!</div>
         <div style="font-size:11.5px;color:#CBD5E1;">※ 심하면 숨 들이마실 때 요골맥박이 거의 안 만져져!</div>
       </div>
     </div>
@@ -6237,6 +6329,11 @@
   const tampParadoxClose = document.getElementById("tamp-paradox-close");
   bindFloat(tampParadoxBtn, tampParadoxPop);
   if (tampParadoxClose) tampParadoxClose.addEventListener("click", () => closeFloatingPop());
+  const elyteTetanyBtn = document.getElementById("elyte-tetany-btn");
+  const elyteTetanyPop = document.getElementById("elyte-pop-tetany");
+  const elyteTetanyClose = document.getElementById("elyte-tetany-close");
+  bindFloat(elyteTetanyBtn, elyteTetanyPop);
+  if (elyteTetanyClose) elyteTetanyClose.addEventListener("click", () => closeFloatingPop());
 
   // --- Electrolyte EKG card flip toggle ---
   document.addEventListener("click", (e) => {
