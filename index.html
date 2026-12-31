@@ -2269,7 +2269,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:02</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:06</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3953,7 +3953,7 @@
                 <span class="tamp-label" style="color:#6EE7B7;">증상</span>
                 <div class="tamp-body">
                   간헐적 파행증(발·종아리), 휴식 중 통증, 추위 노출 시 <strong>레이노현상</strong>, 밤에 악화, 궤양, 감각이상, 사지 청색증, 다리 경련, 말단→상부로 진행<br>
-                  <span style="font-size:11.8px;color:#CBD5E1;">· <strong>레이노현상</strong> : 소동맥 갑작스런 경련(추위·스트레스·카페인·흡연 시 악화) → 치료 : <strong>혈관이완제</strong></span>
+                  <span style="font-size:11.8px;color:#FDE68A;">· <strong style="text-decoration:underline;text-underline-offset:2px;">레이노현상</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">소동맥 갑작스런 경련(추위·스트레스·카페인·흡연 시 악화)</span> → 치료 : <button type="button" class="inline-drug" data-medjump="adult-meds-vasodilator">혈관이완제</button></span>
                 </div>
               </div>
               <div class="tamp-row">
@@ -3970,13 +3970,149 @@
         </div>
       </div>
     </div>
-    <div id="vessel-panel-vein" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">정맥질환</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div id="vessel-panel-vein" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="vein-acc-dvt" aria-expanded="false">
+          <span>심부정맥혈전증 (DVT) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">Homan's sign · 마사지 금지</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="vein-acc-dvt" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">심부정맥에 혈전이 형성된 상태</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">
+                  · <strong>정맥혈 정체</strong> : 부동, 수술, 비만, 임신, 사지마비 등<br>
+                  · <strong>정맥벽 손상</strong> : 정맥 내 주사, 골절·탈골, 폐쇄성 혈전혈관염 등<br>
+                  · <strong>과응고력</strong> : 경구용 피임약, 혈소판 증가증, 탈수 등
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">침범된 하지에 부종, 종창, 열감, 표재성 정맥 돌출, 압통 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">Homan's sign (+)</span> : 누워서 다리를 들고 발을 <strong>배굴</strong>할 때 종아리 통증이 있으면 양성 → DVT 의심<br>
+                  · 도플러 초음파 검사 (혈관 폐쇄 확인)
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · 탄력스타킹 착용, 하지 정맥주사 피함, 조기이상, 침상 내 배굴운동, 간헐적 공기압축기 사용<br>
+                  · 온습포 적용, 꼭 끼는 옷 금지, <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">하지를 심장보다 높게!</span><br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">혈전 시 마사지 금함!</span> (색전 초래 → 예: <strong>폐색전증</strong>) · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">침상안정</span><br>
+                  · <strong>항응고요법</strong> : <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">heparin</button>(aPTT · 프로타민) / <span style="color:#FDE68A;font-weight:800;">저분자량 heparin (LMWH)</span>(에녹사파린·달테파린, 피하주사) / <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">warfarin</button>(PT · 비타민 K) / DOAC(다비가트란 · 리바록사반 · 아픽사반 · 에독사반)<br>
+                  · <button type="button" class="inline-drug" data-medjump="adult-meds-thrombo">혈전용해제</button>(streptokinase, urokinase, t-PA) · 외과적: 혈전제거술
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="vein-acc-varicose" aria-expanded="false">
+          <span>정맥류 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">판막 손상 · 트렌델렌버그(+)</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="vein-acc-varicose" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">확장되고 늘어난 정맥 (대개 <strong>정맥판막 손상</strong> 동반)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+                <div class="tamp-body">유전, 임신 중 호르몬, 판막 손상, 외상, 비만, DVT, 오래 서 있거나 앉아 있는 경우 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body">도플러 초음파 검사, <strong>트렌델렌버그 검사(+)</strong></div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">구불거리는 혈관, 변색, 부종, 통증, 염증 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · 다리 올리거나 자주 걷기, 탄력스타킹 착용 → 혈액순환 증진<br>
+                  · 수술요법 : 약물경화요법, 정맥류 레이저 치료, 정맥류 절제술<br>
+                  · 수술 후 합병증 주의 : 출혈, 감염, DVT, 신경손상 등
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="vein-acc-cvi" aria-expanded="false">
+          <span>만성정맥부전증 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">발목 내측 색소침착 · 궤양</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="vein-acc-cvi" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">정맥혈이 정체되어 만성정맥고혈압 상태를 보임</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">하지부종, 주로 <strong>발목 내측</strong>의 색소침착 및 피부궤양 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">피부궤양 발생 시 드레싱 적용, 다리 상승, 탄력스타킹 착용 등</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div id="vessel-panel-lymph" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">림프부종</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+
+    <div id="vessel-panel-lymph" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:9px;padding:14px 13px;">
+        <div style="padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+          <strong style="font-size:15px;color:#6EE7B7;">림프부종</strong>
+        </div>
+        <div class="tamp-rows">
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+            <div class="tamp-body">림프액 흐름 폐쇄 → 림프액이 비정상적으로 축적되어 림프결절 종창 발생</div>
+          </div>
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">원인</span>
+            <div class="tamp-body">림프계의 외상, 종양, 림프관염 등</div>
+          </div>
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+            <div class="tamp-body">
+              서서히 진행함<br>
+              · <strong>초기</strong> 하지부종 → <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">거상하면 부종 완화</span><br>
+              · <strong>후기</strong> 하지부종 → <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">섬유화되어 거상해도 완화되지 않음</span>
+            </div>
+          </div>
+          <div class="tamp-row">
+            <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+            <div class="tamp-body">
+              · 대증요법 (특별한 치료방법 없음)<br>
+              · <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button> 투여, 저염식이, 하지거상 → 부종 감소<br>
+              · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">림프마사지 (림프가 흐르는 방향으로 가볍게)</span>, 공기압박기구, 탄력스타킹 적용<br>
+              · 항생제 투여, 비만조절, 정서적 지지 등
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
