@@ -2165,7 +2165,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:49</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:52</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3077,7 +3077,7 @@
                 <b>↓ 저칼슘혈증</b>
                 갑상선절제술 · 급성 췌장염(비누화)<br>
                 <button type="button" id="elyte-tetany-btn" class="elyte-sign-badge" aria-expanded="false">트루소 · 크보스테크 징후 (+)</button><br>
-                강직(테타니) · QT 간격 연장
+                <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">강직(테타니)</span> · QT 간격 연장
               </div>
               <div id="elyte-pop-tetany" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:7px;word-break:keep-all;border-color:rgba(167,139,250,0.65);background:linear-gradient(180deg,#1E1B4B,#172554);">
                 <div class="ecg-speech-head" style="margin-bottom:1px;">
@@ -3683,7 +3683,7 @@
         </div>
       </div>
 
-      <div class="elyte-card" style="gap:9px;">
+      <div id="med-card-acetazolamide" class="elyte-card" style="gap:9px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong style="font-size:14.5px;color:var(--ink);">5. 탄산탈수효소 억제제</strong>
           <span style="font-size:11px;font-weight:700;color:#6EE7B7;background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.35);border-radius:999px;padding:2px 8px;">근위세뇨관</span>
@@ -6400,18 +6400,23 @@
       jumpReturnState = null;
       if (!st) return;
       const heartTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="heart"]');
-      if (heartTab) heartTab.click();
-      if (st.subcat) {
-        const subBtn = document.querySelector(`#heart-subcat-bar .subcat-btn[data-subcat="${st.subcat}"]`);
-        if (subBtn) subBtn.click();
-      }
-      if (st.ihdSub) {
-        const ihdBtn = document.querySelector(`#ihd-subcat-bar .subcat-btn[data-ihd="${st.ihdSub}"]`);
-        if (ihdBtn) ihdBtn.click();
-      }
-      if (st.rhythm) {
-        const rBtn = document.querySelector(`#view-arrhythmia [data-rhythm="${st.rhythm}"]`);
-        if (rBtn) rBtn.click();
+      if (st.adultCat === "abe") {
+        const abeTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-adult-cat="abe"]');
+        if (abeTab) abeTab.click();
+      } else {
+        if (heartTab) heartTab.click();
+        if (st.subcat) {
+          const subBtn = document.querySelector(`#heart-subcat-bar .subcat-btn[data-subcat="${st.subcat}"]`);
+          if (subBtn) subBtn.click();
+        }
+        if (st.ihdSub) {
+          const ihdBtn = document.querySelector(`#ihd-subcat-bar .subcat-btn[data-ihd="${st.ihdSub}"]`);
+          if (ihdBtn) ihdBtn.click();
+        }
+        if (st.rhythm) {
+          const rBtn = document.querySelector(`#view-arrhythmia [data-rhythm="${st.rhythm}"]`);
+          if (rBtn) rBtn.click();
+        }
       }
       setTimeout(() => {
         window.scrollTo({ top: st.scrollY || 0, behavior: "smooth" });
@@ -6437,25 +6442,31 @@
       pacemaker: "인공심장박동조율기",
       ecgquiz: "부정맥 문제"
     };
+    const activeAdultCat = document.querySelector("#subject-adult > .cat-bar .cat-btn.active");
+    const adultCatKey = activeAdultCat ? activeAdultCat.getAttribute("data-adult-cat") : "heart";
     const activeIhd = document.querySelector("#ihd-subcat-bar .subcat-btn.active");
     const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
     const ihdKey = (subKey === "ihd" && activeIhd) ? activeIhd.getAttribute("data-ihd") : null;
     const rKey = (subKey === "arrhythmia" && activeRhythm) ? activeRhythm.getAttribute("data-rhythm") : null;
     jumpReturnState = {
+      adultCat: adultCatKey,
       subcat: subKey,
       ihdSub: ihdKey,
       rhythm: rKey,
       scrollY: window.scrollY || window.pageYOffset || 0
     };
     if (jumpBackBtn && jumpBackBar) {
-      const originLabel = subKey === "ihd"
-        ? (ihdKey === "mi" ? "심근경색증" : "협심증")
-        : subKey === "valve"
-          ? "판막성 심질환"
-          : subKey === "tamponade"
-            ? "심낭압전"
-            : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
-      jumpBackBtn.textContent = `← ${originLabel}으로 돌아가기`;
+      const originLabel = adultCatKey === "abe"
+        ? "산·염기·전해질"
+        : subKey === "ihd"
+          ? (ihdKey === "mi" ? "심근경색증" : "협심증")
+          : subKey === "valve"
+            ? "판막성 심질환"
+            : subKey === "tamponade"
+              ? "심낭압전"
+              : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
+      const josa = adultCatKey === "abe" ? "로" : "으로";
+      jumpBackBtn.textContent = `← ${originLabel}${josa} 돌아가기`;
       jumpBackBar.classList.add("show");
     }
 
@@ -6564,7 +6575,7 @@
         ["대표 원인", "심한 구토, 비위관(L-tube) 흡인, 이뇨제"],
         ["호흡 보상", "얕고 느린 호흡 (CO₂ 보존)"],
         ["동반 전해질", "저칼륨혈증 (H⁺와 K⁺ 함께 손실)"],
-        ["우선 치료", "생리식염수 · K⁺ 보충 · 구토 조절"]
+        ["우선 치료", "생리식염수 · K⁺ 보충 · 구토 조절 · <button type='button' class='inline-drug' data-medjump='adult-meds-diuretics' data-medcard='med-card-acetazolamide'>아세타졸아마이드</button>"]
       ]
     }
   };
