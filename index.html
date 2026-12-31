@@ -2393,6 +2393,91 @@
   .feedback-status.show { display: block; }
   .feedback-status.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #A7F3D0; }
   .feedback-status.err { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.45); color: #FECDD3; }
+  .ny-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 18px;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+  }
+  .ny-overlay.show { display: flex; }
+  .ny-card {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1E293B 0%, #0F172A 65%, #1F172A 100%);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    color: #F8FAFC;
+    word-break: keep-all;
+    text-align: center;
+  }
+  .ny-body { padding: 24px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ny-kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #FDE68A;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 999px;
+    padding: 3px 11px;
+  }
+  .ny-title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.32; color: #FFFFFF; }
+  .ny-dday-box {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ny-dday-label { font-size: 12px; font-weight: 700; color: #FECDD3; }
+  .ny-dday-val { font-size: 30px; font-weight: 900; color: #FDE047; letter-spacing: -0.02em; line-height: 1.15; }
+  .ny-sub { margin: 2px 0 0; font-size: 12.6px; color: #CBD5E1; line-height: 1.55; }
+  .ny-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    background: rgba(2, 6, 23, 0.45);
+  }
+  .ny-hide-btn {
+    border: none;
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 6px 4px;
+  }
+  .ny-hide-btn:hover { color: #FFFFFF; text-decoration: underline; }
+  .ny-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 23, 42, 0.7);
+    color: #F8FAFC;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ny-close-btn:hover { background: rgba(51, 65, 85, 0.85); }
 </style>
 </head>
 <body>
@@ -2401,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:12</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:15</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5954,6 +6039,24 @@
 <div id="jump-back-bar" class="jump-back-bar" role="status" aria-live="polite">
   <button type="button" id="jump-back-btn" class="jump-back-btn">← 돌아가기</button>
   <button type="button" id="jump-back-close" class="jump-back-close" aria-label="닫기">×</button>
+</div>
+
+<div id="newyear-overlay" class="ny-overlay" role="dialog" aria-modal="true" aria-label="2027 새해 인사 및 국시 디데이">
+  <div class="ny-card">
+    <div class="ny-body">
+      <div class="ny-kicker">🎉 HAPPY NEW YEAR 2027</div>
+      <h2 class="ny-title">2027년 새해 복<br>많이 받으세요!</h2>
+      <div class="ny-dday-box">
+        <span class="ny-dday-label">제67회 간호사 국가시험</span>
+        <strong id="ny-dday-val" class="ny-dday-val">D-21</strong>
+      </div>
+      <p class="ny-sub">조금만 더 힘내자!<br>올해도 <strong>매민간호노트</strong>와 함께 합격 🤍</p>
+    </div>
+    <div class="ny-footer">
+      <button type="button" id="ny-hide-today-btn" class="ny-hide-btn">오늘 그만 보기</button>
+      <button type="button" id="ny-close-btn" class="ny-close-btn" aria-label="닫기">×</button>
+    </div>
+  </div>
 </div>
 
 <div id="feedback-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="의견 및 건의함">
@@ -9715,6 +9818,53 @@
       } finally {
         if (fbSubmit) { fbSubmit.disabled = false; fbSubmit.textContent = "의견 보내기"; }
       }
+    });
+  })();
+
+  // 2027 새해 인사 + 국시 D-day 팝업
+  (function () {
+    const nyOverlay = document.getElementById("newyear-overlay");
+    const nyDdayVal = document.getElementById("ny-dday-val");
+    const nyHideBtn = document.getElementById("ny-hide-today-btn");
+    const nyCloseBtn = document.getElementById("ny-close-btn");
+    if (!nyOverlay) return;
+
+    const getKstDateStr = () => {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      return `${m.year}-${m.month}-${m.day}`;
+    };
+
+    const todayStr = getKstDateStr();
+    const examMs = Date.UTC(2027, 0, 22);
+    const [y, mo, d] = todayStr.split("-").map(Number);
+    const todayMs = Date.UTC(y, mo - 1, d);
+    const diffDays = Math.round((examMs - todayMs) / 86400000);
+    if (nyDdayVal) {
+      if (diffDays > 0) nyDdayVal.textContent = `D-${diffDays}`;
+      else if (diffDays === 0) nyDdayVal.textContent = "D-Day";
+      else nyDdayVal.textContent = "고생 많으셨습니다!";
+    }
+
+    const STORAGE_KEY = "maemin-ny2027-hide-date";
+    let hiddenToday = false;
+    try { hiddenToday = localStorage.getItem(STORAGE_KEY) === todayStr; } catch (_) {}
+
+    if (!hiddenToday) {
+      nyOverlay.classList.add("show");
+    }
+
+    const closeNy = () => nyOverlay.classList.remove("show");
+    nyCloseBtn?.addEventListener("click", closeNy);
+    nyHideBtn?.addEventListener("click", () => {
+      try { localStorage.setItem(STORAGE_KEY, todayStr); } catch (_) {}
+      closeNy();
+    });
+    nyOverlay.addEventListener("click", (e) => { if (e.target === nyOverlay) closeNy(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nyOverlay.classList.contains("show")) closeNy();
     });
   })();
 
