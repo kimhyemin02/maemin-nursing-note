@@ -2327,6 +2327,72 @@
   .elyte-sign-badge.sky[aria-expanded="true"] {
     box-shadow: 0 1px 0 rgba(7, 89, 133, 0.88), 0 2px 8px rgba(14, 165, 233, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
+  .feedback-icon-btn {
+    border-color: rgba(251, 191, 36, 0.45);
+    background: rgba(245, 158, 11, 0.14);
+    color: #FDE68A;
+  }
+  .feedback-icon-btn:hover { background: rgba(245, 158, 11, 0.24); }
+  .feedback-cat-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .feedback-cat-btn {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.55);
+    color: #CBD5E1;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .feedback-cat-btn.active {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #FEF08A;
+  }
+  .feedback-field {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.65);
+    color: #F8FAFC;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    line-height: 1.5;
+    outline: none;
+  }
+  .feedback-field:focus { border-color: rgba(251, 191, 36, 0.65); }
+  .feedback-field::placeholder { color: #64748B; }
+  .feedback-submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: inherit;
+    color: #1E1B18;
+    background: linear-gradient(135deg, #FDE047, #F59E0B);
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(180, 83, 9, 0.7);
+    transition: transform .1s, opacity .15s;
+  }
+  .feedback-submit-btn:active { transform: translateY(2px); }
+  .feedback-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .feedback-status {
+    font-size: 12.6px;
+    line-height: 1.55;
+    padding: 9px 11px;
+    border-radius: 10px;
+    display: none;
+    word-break: keep-all;
+  }
+  .feedback-status.show { display: block; }
+  .feedback-status.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #A7F3D0; }
+  .feedback-status.err { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.45); color: #FECDD3; }
 </style>
 </head>
 <body>
@@ -2334,8 +2400,13 @@
   <header style="padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.28);margin-bottom:2px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:00</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 01:10</span>
+        <button type="button" id="feedback-btn" class="search-icon-btn feedback-icon-btn" aria-label="의견 보내기" title="의견 · 건의함">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5883,6 +5954,27 @@
 <div id="jump-back-bar" class="jump-back-bar" role="status" aria-live="polite">
   <button type="button" id="jump-back-btn" class="jump-back-btn">← 돌아가기</button>
   <button type="button" id="jump-back-close" class="jump-back-close" aria-label="닫기">×</button>
+</div>
+
+<div id="feedback-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="의견 및 건의함">
+  <div class="search-panel" style="gap:11px;padding:16px 15px 15px;word-break:keep-all;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <strong style="font-size:15.5px;color:#FEF08A;">💬 의견 · 건의함</strong>
+      <button type="button" id="feedback-close-btn" class="search-close-btn" aria-label="닫기">×</button>
+    </div>
+    <p style="margin:0;font-size:12.4px;color:#CBD5E1;line-height:1.55;">추가됐으면 하는 파트, 오타, 헷갈리는 부분 뭐든 편하게 적어 줘! (안 적으면 익명)</p>
+    <form id="feedback-form" style="display:flex;flex-direction:column;gap:9px;">
+      <div class="feedback-cat-row" role="group" aria-label="분류">
+        <button type="button" class="feedback-cat-btn active" data-fbcat="파트 추가">파트 추가</button>
+        <button type="button" class="feedback-cat-btn" data-fbcat="오타·수정">오타·수정</button>
+        <button type="button" class="feedback-cat-btn" data-fbcat="기타">기타</button>
+      </div>
+      <input type="text" id="feedback-name" class="feedback-field" name="name" placeholder="닉네임 (선택 · 안 적으면 익명)" maxlength="40" autocomplete="off">
+      <textarea id="feedback-msg" class="feedback-field" name="message" rows="4" placeholder="여기에 자유롭게 적어 줘!" required maxlength="1500" style="resize:vertical;min-height:92px;"></textarea>
+      <div id="feedback-status" class="feedback-status" role="status" aria-live="polite"></div>
+      <button type="submit" id="feedback-submit-btn" class="feedback-submit-btn">의견 보내기</button>
+    </form>
+  </div>
 </div>
 
 <div id="global-search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="노트 전체 검색">
@@ -9548,6 +9640,83 @@
     renderAnginaQuiz();
   });
   renderAnginaQuiz();
+
+  // 의견 · 건의함 (Formspree)
+  (function () {
+    const fbBtn = document.getElementById("feedback-btn");
+    const fbOverlay = document.getElementById("feedback-overlay");
+    const fbClose = document.getElementById("feedback-close-btn");
+    const fbForm = document.getElementById("feedback-form");
+    const fbName = document.getElementById("feedback-name");
+    const fbMsg = document.getElementById("feedback-msg");
+    const fbStatus = document.getElementById("feedback-status");
+    const fbSubmit = document.getElementById("feedback-submit-btn");
+    const fbCatBtns = Array.from(document.querySelectorAll(".feedback-cat-btn"));
+    let fbCat = "파트 추가";
+
+    const openFb = () => {
+      if (!fbOverlay) return;
+      fbOverlay.classList.add("open");
+      if (fbStatus) { fbStatus.className = "feedback-status"; fbStatus.innerHTML = ""; }
+      setTimeout(() => fbMsg?.focus(), 60);
+    };
+    const closeFb = () => fbOverlay?.classList.remove("open");
+
+    fbBtn?.addEventListener("click", openFb);
+    fbClose?.addEventListener("click", closeFb);
+    fbOverlay?.addEventListener("click", (e) => { if (e.target === fbOverlay) closeFb(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && fbOverlay?.classList.contains("open")) closeFb();
+    });
+
+    fbCatBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        fbCatBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fbCat = btn.getAttribute("data-fbcat") || "기타";
+      });
+    });
+
+    fbForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = (fbMsg?.value || "").trim();
+      if (!message) { fbMsg?.focus(); return; }
+      const name = (fbName?.value || "").trim() || "익명";
+      if (fbSubmit) { fbSubmit.disabled = true; fbSubmit.textContent = "보내는 중…"; }
+      if (fbStatus) { fbStatus.className = "feedback-status"; fbStatus.innerHTML = ""; }
+
+      try {
+        const res = await fetch("https://formspree.io/f/xljnvpqv", {
+          method: "POST",
+          headers: { "Accept": "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: fbCat,
+            name,
+            message,
+            page: "매민간호노트",
+            sentAt: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })
+          })
+        });
+        if (res.ok) {
+          if (fbStatus) {
+            fbStatus.className = "feedback-status show ok";
+            fbStatus.textContent = "전송 완료! 소중한 의견 고마워 💌";
+          }
+          if (fbMsg) fbMsg.value = "";
+          if (fbName) fbName.value = "";
+        } else {
+          throw new Error("HTTP " + res.status);
+        }
+      } catch (err) {
+        if (fbStatus) {
+          fbStatus.className = "feedback-status show err";
+          fbStatus.innerHTML = '지금 화면에서는 전송이 막혀 있거나 네트워크 오류야.<br><a href="https://kimhyemin02.github.io/maemin-nursing-note/" target="_blank" rel="noopener" style="color:#FDE047;font-weight:800;text-decoration:underline;">독립 웹앱(매민간호노트)</a>에서 열어 보내 줘!';
+        }
+      } finally {
+        if (fbSubmit) { fbSubmit.disabled = false; fbSubmit.textContent = "의견 보내기"; }
+      }
+    });
+  })();
 
 </script>
 
