@@ -2187,6 +2187,14 @@
     color: #F0F9FF;
     box-shadow: 0 3px 0 rgba(7, 89, 133, 0.88), 0 6px 14px rgba(14, 165, 233, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
+  .ztrack-svg .zt-skin-layer { transition: transform 0.65s cubic-bezier(0.22,1,0.36,1); }
+  .ztrack-svg .zt-needle { transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .ztrack-svg .zt-seal-line { opacity: 0; transition: opacity 0.45s ease; }
+  .ztrack-svg .zt-drug { transition: opacity 0.45s ease; }
+  .ztrack-svg.is-released .zt-skin-layer { transform: translateX(30px); }
+  .ztrack-svg.is-released .zt-needle { opacity: 0; transform: translateY(-22px); }
+  .ztrack-svg.is-released .zt-seal-line { opacity: 1; }
+  .ztrack-svg.is-released .zt-drug { opacity: 1; }
   .pad-leg-piv {
     transform-box: view-box;
     transform-origin: 186px 124px;
@@ -2269,7 +2277,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:38</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 16:43</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3781,13 +3789,63 @@
                 <span class="tamp-label" style="color:#6EE7B7;">중재</span>
                 <div class="tamp-body">
                   · <strong>경구용 철분제제 투여</strong><br>
-                  - <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">비타민 C</span> 함께 섭취 시 흡수 증가<br>
+                  - <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">비타민 C (오렌지주스 등)</span> 함께 섭취 시 흡수 증가<br>
                   - 공복에 흡수율↑, 위장 자극하므로 <strong>대개 식후 복용</strong><br>
                   - <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">변의 색이 검게</span> 변할 수 있음을 교육<br>
                   - 액체인 경우 <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">빨대로 복용</span> (치아 변색 예방)<br>
                   - 부작용(변비·설사·복부 불편감) → 고섬유식이 권장<br>
                   · 철분 고함량 식이 (간, 살코기, 흰 콩, 잎 많은 채소, 건포도, 당근, 계란 노른자 등)<br>
-                  · 필요시 <strong>철분 주사제</strong> (<span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">Z트랙 IM</span>) · 수혈
+                  · 필요시 <strong>철분 주사제</strong> (<button type="button" id="iron-ztrack-btn" class="elyte-sign-badge compact" aria-expanded="false">Z트랙 IM</button>) · 수혈
+                </div>
+              </div>
+              <div id="iron-pop-ztrack" class="ecg-speech-bubble floating-pop" style="display:none;flex-direction:column;gap:8px;padding:12px 12px 13px;width:min(360px,calc(100vw - 24px));max-width:360px;border-color:rgba(167,139,250,0.68);background:#0F172A;word-break:keep-all;">
+                <div class="ecg-speech-head" style="margin-bottom:0;">
+                  <strong style="color:#DDD6FE;font-size:13px;">Z트랙 (Z-track) 근육주사</strong>
+                  <button type="button" id="iron-ztrack-close" class="ecg-speech-close" aria-label="닫기">×</button>
+                </div>
+                <svg id="ztrack-svg" class="ztrack-svg" viewBox="0 0 320 156" width="100%" style="display:block;border-radius:10px;background:rgba(2,6,23,0.78);border:1px solid rgba(148,163,184,0.22);" aria-label="Z트랙 근육주사 모형">
+                  <!-- Layers background -->
+                  <rect x="0" y="54" width="320" height="28" fill="#FDE6D2" opacity="0.24"/>
+                  <rect x="0" y="82" width="320" height="26" fill="#FDE68A" opacity="0.16"/>
+                  <rect x="0" y="108" width="320" height="48" fill="#FB7185" opacity="0.2"/>
+                  <text x="10" y="72" font-size="9.5" font-weight="800" fill="#FDE6D2">피부</text>
+                  <text x="10" y="99" font-size="9.5" font-weight="800" fill="#FDE68A">피하조직</text>
+                  <text x="10" y="130" font-size="9.5" font-weight="800" fill="#FDA4AF">근육</text>
+
+                  <!-- Top status -->
+                  <text id="zt-status" x="160" y="19" text-anchor="middle" font-size="11" font-weight="800" fill="#7DD3FC">1단계 : 피부를 옆으로 당기고 90° 주입</text>
+
+                  <!-- Moving skin + subcutaneous puncture hole (slides back right on release!) -->
+                  <g class="zt-skin-layer">
+                    <line x1="150" y1="54" x2="150" y2="108" stroke="#38BDF8" stroke-width="3" stroke-dasharray="4 3"/>
+                    <circle cx="150" cy="54" r="3.5" fill="#7DD3FC"/>
+                    <text x="104" y="47" font-size="10" font-weight="900" fill="#7DD3FC">← 피부 당김</text>
+                  </g>
+
+                  <!-- Fixed muscle track & deposited iron drug -->
+                  <line x1="150" y1="108" x2="150" y2="132" stroke="#FB7185" stroke-width="3" stroke-dasharray="4 3"/>
+                  <ellipse class="zt-drug" cx="150" cy="133" rx="16" ry="8" fill="rgba(250,204,21,0.38)" stroke="#FACC15" stroke-width="1.6"/>
+                  <text x="150" y="136.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#FEF08A">철분</text>
+
+                  <!-- Z-seal dashed connector (appears when released!) -->
+                  <path class="zt-seal-line" d="M 180 54 L 180 108 L 150 108 L 150 128" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text class="zt-seal-line" x="234" y="88" text-anchor="middle" font-size="9.5" font-weight="900" fill="#6EE7B7">Z자 차단!</text>
+                  <text class="zt-seal-line" x="234" y="101" text-anchor="middle" font-size="8.5" font-weight="700" fill="#A7F3D0">역류·착색 막음</text>
+
+                  <!-- Syringe & needle -->
+                  <g class="zt-needle">
+                    <rect x="145" y="25" width="10" height="24" rx="2" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+                    <rect x="147" y="34" width="6" height="14" fill="#FACC15"/>
+                    <line x1="150" y1="49" x2="150" y2="128" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                </svg>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" id="zt-toggle-btn" class="ctrl-btn" style="flex:1;min-height:36px;justify-content:center;font-size:12px;font-weight:900;border-color:rgba(167,139,250,0.55);background:rgba(139,92,246,0.2);color:#EDE9FE;">▶ 바늘 빼고 피부 놓기 (Z자 완성!)</button>
+                </div>
+                <div style="font-size:11.6px;color:#CBD5E1;line-height:1.55;">
+                  · <strong>목적</strong> : 철분제처럼 자극·착색이 강한 약물이 <strong>피하조직으로 새는 것(역류)</strong> 방지<br>
+                  · <strong>방법</strong> : 피부 옆으로 당김 → 90° 주입 → <strong>10초 대기</strong> → 바늘 빼고 손 놓음<br>
+                  · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">주사 부위 마사지 금지!</span> (약물 역류 예방)
                 </div>
               </div>
             </div>
@@ -7680,6 +7738,38 @@
   const dvtHomansClose = document.getElementById("dvt-homans-close");
   bindFloat(dvtHomansBtn, dvtHomansPop);
   if (dvtHomansClose) dvtHomansClose.addEventListener("click", () => closeFloatingPop());
+  const ironZBtn = document.getElementById("iron-ztrack-btn");
+  const ironZPop = document.getElementById("iron-pop-ztrack");
+  const ironZClose = document.getElementById("iron-ztrack-close");
+  const ztSvg = document.getElementById("ztrack-svg");
+  const ztToggleBtn = document.getElementById("zt-toggle-btn");
+  const ztStatus = document.getElementById("zt-status");
+  if (ironZBtn && ironZPop) {
+    ironZBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = ironZPop.style.display === "none" || !ironZPop.style.display;
+      if (willOpen) {
+        if (ztSvg) ztSvg.classList.remove("is-released");
+        if (ztStatus) { ztStatus.textContent = "1단계 : 피부를 옆으로 당기고 90° 주입"; ztStatus.setAttribute("fill", "#7DD3FC"); }
+        if (ztToggleBtn) ztToggleBtn.textContent = "▶ 바늘 빼고 피부 놓기 (Z자 완성!)";
+        openFloatingPop(ironZBtn, ironZPop);
+      } else {
+        closeFloatingPop();
+      }
+    });
+  }
+  if (ironZClose) ironZClose.addEventListener("click", () => closeFloatingPop());
+  if (ztToggleBtn && ztSvg) {
+    ztToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const released = ztSvg.classList.toggle("is-released");
+      if (ztStatus) {
+        ztStatus.textContent = released ? "2단계 : 피부 복귀 → Z자 통로로 역류 차단!" : "1단계 : 피부를 옆으로 당기고 90° 주입";
+        ztStatus.setAttribute("fill", released ? "#6EE7B7" : "#7DD3FC");
+      }
+      ztToggleBtn.textContent = released ? "↺ 다시 피부 당겨서 주입하기" : "▶ 바늘 빼고 피부 놓기 (Z자 완성!)";
+    });
+  }
   if (padLegToggle && padLegSvg) {
     padLegToggle.addEventListener("click", () => {
       const lowered = padLegSvg.classList.toggle("is-lowered");
