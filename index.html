@@ -2335,7 +2335,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:01</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 17:03</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4224,9 +4224,128 @@
         </div>
       </div>
     </div>
-    <div id="blood-panel-platelet" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
-      <strong style="font-size:14.5px;color:#6EE7B7;">혈소판과 지혈 및 응고관련질환</strong>
-      <p style="margin:0;font-size:12.5px;color:#94A3B8;line-height:1.55;">아직 비워 둔 칸이야! 사진이나 내용 보내 주면 바로 깔끔하게 채워 올릴게.</p>
+    <div id="blood-panel-platelet" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="plt-acc-dic" aria-expanded="false">
+          <span>① 파종혈관내응고 (DIC) <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">혈전+출혈 · FDP↑</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="plt-acc-dic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">혈관 내 <strong>혈전</strong>과 동시에 <strong>출혈</strong>이 나타나는 질환</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body"><span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">혈소판↓ · 섬유소원↓ · PT↑ · PTT↑ · 섬유소분해산물(FDP)↑ · 점상출혈 · 반상출혈</span> 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">원인에 따른 치료, 출혈 사정 및 예방, 필요시 수혈(신선냉동혈장 · 혈소판 등)</span><br>
+                  · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;"><button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-lmwh">저분자량 헤파린 (LMWH)</button> 초기치료</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="plt-acc-itp" aria-expanded="false">
+          <span>② 혈소판 감소성 자반증 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">직장체온·아스피린 금지</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="plt-acc-itp" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body"><strong>혈소판 수의 감소</strong>가 나타나는 질환</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">점상출혈, 반상출혈, 자반증, 토혈, 잇몸출혈, 혈뇨, 비출혈, 월경과다, 심한 출혈 시 창백 · 호흡곤란 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · <strong>출혈예방</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">직장체온 및 좌약사용 금지 · 외상 주의 · <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet">아스피린</button> 투여 금지</span><br>
+                  · 출혈예방 교육 및 고단백식이 제공
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="plt-acc-hemophilia" aria-expanded="false">
+          <span>③ 혈우병 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">8·9·11번 · aPTT 지연</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="plt-acc-hemophilia" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">혈액 응고 인자 결핍 → <strong>선천성 출혈성 질환</strong></div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">종류</span>
+                <div class="tamp-body">
+                  <span style="color:#6EE7B7;font-weight:800;text-decoration:underline;text-underline-offset:2px;">혈우병 A (8번 · VIII) · B (9번 · IX) · C (11번 · XI)</span><br>
+                  <span style="font-size:11.6px;color:#94A3B8;">(혈우병 A, B가 95% 이상 차지)</span>
+                </div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">혈관절증, 혈종, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가벼운 외상에도 관절 부종·통증</span>, 비출혈, 구강출혈 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">진단</span>
+                <div class="tamp-body"><span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">aPTT 지연 · 나머지 정상!</span> (PT · 출혈시간 · 혈소판 정상)</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">
+                  · 목표 : 신속하게 출혈을 멈추는 것<br>
+                  · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">항혈우인자 · 신선동결혈장(FFP) · 섬유소 용해효소 억제제 투여</span><br>
+                  · 손상부위 압박, gelform 사용, 표재성 출혈 시 <strong>냉찜질</strong><br>
+                  · 통증관리 : <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, 부신피질호르몬제
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="plt-acc-hypopt" aria-expanded="false">
+          <span>④ 저프로트롬빈혈증 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">신선동결혈장(FFP)</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="plt-acc-hypopt" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
+          <div class="elyte-card" style="gap:9px;padding:13px 13px;">
+            <div class="tamp-rows">
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">정의</span>
+                <div class="tamp-body">프로트롬빈 양이 결핍된 상태</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">증상</span>
+                <div class="tamp-body">점상출혈, 반상출혈, 비출혈, 혈뇨, 위장관출혈 등</div>
+              </div>
+              <div class="tamp-row">
+                <span class="tamp-label" style="color:#6EE7B7;">중재</span>
+                <div class="tamp-body">간 질환 등 유발원인 교정 · <strong>신선동결혈장(FFP)</strong> 수혈</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div id="blood-panel-hema" class="elyte-card" style="display:none;gap:6px;padding:22px 16px;text-align:center;word-break:keep-all;">
       <strong style="font-size:14.5px;color:#6EE7B7;">조혈기관 및 림프종</strong>
