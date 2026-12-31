@@ -2166,7 +2166,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:8px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:54</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 26.12.31 14:57</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4016,8 +4016,77 @@
         <span class="meds-acc-chev">▾</span>
       </button>
       <div id="labs-acc-blood" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
-        <div class="elyte-card" style="padding:16px 14px;text-align:center;">
-          <span style="font-size:12.5px;color:#94A3B8;word-break:keep-all;">아직 비워 둔 칸이야! 사진이나 검사항목 보내 주면 바로 채워 올릴게.</span>
+        <div class="elyte-card" style="gap:10px;padding:13px 13px;word-break:keep-all;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+            <strong style="font-size:14px;color:#7DD3FC;">일반혈액 (CBC)</strong>
+            <span style="font-size:10.5px;color:#94A3B8;">단위 전체 표기</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">WBC (백혈구)</strong>
+                <span style="color:#7DD3FC;font-weight:800;">5,000 ~ 10,000 /mm³</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 급성감염증, 백혈병 등<br>· 감소 : 재생불량성 빈혈 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">RBC (적혈구)</strong>
+                <span style="color:#7DD3FC;font-weight:800;">3,500,000 ~ 6,000,000 /mm³</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 적혈구과다증 등<br>· 감소 : 각종 빈혈 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Hb (혈색소)</strong>
+                <span style="color:#7DD3FC;font-weight:800;">12 ~ 18 g/dL</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 감소 : 각종 빈혈 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Hct (적혈구용적률)</strong>
+                <span style="color:#7DD3FC;font-weight:800;">35 ~ 50 %</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 다혈구증, 출혈, 탈수증 등</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Platelet (혈소판)</strong>
+                <span style="color:#7DD3FC;font-weight:800;">150,000 ~ 400,000 /mm³</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 다혈구증, 백혈병(만성) 등<br>· 감소 : 바이러스감염, 용혈성 빈혈, 산재성 혈관내 응고(DIC) 등</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:10px;padding:13px 13px;border-color:rgba(251,191,36,0.45);background:rgba(245,158,11,0.06);word-break:keep-all;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px solid rgba(251,191,36,0.22);">
+            <strong style="font-size:14px;color:#FDE68A;">응고검사 (PT · aPTT)</strong>
+            <span style="font-size:10.5px;font-weight:800;color:#FDE68A;">핵심!</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
+            <div style="padding-bottom:9px;border-bottom:1px dashed rgba(251,191,36,0.24);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong style="color:#FDE68A;text-decoration:underline;text-underline-offset:3px;">PT</strong>
+                <span style="color:#FDE68A;font-weight:800;">0.8 ~ 1.2 (INR) · 11 ~ 15 sec</span>
+              </div>
+              <div style="font-size:12px;color:#E2E8F0;">
+                외인계 응고인자 결핍 선별 검사<br>
+                · 증가 : 간질환, <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">warfarin</button> 투여 등<br>
+                · 감소 : 항응혈소 존재, 혈우병 등 <span style="font-size:10.8px;color:#FDA4AF;">(※ 국시·교과서상 혈우병은 보통 PT·aPTT 연장!)</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong style="color:#FDE68A;text-decoration:underline;text-underline-offset:3px;">aPTT</strong>
+                <span style="color:#FDE68A;font-weight:800;">30 ~ 45 sec</span>
+              </div>
+              <div style="font-size:12px;color:#E2E8F0;">
+                <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">heparin</button> 치료(항응고요법) 조절에 유용
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -4040,8 +4109,69 @@
         <span class="meds-acc-chev">▾</span>
       </button>
       <div id="labs-acc-chem" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;">
-        <div class="elyte-card" style="padding:16px 14px;text-align:center;">
-          <span style="font-size:12.5px;color:#94A3B8;word-break:keep-all;">아직 비워 둔 칸이야! 사진이나 검사항목 보내 주면 바로 채워 올릴게.</span>
+        <div class="elyte-card" style="gap:10px;padding:13px 13px;word-break:keep-all;">
+          <div style="padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+            <strong style="font-size:14px;color:#6EE7B7;">신장 · 간 · 단백질</strong>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">BUN</strong>
+                <span style="color:#6EE7B7;font-weight:800;">8 ~ 20 mg/dL</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 신장질환, 단백질 과잉섭취 등<br>· 감소 : 부적절한 단백질 섭취, 중증 간질환, 수분과다 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Cr</strong>
+                <span style="color:#6EE7B7;font-weight:800;">0.4 ~ 1.2 mg/dL</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 신장질환, 만성 사구체신염 등<br>· 감소 : 부적절한 섭취 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">AST (SGOT)</strong>
+                <span style="color:#6EE7B7;font-weight:800;">5 ~ 35 U/L</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 상승 : 심근경색, 간경화 등</div>
+            </div>
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">ALT (SGPT)</strong>
+                <span style="color:#6EE7B7;font-weight:800;">5 ~ 35 U/L</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 상승 : 심근경색, 간염, 간경화 등</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Albumin (알부민)</strong>
+                <span style="color:#6EE7B7;font-weight:800;">3.5 ~ 5.0 g/dL</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 탈수 등<br>· 감소 : 영양불량, 간질환, 신증후군 등</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:10px;padding:13px 13px;word-break:keep-all;">
+          <div style="padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.2);">
+            <strong style="font-size:14px;color:#93C5FD;">전해질 (Na · K)</strong>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:12.4px;line-height:1.58;color:#E2E8F0;">
+            <div style="padding-bottom:8px;border-bottom:1px dashed rgba(148,163,184,0.18);">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">Na</strong>
+                <span style="color:#93C5FD;font-weight:800;">135 ~ 145 mEq/L</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 저혈량증, 과호흡, 염분과잉섭취, 감염, 발열 등<br>· 감소 : 위장관상실(위흡인, 구토, 설사), 이뇨, 급성 수분중독증 등</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong style="color:#F8FAFC;">K</strong>
+                <span style="color:#93C5FD;font-weight:800;">3.5 ~ 5.0 mEq/L</span>
+              </div>
+              <div style="font-size:12px;color:#CBD5E1;">· 증가 : 산증(acidosis), 신부전 등<br>· 감소 : 알칼리혈증(alkalosis), 위장관액상실(구토, 설사), 이뇨제 과잉 등</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -6523,13 +6653,15 @@
     if (jumpBackBtn && jumpBackBar) {
       const originLabel = adultCatKey === "abe"
         ? "산·염기·전해질"
-        : subKey === "ihd"
-          ? (ihdKey === "mi" ? "심근경색증" : "협심증")
-          : subKey === "valve"
-            ? "판막성 심질환"
-            : subKey === "tamponade"
-              ? "심낭압전"
-              : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
+        : adultCatKey === "labs"
+          ? "진단검사 모음"
+          : subKey === "ihd"
+            ? (ihdKey === "mi" ? "심근경색증" : "협심증")
+            : subKey === "valve"
+              ? "판막성 심질환"
+              : subKey === "tamponade"
+                ? "심낭압전"
+                : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
       const josa = adultCatKey === "abe" ? "로" : "으로";
       jumpBackBtn.textContent = `← ${originLabel}${josa} 돌아가기`;
       jumpBackBar.classList.add("show");
