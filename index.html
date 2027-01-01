@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:29</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:31</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5214,7 +5214,7 @@
             <div class="tamp-key">항결핵제 <span style="font-size:9.5px;color:#94A3B8;">(21·24)</span></div>
             <div class="tamp-body" style="line-height:1.78;">
               <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가장 효과적인 방법!</span> 초기 1차 → 실패 시 2차 항결핵제<br>
-              · 1차 약제 <span style="font-size:10px;color:#94A3B8;">(22)</span> : <strong>INH · RFP · PZA · EMB</strong><br>
+              · 1차 약제 <span style="font-size:10px;color:#94A3B8;">(22)</span> : <button type="button" class="inline-drug amber" data-jump-target="adult-meds-antitb" data-jump-group="adult-meds-antitb" data-jump-cat="meds">INH · RFP · PZA · EMB → 약물 보기</button><br>
               · 여러 약물 한꺼번에 복용 → 상승효과, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">내성 발생 줄이기 위함</span><br>
               · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1일 1회 복용</span> : 정해진 시간에 한 번에 모두 복용 → 치료 효과 ↑<br>
               · <strong>장기 복용(6~18개월)</strong>, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공복 시 투여</span> (흡수율 최대)<br>
@@ -6408,6 +6408,40 @@
         </div>
         <div style="font-size:11.8px;color:#7DD3FC;padding:2px 4px;line-height:1.5;">
           · <strong>공통 원칙</strong> : 가능하면 <strong>균배양 검사 후</strong> 투여 · 증상 호전돼도 <strong>처방 일수 끝까지 복용</strong>(내성 예방)
+        </div>
+      </div>
+    </div>
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" id="adult-meds-antitb-btn" class="meds-acc-btn" data-meds-target="adult-meds-antitb" aria-expanded="false">
+        <span>항결핵제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">INH · RFP · PZA · EMB</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-antitb" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="med-card" style="padding:12px 13px;line-height:1.76;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.5px;margin-bottom:4px;">복용 핵심 원칙 <span style="font-size:10.5px;color:#94A3B8;font-weight:700;">(21·22·24)</span></div>
+          · <strong>초기 1차 약제</strong> 병합요법 → 내성 방지 · 상승효과<br>
+          · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1일 1회</span> 정해진 시간에 한꺼번에 모두 복용<br>
+          · <strong>장기 복용(6~18개월)</strong> · <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공복 시 투여</span> (흡수율 최대)<br>
+          · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">2주 정도 복용하면 전염력 현저히 감소</span><br>
+          · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵 예방 약제: INH, RFP 등</span>
+        </div>
+        <div class="med-card" id="med-card-inh" style="padding:11px 13px;line-height:1.75;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">1. Isoniazid (INH · 아이소니아)</div>
+          · 부작용: 간염, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염</span>(손발 저림), 사지감각, 과민반응<br>
+          · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염 예방: 비타민 B₆(피리독신) 병용!</span>
+        </div>
+        <div class="med-card" id="med-card-rfp" style="padding:11px 13px;line-height:1.75;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">2. Rifampin (RFP · 리팜핀)</div>
+          · 부작용: 피부반응, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">오렌지색 분비물</span>(객담·소변·땀·눈물)<br>
+          · 주의: <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">경구피임약 효과 감소</span> (다른 피임법 안내!)
+        </div>
+        <div class="med-card" id="med-card-pza" style="padding:11px 13px;line-height:1.75;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">3. Pyrazinamide (PZA · 파라진)</div>
+          · 부작용: <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간독성</span>, 위장장애(오심·구토), <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">관절통(요산↑)</span>, 피부발진
+        </div>
+        <div class="med-card" id="med-card-emb" style="padding:11px 13px;line-height:1.75;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">4. Ethambutol (EMB · 이탐)</div>
+          · 부작용: <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">시신경염(적록색맹 · 시력저하)</span>, 피부발진
         </div>
       </div>
     </div>
