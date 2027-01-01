@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:47</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:51</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -13038,10 +13038,15 @@
     <div id="mp-fav-acc-body" style="display:none;flex-direction:column;gap:9px;">
       <div id="mp-fav-list" style="display:flex;flex-direction:column;gap:7px;"></div>
       <div id="mp-quiz-box" class="elyte-card" style="display:none;gap:10px;padding:14px;border-color:rgba(250,204,21,0.45);">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <button type="button" id="mp-quiz-back" class="ctrl-btn" style="font-size:11.5px;padding:5px 10px;">← 목록으로</button>
-          <span id="mp-quiz-unit" style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;"></span>
-          <button type="button" id="mp-quiz-star" class="qb-fav-btn is-fav" aria-label="찜 토글">★</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:5px;">
+            <button type="button" id="mp-quiz-back" class="ctrl-btn" style="font-size:11.5px;padding:5px 9px;">← 목록으로</button>
+            <button type="button" id="mp-quiz-retry" class="ctrl-btn" style="font-size:11.5px;padding:5px 9px;border-color:rgba(125,211,252,0.45);color:#BAE6FD;">↻ 다시 풀기</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="mp-quiz-unit" style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:2px 8px;"></span>
+            <button type="button" id="mp-quiz-star" class="qb-fav-btn is-fav" aria-label="찜 토글">★</button>
+          </div>
         </div>
         <div id="mp-quiz-stem" style="font-size:13.8px;font-weight:700;color:#F8FAFC;line-height:1.6;"></div>
         <div id="mp-quiz-img-wrap" style="display:none;text-align:center;">
@@ -13074,9 +13079,9 @@
         <span style="color:#FEF08A;">27.01.02 (토)</span>
         <span class="meds-acc-chev">▾</span>
       </button>
-      <div id="mp-patch-day-270102" class="elyte-card mp-patch-day-body" style="display:none;padding:11px 13px;font-size:12.2px;color:#CBD5E1;line-height:1.68;">
-        · <strong>마이페이지</strong> 신설<br>
-        · 문제은행 <strong>찜 버튼</strong> 추가
+      <div id="mp-patch-day-270102" class="elyte-card mp-patch-day-body" style="display:none;padding:13px 14px;gap:8px;font-size:12.6px;color:#E2E8F0;line-height:1.65;">
+        <div style="display:flex;align-items:flex-start;gap:7px;"><span style="color:#FACC15;">•</span><span><strong>마이페이지</strong> 신설</span></div>
+        <div style="display:flex;align-items:flex-start;gap:7px;"><span style="color:#FACC15;">•</span><span>문제은행 <strong>찜 버튼</strong> 추가</span></div>
       </div>
     </div>
 
@@ -13183,7 +13188,14 @@
     if (quizOpts) {
       quizOpts.innerHTML = "";
       const circled = ["①", "②", "③", "④", "⑤", "⑥"];
-      (q.opts || []).forEach((optText, i) => {
+      const order = (q.opts || []).map((_, k) => k);
+      for (let k = order.length - 1; k > 0; k--) {
+        const r = Math.floor(Math.random() * (k + 1));
+        const tmp = order[k]; order[k] = order[r]; order[r] = tmp;
+      }
+      const correctPos = order.indexOf(q.ans);
+      order.forEach((origIdx, i) => {
+        const optText = (q.opts || [])[origIdx];
         const b = document.createElement("button");
         b.type = "button";
         b.className = "quiz-opt";
@@ -13193,18 +13205,18 @@
           const all = quizOpts.querySelectorAll("button");
           all.forEach((btn, j) => {
             btn.disabled = true;
-            if (j === q.ans) {
+            if (j === correctPos) {
               btn.style.background = "rgba(34,197,94,0.22)";
               btn.style.borderColor = "rgba(74,222,128,0.75)";
               btn.style.color = "#DCFCE7";
-            } else if (j === i && i !== q.ans) {
+            } else if (j === i && i !== correctPos) {
               btn.style.background = "rgba(244,63,94,0.2)";
               btn.style.borderColor = "rgba(251,113,133,0.7)";
               btn.style.color = "#FFE4E6";
             }
           });
           if (quizExp) {
-            const msg = i === q.ans ? "정답이에요! 🎉" : ("아쉬워요! 정답은 " + (circled[q.ans] || (q.ans + 1)) + "번");
+            const msg = i === correctPos ? "정답이에요! 🎉" : ("아쉬워요! 정답은 " + (circled[correctPos] || (correctPos + 1)) + "번");
             quizExp.innerHTML = "<strong>" + msg + "</strong><br>" + (q.explain || "");
             quizExp.style.display = "block";
           }
@@ -13302,6 +13314,8 @@
   if (patchCloseAll) patchCloseAll.addEventListener("click", () => patchDayBtns.forEach(b => setPatchDayOpen(b, false)));
 
   if (quizBack) quizBack.addEventListener("click", renderMyPageList);
+  const quizRetry = document.getElementById("mp-quiz-retry");
+  if (quizRetry) quizRetry.addEventListener("click", () => { if (currentQ) showInlineQuiz(currentQ); });
   if (quizStar) quizStar.addEventListener("click", () => {
     if (!currentQ) return;
     const nowOn = toggleFav(currentQ.id);
