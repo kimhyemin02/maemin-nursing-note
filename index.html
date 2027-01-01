@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 22:28</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 22:30</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -6082,7 +6082,7 @@
               · <strong>적응증</strong> : 급/만성 위장관 출혈, 악성빈혈, 식도손상, 흉부하 통증, 상복부 불편감 등<br>
               · <strong>검사 전</strong> : 동의서 · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">8시간 이상 금식</span><br>
               &nbsp;&nbsp;- 구개반사 예방 위해 국소 마취 → <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">구개반사 돌아올 때까지 금식</span><br>
-              &nbsp;&nbsp;- <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span> 투여 → 분비물 및 위 운동 억제<br>
+              &nbsp;&nbsp;- <button type="button" class="inline-drug" data-medjump="adult-meds-antichol">항콜린제</button> 투여 → 분비물 및 위 운동 억제<br>
               · <strong>검사 후</strong> : 수면 시 회복실 휴식, 보호자 동반 귀가, 당일 운전 금지 · 천공·출혈·발열·호흡곤란·연하곤란 사정
             </div>
           </div>
@@ -6244,9 +6244,9 @@
           <div class="elyte-card" style="padding:13px;gap:8px;">
             <strong style="font-size:13.5px;color:#7DD3FC;">약물요법</strong>
             <div class="tamp-body" style="line-height:1.82;display:flex;flex-direction:column;gap:7px;">
-              <div>· <strong>제산제</strong><br>&nbsp;&nbsp;위산 중화 → 통증 감소 (식사 1시간 전 또는 식후 2~3시간 후 복용)</div>
-              <div>· <strong>프로톤(양성자)펌프억제제(PPI)</strong><br>&nbsp;&nbsp;강력한 위산 억제, <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">하루 한 번 아침 식전 복용</span> (<strong>오메프라졸</strong>)</div>
-              <div>· <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">금기약</span> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button><br>&nbsp;&nbsp;→ <span style="color:#FDA4AF;font-weight:800;">식도괄약근 압력 감소 · 위 배출속도 지연!</span></div>
+              <div>· <button type="button" class="inline-drug" data-medjump="adult-meds-gi">제산제</button><br>&nbsp;&nbsp;위산 중화 → 통증 감소 (식사 1시간 전 또는 식후 2~3시간 후 복용)</div>
+              <div>· <button type="button" class="inline-drug" data-medjump="adult-meds-gi">프로톤(양성자)펌프억제제(PPI)</button><br>&nbsp;&nbsp;강력한 위산 억제, <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">하루 한 번 아침 식전 복용</span> (<strong>오메프라졸</strong>)</div>
+              <div>· <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">금기약</span> : <button type="button" class="inline-drug" data-medjump="adult-meds-antichol">항콜린제</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button><br>&nbsp;&nbsp;→ <span style="color:#FDA4AF;font-weight:800;">식도괄약근 압력 감소 · 위 배출속도 지연!</span></div>
             </div>
           </div>
 
@@ -6295,7 +6295,7 @@
             <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
               <span class="tamp-label" style="color:#86EFAC;">중재</span>
               <div class="tamp-body" style="line-height:1.72;">
-                · <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span>, <button type="button" class="inline-drug" data-medjump="adult-meds-vasodilator">nitrates 설하 투여</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button> 투여 → <strong>압력 감소</strong> (GERD와 정반대!)<br>
+                · <button type="button" class="inline-drug" data-medjump="adult-meds-antichol">항콜린제</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-vasodilator">nitrates 설하 투여</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button> 투여 → <strong>압력 감소</strong> (GERD와 정반대!)<br>
                 · <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, 보툴리눔독소 주사, 풍선확장술, 식도근 절개술<br>
                 · 소량씩 자주 섭취, 따뜻한 음식/유동식 공급, 수면 시 머리 높여 기도흡인 방지, 금연·금주
               </div>
@@ -6931,7 +6931,7 @@
           </div>
           <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
             • <strong>아데노신</strong>: 발작성 상심실성 빈맥(SVT) → 반감기 매우 짧아 <strong>급속 정맥주사(IV push) + 생리식염수 플러시</strong> (일시적 무수축·안면홍조·가슴답답함)<br>
-            • <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">아트로핀</span>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span> → <strong>유증상 서맥 1차</strong> (심박수 ↑ · 녹내장/전립선비대 주의)
+            • <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">아트로핀</span>: <button type="button" class="inline-drug" data-medjump="adult-meds-antichol">항콜린제</button> → <strong>유증상 서맥 1차</strong> (심박수 ↑ · 녹내장/전립선비대 주의)
           </div>
         </div>
       </div>
@@ -7502,6 +7502,102 @@
           <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
             · <strong>적응증</strong> : 조혈모세포/장기이식 거부반응 · <strong>GVHD</strong> · 재생불량성 빈혈<br>
             · <strong>부작용 · 주의</strong> : 신독성(BUN/Cr 확인) · 감염 취약(생과일·생채소 주의) · <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">자몽주스 금지!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:7px;margin:8px 2px 1px;font-size:11.5px;font-weight:900;color:#7DD3FC;letter-spacing:-0.2px;"><span>위장관 · 자율신경</span><span style="flex:1;height:1px;background:#7DD3FC;opacity:0.28;"></span></div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <button type="button" id="adult-meds-gi-btn" class="meds-acc-btn" data-meds-target="adult-meds-gi" aria-expanded="false">
+        <span>위장관 약물 <span style="font-size:12px;font-weight:600;color:#94A3B8;margin-left:5px;">PPI · 제산제 · H₂ · 점막보호제</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-gi" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:6px;padding:12px 13px;">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <strong style="font-size:14.5px;color:#FEF08A;">1. 프로톤펌프억제제 (PPI)</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-프라졸</span>
+          </div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;">오메프라졸 · 판토프라졸 · 에스오메프라졸</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.72;">
+            · <strong>기전</strong> : 위산 분비의 최종 단계 차단 → 가장 강력한 위산 억제<br>
+            · <strong>복용법</strong> : <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">하루 한 번 아침 식전 복용!</span><br>
+            · <strong>적응</strong> : GERD · 위염 · 소화성 궤양
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:6px;padding:12px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">2. 제산제 (Antacids)</strong>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;">수산화알루미늄 · 수산화마그네슘</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.72;">
+            · <strong>기전</strong> : 이미 분비된 위산 중화 → 빠른 통증 완화<br>
+            · <strong>복용법</strong> : 식사 1시간 전 또는 식후 2~3시간 후 (다른 약과 간격 띄우기)<br>
+            · <strong>부작용</strong> : 알루미늄 = <strong>변비</strong> / 마그네슘 = <strong>설사</strong> (그래서 섞어 쓰는 복합제도 많음!)
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:6px;padding:12px 13px;">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <strong style="font-size:14.5px;color:#FEF08A;">3. H₂ 수용체 차단제</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-티딘</span>
+          </div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;">시메티딘 · 파모티딘</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.72;">
+            · <strong>기전</strong> : 벽세포 H₂ 수용체 차단 → 위산 분비 억제<br>
+            · <strong>복용법</strong> : 식후 또는 취침 전 복용
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:6px;padding:12px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">4. 점막보호제</strong>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;">수크랄페이트 · 미소프로스톨</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.72;">
+            · <strong>수크랄페이트</strong> : 궤양 부위를 물리적으로 코팅 → <strong>식전 공복 복용</strong><br>
+            · <strong>미소프로스톨</strong> : 점액·중탄산염 분비↑ (<span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">임부 금기!</span> 자궁수축 유발)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+      <button type="button" id="adult-meds-antichol-btn" class="meds-acc-btn" data-meds-target="adult-meds-antichol" aria-expanded="false">
+        <span>항콜린제 <span style="font-size:12px;font-weight:600;color:#94A3B8;margin-left:5px;">아트로핀 · 기관지확장 · 내시경</span></span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="adult-meds-antichol" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:7px;padding:12px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">핵심 기전</strong>
+          <div style="font-size:12.3px;color:#CBD5E1;line-height:1.72;">
+            부교감신경(아세틸콜린) 차단 →<br>
+            · <strong>분비물 감소</strong> (침·위액·기관지 분비물↓)<br>
+            · <strong>평활근 이완</strong> (위장관 운동·괄약근 압력↓, 기관지 확장)<br>
+            · <strong>심박수 증가</strong> (미주신경 억제)
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:7px;padding:12px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">대표 약물 · 임상 쓰임</strong>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;">아트로핀(Atropine) · 이프라트로피움 · 티오트로피움</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.74;">
+            · <strong>심장</strong> : <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">아트로핀 = 유증상 서맥 1차 응급약</span> (+ 유기인계 해독제)<br>
+            · <strong>호흡기</strong> : COPD · 천식 기관지확장제 (이프라트로피움·티오트로피움)<br>
+            · <strong>내시경 전처치</strong> : 구강/기도 분비물 및 위 운동 억제
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:7px;padding:12px 13px;border-color:rgba(251,113,133,0.35);">
+          <strong style="font-size:14px;color:#FDA4AF;">국시 단골 감별!</strong>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.74;">
+            · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">위식도역류질환(GERD) : 금기!</span> → 괄약근 압력↓ · 위 배출 지연으로 역류 악화<br>
+            · <span style="color:#86EFAC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">식도이완불능증 : 적응!</span> → 괄약근 압력↓로 음식 통과 도움
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:6px;padding:12px 13px;">
+          <strong style="font-size:14px;color:#FEF08A;">부작용 · 금기</strong>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.72;">
+            · 구강건조 · 시야흐림 · 빈맥 · 변비 · 요정체(배뇨곤란)<br>
+            · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">녹내장 · 전립선비대증 금기/주의!</span> (안압↑ · 요정체 악화)
           </div>
         </div>
       </div>
