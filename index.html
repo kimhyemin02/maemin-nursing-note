@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:12</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:35</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5384,37 +5384,42 @@
             <rect x="8" y="10" width="66" height="22" rx="6" fill="rgba(244,63,94,0.22)" stroke="#FDA4AF" stroke-width="1"/>
             <text x="41" y="25" fill="#FFE4E6" font-size="10.5" font-weight="800" text-anchor="middle">환자 흉관</text>
 
+            <!-- Legend -->
+            <g transform="translate(8, 152)">
+              <circle cx="5" cy="0" r="2.7" fill="#7DD3FC"/>
+              <text x="11" y="3" fill="#BAE6FD" font-size="7.8" font-weight="700">공기</text>
+              <circle cx="34" cy="0" r="2.7" fill="#FB7185"/>
+              <text x="40" y="3" fill="#FECDD3" font-size="7.8" font-weight="700">체액</text>
+            </g>
+
             <!-- 1-Bottle View -->
             <g id="ctd-view-1">
-              <!-- Tube from patient -->
-              <path d="M 74 21 L 166 21 L 166 130" fill="none" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="ctd-p1-main" d="M 74 21 L 166 21 L 166 130" fill="none" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
               <!-- Vent tube -->
               <path d="M 198 48 L 198 18" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="3,2"/>
               <text x="205" y="22" fill="#CBD5E1" font-size="9.5" font-weight="700">대기 개방</text>
               <!-- Bottle 1 -->
               <rect x="136" y="48" width="90" height="106" rx="10" fill="rgba(30,41,59,0.65)" stroke="#7DD3FC" stroke-width="2"/>
-              <!-- Water + Drainage -->
               <rect x="138" y="106" width="86" height="46" rx="8" fill="rgba(56,189,248,0.28)"/>
               <line x1="138" y1="106" x2="224" y2="106" stroke="#7DD3FC" stroke-width="1.8" class="ctd-tidal"/>
-              <!-- Tidaling inside tube -->
               <rect x="164" y="102" width="4" height="28" fill="#7DD3FC" opacity="0.7" class="ctd-tidal"/>
-              <!-- Depth label -->
               <line x1="145" y1="106" x2="145" y2="130" stroke="#FDE68A" stroke-width="1.5"/>
               <text x="148" y="121" fill="#FDE68A" font-size="8.8" font-weight="800">2cm</text>
+              <!-- Particles: air & fluid following main tube -->
+              <circle r="2.7" fill="#7DD3FC"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#ctd-p1-main"/></animateMotion></circle>
+              <circle r="2.7" fill="#FB7185"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.85s"><mpath href="#ctd-p1-main"/></animateMotion></circle>
+              <circle r="2.4" fill="#7DD3FC"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.7s"><mpath href="#ctd-p1-main"/></animateMotion></circle>
               <!-- Intermittent Bubbles -->
               <circle class="ctd-bubble intermittent" cx="166" cy="128" r="2.7" fill="#E0F2FE"/>
               <circle class="ctd-bubble intermittent" cx="171" cy="131" r="2.1" fill="#BAE6FD" style="animation-delay:1.7s;"/>
-              <!-- Label -->
               <text x="181" y="168" fill="#FEF08A" font-size="10.5" font-weight="800" text-anchor="middle">1병: 배액 + 밀봉수 (함께)</text>
               <text x="181" y="96" fill="#FDE68A" font-size="9" font-weight="700" text-anchor="middle">파동(tidaling) ↑↓</text>
             </g>
 
             <!-- 2-Bottle View -->
             <g id="ctd-view-2" style="display:none;">
-              <!-- Tube patient -> bottle 1 -->
-              <path d="M 74 21 L 116 21 L 116 74" fill="none" stroke="#FDA4AF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Bottle 1 -> bottle 2 -->
-              <path d="M 140 60 L 140 30 L 218 30 L 218 130" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="ctd-p2-in" d="M 74 21 L 116 21 L 116 118" fill="none" stroke="#FDA4AF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+              <path id="ctd-p2-air" d="M 140 60 L 140 30 L 218 30 L 218 130" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
               <!-- Vent -->
               <path d="M 248 48 L 248 20" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="3,2"/>
               <text x="254" y="24" fill="#CBD5E1" font-size="9" font-weight="700">대기</text>
@@ -5429,25 +5434,26 @@
               <line x1="194" y1="106" x2="268" y2="106" stroke="#7DD3FC" stroke-width="1.8" class="ctd-tidal"/>
               <rect x="216" y="102" width="4" height="28" fill="#7DD3FC" opacity="0.7" class="ctd-tidal"/>
               <text x="200" y="122" fill="#FDE68A" font-size="8.5" font-weight="800">2cm</text>
+              <!-- Particles: fluid drops into Bottle 1, air continues to Bottle 2 -->
+              <circle r="2.7" fill="#FB7185"><animateMotion dur="2.1s" repeatCount="indefinite" begin="0s"><mpath href="#ctd-p2-in"/></animateMotion></circle>
+              <circle r="2.5" fill="#FB7185"><animateMotion dur="2.1s" repeatCount="indefinite" begin="1.05s"><mpath href="#ctd-p2-in"/></animateMotion></circle>
+              <circle r="2.5" fill="#7DD3FC"><animateMotion dur="2.5s" repeatCount="indefinite" begin="0.3s"><mpath href="#ctd-p2-air"/></animateMotion></circle>
+              <circle r="2.2" fill="#BAE6FD"><animateMotion dur="2.5s" repeatCount="indefinite" begin="1.55s"><mpath href="#ctd-p2-air"/></animateMotion></circle>
+              <!-- Bubbles -->
               <circle class="ctd-bubble intermittent" cx="218" cy="128" r="2.6" fill="#E0F2FE"/>
               <circle class="ctd-bubble intermittent" cx="223" cy="131" r="2" fill="#BAE6FD" style="animation-delay:1.8s;"/>
               <text x="231" y="168" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">② 밀봉수병</text>
-              <text x="231" y="96" fill="#BAE68A" font-size="8.5" font-weight="700" text-anchor="middle">파동 ↑↓</text>
+              <text x="231" y="96" fill="#BAE6FD" font-size="8.5" font-weight="700" text-anchor="middle">파동 ↑↓</text>
             </g>
 
             <!-- 3-Bottle View -->
             <g id="ctd-view-3" style="display:none;">
-              <!-- Tube patient -> bottle 1 -->
-              <path d="M 52 32 L 52 72" fill="none" stroke="#FDA4AF" stroke-width="3.2" stroke-linecap="round"/>
-              <!-- B1 -> B2 -->
-              <path d="M 74 58 L 74 30 L 146 30 L 146 130" fill="none" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- B2 -> B3 -->
-              <path d="M 172 58 L 172 30 L 236 30 L 236 62" fill="none" stroke="#6EE7B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- B3 pressure control tube open to air -->
+              <path id="ctd-p3-in" d="M 52 32 L 52 118" fill="none" stroke="#FDA4AF" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+              <path id="ctd-p3-b12" d="M 74 58 L 74 30 L 146 30 L 146 130" fill="none" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+              <path id="ctd-p3-b23" d="M 172 58 L 172 30 L 236 30 L 236 62" fill="none" stroke="#6EE7B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
               <path d="M 256 140 L 256 26" fill="none" stroke="#CBD5E1" stroke-width="2.6"/>
               <text x="256" y="21" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">대기</text>
-              <!-- B3 -> Wall Suction -->
-              <path d="M 278 58 L 278 30 L 306 30" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="ctd-p3-suc" d="M 278 58 L 278 30 L 306 30" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
               <rect x="306" y="18" width="48" height="24" rx="6" fill="rgba(167,139,250,0.24)" stroke="#C4B5FD" stroke-width="1"/>
               <text x="330" y="34" fill="#EDE9FE" font-size="9" font-weight="800" text-anchor="middle">벽 흡인</text>
               <!-- Bottle 1: Drainage -->
@@ -5469,6 +5475,12 @@
               <line x1="220" y1="76" x2="292" y2="76" stroke="#6EE7B7" stroke-width="1.6"/>
               <text x="224" y="102" fill="#A7F3D0" font-size="7.6" font-weight="800">15~20</text>
               <text x="224" y="111" fill="#A7F3D0" font-size="7.6" font-weight="800">cm</text>
+              <!-- Particles: fluid drops in B1, air travels B1->B2->B3->wall suction -->
+              <circle r="2.5" fill="#FB7185"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#ctd-p3-in"/></animateMotion></circle>
+              <circle r="2.2" fill="#7DD3FC"><animateMotion dur="2.1s" repeatCount="indefinite" begin="0.2s"><mpath href="#ctd-p3-b12"/></animateMotion></circle>
+              <circle r="2.2" fill="#BAE6FD"><animateMotion dur="2.1s" repeatCount="indefinite" begin="1.25s"><mpath href="#ctd-p3-b12"/></animateMotion></circle>
+              <circle r="2.1" fill="#A7F3D0"><animateMotion dur="1.9s" repeatCount="indefinite" begin="0.4s"><mpath href="#ctd-p3-b23"/></animateMotion></circle>
+              <circle r="2.1" fill="#DDD6FE"><animateMotion dur="1.1s" repeatCount="indefinite" begin="0.1s"><mpath href="#ctd-p3-suc"/></animateMotion></circle>
               <!-- Continuous gentle bubbles in bottle 3 -->
               <circle class="ctd-bubble tall" cx="256" cy="138" r="2.8" fill="#D1FAE5"/>
               <circle class="ctd-bubble tall" cx="261" cy="138" r="2.2" fill="#A7F3D0" style="animation-delay:0.5s;"/>
@@ -11638,9 +11650,9 @@
   if (!btn || !pop || !desc) return;
 
   const texts = {
-    "1": "<strong style='color:#FEF08A;'>1병 (단일병 배액)</strong><br>배액 + 밀봉수가 <strong>한 병</strong>에! 관 끝을 <strong style='color:#7DD3FC;'>물 아래 2cm</strong>에 잠가 외부 공기 역류를 막아요.<br><span style='color:#94A3B8;font-size:11.4px;'>단점: 배액액이 많이 차면 잠긴 깊이가 깊어져 압력 저항↑</span>",
-    "2": "<strong style='color:#FDE68A;'>2병 (이중병 배액)</strong><br><strong>① 배액병</strong>(물 없음 · 배액량/양상 측정) + <strong style='color:#7DD3FC;'>② 밀봉수병</strong>(2cm 잠김 · 파동/기포) 분리!<br><span style='color:#94A3B8;font-size:11.4px;'>장점: 배액이 많이 차도 밀봉수 깊이가 2cm로 일정해요!</span>",
-    "3": "<strong style='color:#6EE7B7;'>3병 (삼중병 배액 + 흡인압 조절)</strong><br>① 배액병 + ② 밀봉수병(2cm) + <strong style='color:#6EE7B7;'>③ 흡인압력 조절병(15~20cm)</strong>!<br>흡인압은 벽 흡인 세기가 아니라 <strong>③번 병의 물 깊이</strong>로 결정돼요. <strong style='color:#A7F3D0;'>부드럽고 연속적인 기포</strong>가 정상!"
+    "1": "<strong style='color:#FEF08A;'>1병 (단일병 배액)</strong><br>· <strong style='color:#A7F3D0;'>적응증</strong>: 단순 기흉 · 소량의 흉막삼출액<br>· 배액 + 밀봉수가 <strong>한 병</strong>에! 관 끝을 <strong style='color:#7DD3FC;'>물 아래 2cm</strong>에 잠가 외부 공기 역류를 막아요.<br><span style='color:#94A3B8;font-size:11.4px;'>단점: 배액액이 많이 차면 잠긴 깊이가 깊어져 압력 저항↑</span>",
+    "2": "<strong style='color:#FDE68A;'>2병 (이중병 배액)</strong><br>· <strong style='color:#A7F3D0;'>적응증</strong>: 다량의 흉막삼출 · 혈흉 · 농흉<br>· <strong>① 배액병</strong>(체액 남김 · 배액량 측정) + <strong style='color:#7DD3FC;'>② 밀봉수병</strong>(공기 통과 · 2cm 파동/기포) 분리!<br><span style='color:#94A3B8;font-size:11.4px;'>장점: 배액이 많이 차도 밀봉수 깊이가 2cm로 일정해요!</span>",
+    "3": "<strong style='color:#6EE7B7;'>3병 (삼중병 배액 + 흡인압 조절)</strong><br>· <strong style='color:#A7F3D0;'>적응증</strong>: 지속적 공기 누출 · 폐 재팽창 지연 · 큰 기흉/혈흉/수술 후<br>· ① 배액병 + ② 밀봉수병(2cm) + <strong style='color:#6EE7B7;'>③ 흡인압력 조절병(15~20cm)</strong>!<br>흡인압은 <strong>③번 병의 물 깊이</strong>로 결정돼요. <strong style='color:#A7F3D0;'>부드럽고 연속적인 기포</strong>가 정상!"
   };
 
   function setMode(m) {
