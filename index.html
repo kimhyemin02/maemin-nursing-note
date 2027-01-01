@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:23</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:32</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4799,6 +4799,7 @@
     <button type="button" class="subcat-btn" data-respsub="lower">하부호흡기질환</button>
     <button type="button" class="subcat-btn" data-respsub="dx">진단검사</button>
     <button type="button" class="subcat-btn" data-respsub="o2vent">산소요법 · 기계환기</button>
+    <button type="button" class="subcat-btn" data-respsub="fio2">FiO₂ 계산</button>
   </div>
 
   <section id="view-resp" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="호흡기">
@@ -5635,7 +5636,7 @@
           <div class="tamp-key">중재</div>
           <div class="tamp-body" style="line-height:1.8;">
             ① 산소 공급<br>
-            ② 인공호흡기로 <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호기말양압(PEEP) 적용</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> <span style="color:#7DD3FC;font-size:11.3px;">(기능잔기용량 늘림!)</span><br>
+            ② 인공호흡기로 <button type="button" id="ards-peep-jump" class="elyte-sign-badge compact" title="기계환기 > PEEP로 이동">호기말양압(PEEP) 적용 ↗</button> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> <span style="color:#7DD3FC;font-size:11.3px;">(기능잔기용량 늘림!)</span><br>
             &nbsp;&nbsp;→ 기도 허탈 방지 (합병증으로 <strong>기흉</strong> 가능 → 폐음 자주 사정)<br>
             ③ 급속히 진행되므로 <strong>조기 발견</strong>이 가장 중요<br>
             ④ <button type="button" class="inline-drug" data-medjump="adult-meds-immuno">corticosteroids(스테로이드)</button> · <button type="button" class="inline-drug amber" data-medjump="adult-meds-abx">항생제</button> · 수액요법<br>
@@ -5921,7 +5922,7 @@
               · <strong>SIMV (동시성간헐적강제환기)</strong> : 자발호흡에 맞춰 설정 범위로 환기 제공<br>
               · <strong>CPAP (지속성양압호흡)</strong> <span style="font-size:10px;color:#94A3B8;">(23)</span> : 자발호흡 환자만 · 지속적 양압 제공<br>
               · <strong>PSV (압력보조환기)</strong> : 자발호흡 환자만 · 설정 흡기압까지 환기 보조<br>
-              · <span style="color:#FEF08A;font-weight:800;">PEEP (호기말양압)</span> <span style="font-size:10px;color:#94A3B8;">(23·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호기말에 설정 양압 적용</span> → <span style="color:#7DD3FC;font-size:11.4px;">기능잔기용량(FRC)을 늘릴 수 있음!</span>
+              · <span id="mv-peep-row" style="display:inline-block;border-radius:6px;padding:1px 4px;transition:background 0.4s;"><span style="color:#FEF08A;font-weight:800;">PEEP (호기말양압)</span></span> <span style="font-size:10px;color:#94A3B8;">(23·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호기말에 설정 양압 적용</span> → <span style="color:#7DD3FC;font-size:11.4px;">기능잔기용량(FRC)을 늘릴 수 있음!</span>
             </div>
           </div>
 
@@ -5929,13 +5930,48 @@
             <strong style="font-size:14px;color:#F9A8D4;">④ 합병증 및 중재 <span style="font-size:10.5px;color:#94A3B8;">(14·16·18)</span></strong>
             <div style="font-size:11.9px;line-height:1.76;color:#E2E8F0;">
               · <strong>심장</strong> : 저혈압 <span style="font-size:10px;color:#94A3B8;">(23)</span> (흉강내압↑ → 정맥귀환량↓ → 심박출량↓) · 간호: <strong>Valsalva 방지</strong>(변비 예방)<br>
-              · <strong>폐</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">기압상해</span> <span style="font-size:10px;color:#94A3B8;">(18·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> (기흉·피하기종) · 용량상해 · 산/염기 불균형 · 간호: 적절한 교체, 체액/전해질 교정<br>
+              · <strong>폐</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">기압상해</span> <span style="font-size:10px;color:#94A3B8;">(18·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> (기흉·피하기종·<strong>기관변위</strong>) · 용량상해 · 산/염기 불균형 · 간호: 적절한 교체, 체액/전해질 교정<br>
               · <strong>위장관</strong> : 스트레스성 궤양(약 25% · 제산제, H₂차단제 tagamet/zantac) · 영양분 흡수 부전(호흡근 허약 → 균형 식이 비경구/비위관)<br>
               · <strong>감염</strong> : 폐렴 · 간호: 손 씻기, 구강간호, 흉부물리요법, 체위배액<br>
               · <strong>근육</strong> : 부동으로 근육 소모 · 간호: 적절한 운동, 조기이상<br>
               · <strong>인공호흡기 의존</strong> : 중단 어려움 · 간호: 원인 제거하여 호흡 증진
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div id="resp-panel-fio2" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="padding:14px 13px;gap:10px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:6px;">
+          <strong style="font-size:15px;color:#7DD3FC;">FiO₂ 계산 공식 (국시 필수!)</strong>
+          <span style="font-size:11px;color:#94A3B8;">대기 중 O₂ = 21%</span>
+        </div>
+        <div style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.36);border-radius:11px;padding:10px 12px;font-size:12.6px;line-height:1.74;color:#E0F2FE;">
+          <strong>비강캐뉼라 공식</strong> : <span style="color:#FEF08A;font-weight:900;">FiO₂(%) = 20 + (4 × 유량 L/분)</span><br>
+          <span style="font-size:11.6px;color:#BAE6FD;">암기 팁: <strong>1 L/분당 +4%씩!</strong> (21%에서 출발 → 1L=24%, 2L=28% … 6L=44%)</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.24);border-radius:11px;padding:11px;">
+          <div style="font-size:12px;color:#CBD5E1;font-weight:700;">비강캐뉼라 유량 선택 (1~6 L/분)</div>
+          <div id="fio2-chip-bar" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;">
+            <button type="button" class="ctd-tab-btn fio2-chip" data-l="1">1L</button>
+            <button type="button" class="ctd-tab-btn fio2-chip active" data-l="2">2L</button>
+            <button type="button" class="ctd-tab-btn fio2-chip" data-l="3">3L</button>
+            <button type="button" class="ctd-tab-btn fio2-chip" data-l="4">4L</button>
+            <button type="button" class="ctd-tab-btn fio2-chip" data-l="5">5L</button>
+            <button type="button" class="ctd-tab-btn fio2-chip" data-l="6">6L</button>
+          </div>
+          <div id="fio2-result" style="text-align:center;padding:8px 6px;border-radius:9px;background:rgba(30,41,59,0.9);border:1px solid rgba(251,191,36,0.34);font-size:13px;color:#FDE68A;line-height:1.6;">
+            <strong>2 L/분</strong> → FiO₂ <strong style="font-size:18px;color:#FEF08A;">28%</strong><br>
+            <span style="font-size:11.2px;color:#94A3B8;">계산: 20 + (4 × 2) = 28%</span>
+          </div>
+        </div>
+        <div style="font-size:12px;line-height:1.8;color:#E2E8F0;border-top:1px dashed rgba(148,163,184,0.28);padding-top:8px;">
+          <strong style="color:#FDE68A;">장치별 FiO₂ 한눈에 정리</strong><br>
+          · <strong>비강캐뉼라</strong> : 1~6 L/분 → <strong>24~44%</strong> (1L마다 +4%)<br>
+          · <strong>단순마스크</strong> : 5~8 L/분 → <strong>40~60%</strong><br>
+          · <strong>부분재호흡 마스크</strong> : 6~10 L/분 → <strong>60~90%</strong><br>
+          · <strong>비재호흡 마스크</strong> : 6~15 L/분 → <strong>90~100%</strong><br>
+          · <strong>벤츄리 마스크</strong> : <span style="color:#7DD3FC;font-weight:800;">가장 정확한 FiO₂!</span> (어댑터 색·눈금 고정)
         </div>
       </div>
     </div>
@@ -9342,7 +9378,8 @@
       upper: document.getElementById("resp-panel-upper"),
       lower: document.getElementById("resp-panel-lower"),
       dx: document.getElementById("resp-panel-dx"),
-      o2vent: document.getElementById("resp-panel-o2vent")
+      o2vent: document.getElementById("resp-panel-o2vent"),
+      fio2: document.getElementById("resp-panel-fio2")
     };
     respSubBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -12113,6 +12150,44 @@
   });
   if (closeBtn) closeBtn.addEventListener("click", closePop);
   window.addEventListener("resize", () => { if (pop.style.display === "flex" && activeBtn) openFor(activeBtn); });
+})();
+</script>
+<script>
+(function(){
+  // ARDS PEEP -> Mechanical Ventilation > PEEP jump
+  const jumpBtn = document.getElementById("ards-peep-jump");
+  if (jumpBtn) {
+    jumpBtn.addEventListener("click", () => {
+      const o2Btn = document.querySelector('#resp-subcat-bar .subcat-btn[data-respsub="o2vent"]');
+      if (o2Btn) o2Btn.click();
+      const mvAccBtn = document.querySelector('[data-meds-target="resp-mech-vent"]');
+      const mvBox = document.getElementById("resp-mech-vent");
+      if (mvBox && mvBox.style.display === "none" && mvAccBtn) mvAccBtn.click();
+      setTimeout(() => {
+        const peepRow = document.getElementById("mv-peep-row");
+        if (peepRow) {
+          peepRow.scrollIntoView({ behavior: "smooth", block: "center" });
+          peepRow.style.background = "rgba(251,191,36,0.34)";
+          setTimeout(() => { peepRow.style.background = ""; }, 1800);
+        }
+      }, 120);
+    });
+  }
+
+  // FiO2 calculator chips (1~6 L/min)
+  const chips = document.querySelectorAll(".fio2-chip");
+  const res = document.getElementById("fio2-result");
+  if (chips.length && res) {
+    chips.forEach(btn => {
+      btn.addEventListener("click", () => {
+        chips.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const l = parseInt(btn.getAttribute("data-l"), 10) || 2;
+        const fio2 = 20 + 4 * l;
+        res.innerHTML = `<strong>${l} L/분</strong> → FiO₂ <strong style="font-size:18px;color:#FEF08A;">${fio2}%</strong><br><span style="font-size:11.2px;color:#94A3B8;">계산: 20 + (4 × ${l}) = ${fio2}%</span>`;
+      });
+    });
+  }
 })();
 </script>
 </body>
