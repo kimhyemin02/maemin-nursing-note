@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 21:23</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 21:48</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5987,17 +5987,155 @@
   </div>
 
   <section id="view-gi" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="위장관">
-    <div id="gi-panel-exam" style="display:flex;flex-direction:column;gap:10px;">
-      <div class="elyte-card" style="padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">신체사정</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+    <div id="gi-panel-exam" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:9px;padding:13px;">
+        <strong style="font-size:15px;color:#FEF08A;">1. 위장관계 구조 · 기능</strong>
+        <div class="tamp-list" style="gap:9px;">
+          <div class="tamp-row" style="grid-template-columns:52px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">구강</span>
+            <div class="tamp-body" style="line-height:1.68;">미각 수용체, 침샘(설하선·악하선·이하선) → <strong>아밀라아제</strong>(소화효소) 분비 · 타액 정상 <strong>1,000~1,500 mL/일</strong></div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:52px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">식도</span>
+            <div class="tamp-body" style="line-height:1.68;">구강~위 연결 통로 · 연하작용(인두 → 식도 → 위) · 연동운동 이동, 위로 들어가면 괄약근 닫힘</div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:52px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">위</span>
+            <div class="tamp-body" style="line-height:1.68;">
+              소화액 분비 · 음식물 저장<br>
+              · <strong>가스트린</strong> → 염산분비 촉진 / <strong>점액세포</strong> → 염산에 의한 자가소화 방지<br>
+              · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">내적인자 → Vit.B₁₂와 결합</span>, 소장으로 이동<br>
+              · <strong>펩시노겐</strong> → 단백질 분해
+            </div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:52px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">소장</span>
+            <div class="tamp-body" style="line-height:1.68;">십이지장 · 공장 · 회장 · 상장간막 동맥에서 혈액 공급 · 각종 영양소·전해질·비타민 <strong>대부분 소장에서 흡수</strong></div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:52px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">대장</span>
+            <div class="tamp-body" style="line-height:1.68;">맹장 · 결장 · 직장 · 점액(대장벽 보호) · 확산에 의한 <strong>수분 흡수</strong> · 대변 형성 · <strong>Vit.B · Vit.K 합성</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:10px;padding:13px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15px;color:#FEF08A;">2. 위장관계 신체사정</strong>
+          <span style="font-size:11px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:2px 8px;">13 · 14 · 15</span>
+        </div>
+        <div class="tamp-list" style="gap:8px;">
+          <div class="tamp-row" style="grid-template-columns:60px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">구강·혀</span>
+            <div class="tamp-body" style="line-height:1.68;">타액 분비, 저작/연하능력 사정 · 움직임·입술색·모양·부종 관찰</div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:60px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#FDA4AF;">복부 순서</span>
+            <div class="tamp-body" style="line-height:1.68;"><span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">시진 → 청진 → 타진 → 촉진</span> (청진 먼저!)</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px;">
+          <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(125,211,252,0.28);border-radius:10px;padding:9px 10px;">
+            <div style="font-size:11.5px;font-weight:800;color:#7DD3FC;margin-bottom:3px;">우상복부 (RUQ)</div>
+            <div style="font-size:12px;color:#E2E8F0;line-height:1.55;">간, 담낭, 십이지장, 우측신장, 우결장곡</div>
+          </div>
+          <div style="background:rgba(167,139,250,0.08);border:1px solid rgba(196,181,253,0.28);border-radius:10px;padding:9px 10px;">
+            <div style="font-size:11.5px;font-weight:800;color:#C4B5FD;margin-bottom:3px;">좌상복부 (LUQ)</div>
+            <div style="font-size:12px;color:#E2E8F0;line-height:1.55;">위, 비장, 좌측신장, 췌장, 좌결장곡</div>
+          </div>
+          <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(110,231,183,0.28);border-radius:10px;padding:9px 10px;">
+            <div style="font-size:11.5px;font-weight:800;color:#6EE7B7;margin-bottom:3px;">우하복부 (RLQ)</div>
+            <div style="font-size:12px;color:#E2E8F0;line-height:1.55;">맹장, 충수돌기, 우측 난소 &amp; 난관</div>
+          </div>
+          <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(253,224,71,0.28);border-radius:10px;padding:9px 10px;">
+            <div style="font-size:11.5px;font-weight:800;color:#FDE68A;margin-bottom:3px;">좌하복부 (LLQ)</div>
+            <div style="font-size:12px;color:#E2E8F0;line-height:1.55;">S상 결장, 좌측 난소 &amp; 난관</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div id="gi-panel-dx" style="display:none;flex-direction:column;gap:10px;">
-      <div class="elyte-card" style="padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">진단검사</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+    <div id="gi-panel-dx" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+      <div class="elyte-card" style="gap:8px;padding:13px;">
+        <strong style="font-size:15px;color:#FEF08A;">1. 임상병리 · 잠혈검사</strong>
+        <div class="tamp-list" style="gap:8px;">
+          <div class="tamp-row" style="grid-template-columns:64px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">임상병리</span>
+            <div class="tamp-body" style="line-height:1.68;"><strong>CEA, CA19-9</strong> → 위장관계 암 사정</div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:64px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">잠혈검사</span>
+            <div class="tamp-body" style="line-height:1.68;">대변검사(위장출혈 확인 가능) · 양성 = 변에 혈액이 섞여 있음</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:10px;padding:13px;">
+        <strong style="font-size:15px;color:#FEF08A;">2. 내시경 검사</strong>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px 11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:14px;color:#BAE6FD;">상부 위장관 내시경 검사</strong>
+              <span style="font-size:10.5px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:1px 7px;">14 · 18</span>
+            </div>
+            <div style="font-size:12.2px;color:#CBD5E1;line-height:1.7;">
+              · <strong>적응증</strong> : 급/만성 위장관 출혈, 악성빈혈, 식도손상, 흉부하 통증, 상복부 불편감 등<br>
+              · <strong>검사 전</strong> : 동의서 · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">8시간 이상 금식</span><br>
+              &nbsp;&nbsp;- 구개반사 예방 위해 국소 마취 → <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">구개반사 돌아올 때까지 금식</span><br>
+              &nbsp;&nbsp;- <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span> 투여 → 분비물 및 위 운동 억제 (18)<br>
+              · <strong>검사 후</strong> : 수면 시 회복실 휴식, 보호자 동반 귀가, 당일 운전 금지 · 천공·출혈·발열·호흡곤란·연하곤란 사정
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px 11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:14px;color:#BAE6FD;">대장 내시경 검사</strong>
+              <span style="font-size:10.5px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:1px 7px;">13 · 21</span>
+            </div>
+            <div style="font-size:12.2px;color:#CBD5E1;line-height:1.7;">
+              · <strong>목적</strong> : 항문~맹장 전체 관찰 → 대장암·염증성 장질환 진단/치료<br>
+              · <strong>검사 전 (13)</strong> : 동의서 · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">수일 전부터 씨 있는 과일 · 단단한 섬유질 채소 섭취 금지</span><br>
+              &nbsp;&nbsp;- 전날 <strong>전 유동식 → 대개 자정부터 금식</strong><br>
+              &nbsp;&nbsp;- 사전에 관장약 복용, 필요 시 관장 · 체위: <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">좌측위에서 무릎 구부림</span><br>
+              · <strong>검사 후 (21)</strong> : 공기주입으로 약간의 복부 불편감 가능 · 천공(심한 복통), 출혈, 발열, 활력징후 변화 사정
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:10px 11px;">
+            <strong style="font-size:14px;color:#BAE6FD;display:block;margin-bottom:5px;">캡슐내시경 검사</strong>
+            <div style="font-size:12.2px;color:#CBD5E1;line-height:1.7;">
+              · 말단회장을 포함한 소장 전체 확인 (기존 내시경으로 원인 못 찾은 출혈)<br>
+              · <strong>검사 전</strong> : 8시간 이상 금식<br>
+              · <strong>검사 방법</strong> : <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">캡슐 삼키고 4시간 후부터 식사 가능</span> · 대변으로 자연 배출
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="elyte-card" style="gap:9px;padding:13px;">
+        <strong style="font-size:15px;color:#FEF08A;">3. 방사선 검사 · 24시간 pH</strong>
+        <div class="tamp-list" style="gap:10px;">
+          <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">상부위장관<br>조영술 (16)</span>
+            <div class="tamp-body" style="line-height:1.7;">
+              · <strong>바륨(조영제)</strong>으로 식도 하부·위·십이지장 연속 촬영<br>
+              · <strong>전</strong> : 전날 자정부터 금식 · 바륨 배출로 <strong>변이 회백색</strong>임을 알림<br>
+              · <strong>후</strong> : <span style="color:#86EFAC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">수분섭취 격려</span> → 바륨배출 촉진, 대변매복 예방
+            </div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#7DD3FC;">하부위장관<br>조영술</span>
+            <div class="tamp-body" style="line-height:1.7;">
+              · 직장카테터로 바륨 주입<br>
+              · <strong>전</strong> : 전날 자정부터 금식 · 검사 당일 청결관장 또는 좌약 삽입<br>
+              · <strong>후</strong> : <span style="color:#86EFAC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">수분섭취 격려</span> → 바륨배출 촉진
+            </div>
+          </div>
+          <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:10px;">
+            <span class="tamp-label" style="color:#FDE68A;">보행성 24시간<br>pH 측정</span>
+            <div class="tamp-body" style="line-height:1.7;"><span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">위식도 역류질환(GERD) 진단에 매우 유용</span> · 24시간 동안 식도 pH 기록</div>
+          </div>
+        </div>
       </div>
     </div>
 
