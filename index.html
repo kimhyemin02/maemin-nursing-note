@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:19</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:21</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5806,8 +5806,54 @@
           <span>2. 기계환기</span>
           <span class="meds-acc-chev">▾</span>
         </button>
-        <div id="resp-mech-vent" class="meds-group-box" style="display:none;flex-direction:column;gap:8px;">
-          <div style="font-size:12.4px;color:#94A3B8;padding:4px 2px;">기계환기 사진 보내 주면 바로 채울게!</div>
+        <div id="resp-mech-vent" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+          <div class="elyte-card" style="padding:13px;gap:8px;">
+            <strong style="font-size:14px;color:#FEF08A;">① 기관 내 삽관 · 일반 간호</strong>
+            <div style="font-size:12px;line-height:1.76;color:#E2E8F0;">
+              · <strong>기관 내 삽관</strong> : 자발호흡이 힘들어 인공호흡기 적용 시 <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">기도 확보를 위해 시행</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span><br>
+              · <span style="color:#7DD3FC;font-weight:800;">14일 이상</span> 적용 시 → <strong>기관절개술</strong> 시행 (감염 위험↓)<br>
+              · <strong>위치 확인</strong> : 흉부 X선 촬영 + 양쪽 호흡음 청진<br>
+              · <strong>간호</strong> : 호흡양상 · 활력징후/SpO₂/ABGA · 분비물 관찰 · 종이/펜/컴퓨터 의사소통 · 경보 즉시 사정<br>
+              · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">필요시마다 흡인</span> <span style="color:#7DD3FC;font-size:11.3px;">(기도 그르렁 → 흡인!)</span> · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">구강간호</span> (구내염·폐렴 예방)
+            </div>
+          </div>
+
+          <div class="elyte-card" style="padding:13px;gap:8px;border-color:rgba(251,191,36,0.34);">
+            <strong style="font-size:14px;color:#FDE68A;">② 인공호흡기 경보음 <span style="font-size:10.5px;color:#94A3B8;">(18·24·25)</span></strong>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.72;color:#E2E8F0;">
+              <div style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.36);border-radius:9px;padding:8px 10px;">
+                <strong style="color:#FDA4AF;">고압경보음</strong> <span style="font-size:10px;color:#94A3B8;">(25)</span> : 기관내관 <strong>막힘·자극으로 압력↑</strong><br>
+                <span style="font-size:11.5px;color:#CBD5E1;">기침, 오심, 기도분비물↑, 관을 깨묾, 불안 저항, 기흉, 기도협착, 삽입위치 이탈, 배관 꼬임, 관의 물 고임</span>
+              </div>
+              <div style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.36);border-radius:9px;padding:8px 10px;">
+                <strong style="color:#7DD3FC;">저압경보음</strong> <span style="font-size:10px;color:#94A3B8;">(24)</span> : 기관내관 <strong>압력↓</strong><br>
+                <span style="font-size:11.5px;color:#CBD5E1;">인공호흡기 회로에 <strong>새는 부위</strong> 있음, 기관내관·기관절개관 <strong>커프가 샘</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="elyte-card" style="padding:13px;gap:8px;border-color:rgba(110,231,183,0.34);">
+            <strong style="font-size:14px;color:#6EE7B7;">③ 인공호흡기 적용 모드</strong>
+            <div style="font-size:12px;line-height:1.76;color:#E2E8F0;">
+              · <strong>CMV (강제조절환기)</strong> : 환자 호흡 무관 설정 범위로 환기 제공<br>
+              · <strong>SIMV (동시성간헐적강제환기)</strong> : 자발호흡에 맞춰 설정 범위로 환기 제공<br>
+              · <strong>CPAP (지속성양압호흡)</strong> <span style="font-size:10px;color:#94A3B8;">(23)</span> : 자발호흡 환자만 · 지속적 양압 제공<br>
+              · <strong>PSV (압력보조환기)</strong> : 자발호흡 환자만 · 설정 흡기압까지 환기 보조<br>
+              · <span style="color:#FEF08A;font-weight:800;">PEEP (호기말양압)</span> <span style="font-size:10px;color:#94A3B8;">(23·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호기말에 설정 양압 적용</span> → <span style="color:#7DD3FC;font-size:11.4px;">기능잔기용량(FRC)을 늘릴 수 있음!</span>
+            </div>
+          </div>
+
+          <div class="elyte-card" style="padding:13px;gap:8px;">
+            <strong style="font-size:14px;color:#F9A8D4;">④ 합병증 및 중재 <span style="font-size:10.5px;color:#94A3B8;">(14·16·18)</span></strong>
+            <div style="font-size:11.9px;line-height:1.76;color:#E2E8F0;">
+              · <strong>심장</strong> : 저혈압 <span style="font-size:10px;color:#94A3B8;">(23)</span> (흉강내압↑ → 정맥귀환량↓ → 심박출량↓) · 간호: <strong>Valsalva 방지</strong>(변비 예방)<br>
+              · <strong>폐</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">기압상해</span> <span style="font-size:10px;color:#94A3B8;">(18·26)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> (기흉·피하기종) · 용량상해 · 산/염기 불균형 · 간호: 적절한 교체, 체액/전해질 교정<br>
+              · <strong>위장관</strong> : 스트레스성 궤양(약 25% · 제산제, H₂차단제 tagamet/zantac) · 영양분 흡수 부전(호흡근 허약 → 균형 식이 비경구/비위관)<br>
+              · <strong>감염</strong> : 폐렴 · 간호: 손 씻기, 구강간호, 흉부물리요법, 체위배액<br>
+              · <strong>근육</strong> : 부동으로 근육 소모 · 간호: 적절한 운동, 조기이상<br>
+              · <strong>인공호흡기 의존</strong> : 중단 어려움 · 간호: 원인 제거하여 호흡 증진
+            </div>
+          </div>
         </div>
       </div>
     </div>
