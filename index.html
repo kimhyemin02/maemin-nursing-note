@@ -5639,7 +5639,7 @@
             ② 인공호흡기로 <button type="button" id="ards-peep-jump" class="elyte-sign-badge compact" title="기계환기 > PEEP로 이동">호기말양압(PEEP) 적용 ↗</button> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> <span style="color:#7DD3FC;font-size:11.3px;">(기능잔기용량 늘림!)</span><br>
             &nbsp;&nbsp;→ 기도 허탈 방지 (합병증으로 <strong>기흉</strong> 가능 → 폐음 자주 사정)<br>
             ③ 급속히 진행되므로 <strong>조기 발견</strong>이 가장 중요<br>
-            ④ <button type="button" class="inline-drug" data-medjump="adult-meds-immuno">corticosteroids(스테로이드)</button> · <button type="button" class="inline-drug amber" data-medjump="adult-meds-abx">항생제</button> · 수액요법<br>
+            ④ <button type="button" class="inline-drug" data-medjump="adult-meds-immuno">corticosteroids(스테로이드)</button> · <button type="button" class="inline-drug amber" data-medjump="adult-meds-antibiotic">항생제</button> · 수액요법<br>
             ⑤ 활력징후 · 폐모세혈관쐐기압 · 섭취량/배설량(I/O) 측정<br>
             ⑥ 무균법 · 철저한 손 씻기 · 위관영양/비경구 영양 공급<br>
             ⑦ 정서적 지지, 침상안정·휴식, 좌위 · <strong>입술 오므리기 호흡법</strong> 교육(피로↓)
@@ -6972,27 +6972,62 @@
         <span class="meds-acc-chev">▾</span>
       </button>
       <div id="adult-meds-antibiotic" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
-        <div class="elyte-card" style="gap:8px;">
-          <strong style="font-size:14px;color:#FDE68A;">1. 반코마이신 (Vancomycin)</strong>
-          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
-            · MRSA 등 중증 감염 · 너무 빨리 주입 시 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">레드맨 증후군</span>(안면/상체 홍조·가려움) → <strong>천천히 IV 주입!</strong><br>
-            · 부작용 : <strong>신독성 · 이독성</strong> (혈중 최저농도 확인)
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">1. 반코마이신 (Vancomycin)</strong>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>적응</strong> : MRSA 등 중증 그람양성균 감염<br>
+            · 너무 빨리 IV 주입 시 <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">레드맨 증후군</span>(안면/상체 홍조·가려움) → <strong>천천히 주입!</strong><br>
+            · <strong>부작용</strong> : <span style="color:#FDA4AF;font-weight:800;">신독성 · 이독성</span> (혈중 최저농도 Trough level 확인)
           </div>
         </div>
-        <div class="elyte-card" style="gap:8px;">
-          <strong style="font-size:14px;color:#FDE68A;">2. 페니실린 · 세팔로스포린계</strong>
-          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
-            · 투여 전 알레르기 확인 · <strong>과민반응(아나필락시스)</strong> 주의 · 교차알레르기 확인
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">2. 페니실린계</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">암피실린(Ampicillin) · 아목시실린(Amoxicillin) · 피페라실린</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>투여 전 필수</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">알레르기 확인 · 피부반응검사(AST)</span><br>
+            · <strong>부작용</strong> : <span style="color:#FDA4AF;font-weight:800;">과민반응(아나필락시스)</span> → 알레르기 시 마크로라이드 대체!
           </div>
         </div>
-        <div class="elyte-card" style="gap:8px;">
-          <strong style="font-size:14px;color:#FDE68A;">3. 아미노글리코사이드계 (겐타마이신 등)</strong>
-          <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
-            · 대표 부작용 : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">신독성 · 이독성</span> (소변량·이명·청력 저하 사정)
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">3. 세팔로스포린계</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">세파졸린(1세대) · 세프트리악손(3세대) · 세페핌(4세대)</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>주의</strong> : 페니실린과 <span style="color:#FDE68A;font-weight:800;">교차알레르기</span> 가능성 확인<br>
+            · <strong>부작용</strong> : 위장장애 · 신독성 · 과민반응
           </div>
         </div>
-        <div style="font-size:11.8px;color:#7DD3FC;padding:2px 4px;line-height:1.5;">
-          · <strong>공통 원칙</strong> : 가능하면 <strong>균배양 검사 후</strong> 투여 · 증상 호전돼도 <strong>처방 일수 끝까지 복용</strong>(내성 예방)
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">4. 마크로라이드계</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">에리스로마이신(Erythromycin) · 아지스로마이신 · 클래리트로마이신</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>특징</strong> : <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">페니실린 알레르기 환자 대체약!</span> (비정형 폐렴 등)<br>
+            · <strong>부작용</strong> : 위장장애 · 간독성 · QT 연장 주의
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">5. 아미노글리코사이드계</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">겐타마이신(Gentamicin) · 아미카신(Amikacin) · 토브라마이신</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>대표 부작용</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">신독성 · 이독성</span> (소변량·BUN/Cr·이명·청력 저하 사정)
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">6. 퀴놀론계 (Fluoroquinolone)</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">시프로플록사신(Ciprofloxacin) · 레보플록사신(Levofloxacin)</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>부작용 · 주의</strong> : <span style="color:#FDA4AF;font-weight:800;">건(아킬레스건) 파열 위험</span> · 광과민성 · 소아/임부 금기
+          </div>
+        </div>
+        <div class="elyte-card" style="gap:6px;padding:11px 13px;">
+          <strong style="font-size:14.5px;color:#FEF08A;">7. 테트라사이클린계</strong>
+          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">독시사이클린(Doxycycline) · 미노사이클린</div>
+          <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+            · <strong>금기 · 주의</strong> : <span style="color:#FDA4AF;font-weight:800;">8세 미만 · 임부 금기</span> (치아 변색 · 뼈 성장 저해)<br>
+            · 광과민성 · <strong>우유/제산제/철분제와 동시 복용 금지</strong> (흡수 저하!)
+          </div>
+        </div>
+        <div style="font-size:11.8px;color:#7DD3FC;padding:4px 4px;line-height:1.65;">
+          · <strong>공통 원칙</strong> : 가능하면 <strong>균배양 검사 후</strong> 투여 · 증상 호전돼도 <strong>처방 일수 끝까지 복용</strong>(내성 예방) · 이차감염(칸디다증 · 설사) 관찰
         </div>
       </div>
     </div>
