@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 12:58</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 13:10</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2533,6 +2533,7 @@
     <button type="button" class="subcat-btn" data-subcat="ihd" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">허혈성 심질환</button>
     <button type="button" class="subcat-btn" data-subcat="valve" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">판막성 심질환</button>
     <button type="button" class="subcat-btn" data-subcat="tamponade" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">심낭압전</button>
+    <button type="button" class="subcat-btn" data-subcat="heart_quiz" style="font-size:12px;padding:6px 13px;letter-spacing:-0.01em;">📝 문제 풀어보기</button>
   </div>
 
   <div class="subcat-bar" id="ihd-subcat-bar" style="display:none;margin-top:-2px;" aria-label="허혈성 심질환 세부 주제">
@@ -2958,27 +2959,6 @@
         </div>
       </div>
 
-      <section class="panel" id="quiz-panel">
-        <h2 class="panel-title" style="font-size:15px;">
-          <span>문제 풀어보기</span>
-          <span style="display:flex;align-items:center;gap:7px;min-width:0;">
-            <span id="quiz-source" style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:-0.01em;white-space:nowrap;"></span>
-            <span class="quiz-progress" id="quiz-progress">1 / 5</span>
-          </span>
-        </h2>
-        <p class="quiz-question" id="quiz-question"></p>
-        <div class="quiz-box" id="quiz-box" style="display:none;"></div>
-        <div class="quiz-options" id="quiz-options"></div>
-        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
-          <div class="quiz-verdict" id="quiz-verdict"></div>
-          <div id="quiz-explain"></div>
-        </div>
-        <div class="quiz-nav">
-          <button type="button" class="ctrl-btn" id="quiz-prev">이전 문제</button>
-          <button type="button" class="ctrl-btn" id="quiz-next">다음 문제</button>
-        </div>
-      </section>
-
       <div class="tip-box">
         <strong>국시 핵심 함정!</strong><br>
         <strong>폐동맥</strong>은 ‘동맥’이지만 심장에서 나가는 <strong>정맥혈(파란 피)</strong>이 흐르고, <strong>폐정맥</strong>은 ‘정맥’이지만 폐에서 산소를 채워 오는 <strong>동맥혈(빨간 피)</strong>이 흘러요.
@@ -3326,33 +3306,6 @@
             · <strong>식이</strong> (저염식이, 콜레스테롤 조절)<br>
             · <strong>운동</strong> (<button type="button" class="inline-drug amber" data-open-ntg="true">NTG</button> 항상 들고 다니기, 무리한 운동 피하기, 호흡곤란 및 흉통과 심박수 증가가 있을 경우 운동 중지)
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
-      <button type="button" class="meds-acc-btn" data-meds-target="angina-acc-quiz" aria-expanded="false" style="border-color:rgba(251,191,36,0.48);">
-        <span>📝 협심증 문제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">선지별 해설 포함</span></span>
-        <span class="meds-acc-chev">▾</span>
-      </button>
-      <div id="angina-acc-quiz" class="panel" style="display:none;">
-        <h2 class="panel-title" style="font-size:15px;">
-          <span>문제 풀어보기</span>
-          <span style="display:flex;align-items:center;gap:7px;min-width:0;">
-            <span id="angina-quiz-source" style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:-0.01em;white-space:nowrap;"></span>
-            <span class="quiz-progress" id="angina-quiz-progress">1 / 17</span>
-          </span>
-        </h2>
-        <p class="quiz-question" id="angina-quiz-question"></p>
-        <div class="quiz-box" id="angina-quiz-box" style="display:none;"></div>
-        <div class="quiz-options" id="angina-quiz-options"></div>
-        <div class="quiz-feedback" id="angina-quiz-feedback" aria-live="polite">
-          <div class="quiz-verdict" id="angina-quiz-verdict"></div>
-          <div id="angina-quiz-explain" style="display:flex;flex-direction:column;gap:4px;line-height:1.6;"></div>
-        </div>
-        <div class="quiz-nav">
-          <button type="button" class="ctrl-btn" id="angina-quiz-prev">이전 문제</button>
-          <button type="button" class="ctrl-btn" id="angina-quiz-next">다음 문제</button>
         </div>
       </div>
     </div>
@@ -3795,6 +3748,41 @@
         <div>· <strong>뜻</strong> : <strong>흡기(숨 들이마실 때)</strong>에 수축기혈압(SBP)이 <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">10 mmHg 이상</span> 뚝 떨어지는 현상</div>
         <div>· <strong>기전</strong> : 흡기 시 흉강 음압 → 우심실 혈류 ↑ → 심실중격이 왼쪽으로 밀림 → <strong>심낭압전</strong>에선 바깥에서 심장이 꽉 눌려 있어 좌심실이 더 못 채워짐 → 심박출량 · 혈압 급감!</div>
         <div style="font-size:11.5px;color:#CBD5E1;">※ 심하면 숨 들이마실 때 요골맥박이 거의 안 만져져!</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-heart-quiz" style="display:none;flex-direction:column;gap:10px;" aria-label="심장 파트 문제 풀어보기">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="subcat-btn active hq-filter-btn" data-hqfilter="all" style="font-size:11.5px;padding:6px 11px;">전체 섞어 풀기</button>
+      <button type="button" class="subcat-btn hq-filter-btn" data-hqfilter="circ" style="font-size:11.5px;padding:6px 11px;">폐순환 · 심부전</button>
+      <button type="button" class="subcat-btn hq-filter-btn" data-hqfilter="ihd" style="font-size:11.5px;padding:6px 11px;">허혈성 심질환</button>
+      <button type="button" class="ctrl-btn" id="hq-reshuffle" style="margin-left:auto;font-size:11.5px;padding:6px 11px;">↻ 다시 섞기</button>
+    </div>
+    <div style="font-size:11.5px;color:#94A3B8;padding:0 2px;word-break:keep-all;">
+      ※ 단원 스포일러 없이 <strong style="color:#FDE68A;">실전 국시처럼 랜덤</strong>으로 섞여요! (부정맥 · 판막성 · 심낭압전 문제는 준비 중)
+    </div>
+    <div class="panel" id="hq-panel">
+      <h2 class="panel-title" style="font-size:15px;">
+        <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span>심장 문제</span>
+          <span id="hq-unit-badge" style="font-size:10.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.4);border-radius:999px;padding:2px 8px;"></span>
+        </span>
+        <span style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <span id="hq-source" style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:-0.01em;white-space:nowrap;"></span>
+          <span class="quiz-progress" id="hq-progress">1 / 22</span>
+        </span>
+      </h2>
+      <p class="quiz-question" id="hq-question" style="word-break:keep-all;"></p>
+      <div class="quiz-box" id="hq-box" style="display:none;word-break:keep-all;"></div>
+      <div class="quiz-options" id="hq-options"></div>
+      <div class="quiz-feedback" id="hq-feedback" aria-live="polite" style="word-break:keep-all;">
+        <div class="quiz-verdict" id="hq-verdict"></div>
+        <div id="hq-explain" style="display:flex;flex-direction:column;gap:4px;line-height:1.65;"></div>
+      </div>
+      <div class="quiz-nav">
+        <button type="button" class="ctrl-btn" id="hq-prev">이전 문제</button>
+        <button type="button" class="ctrl-btn" id="hq-next">다음 문제</button>
       </div>
     </div>
   </section>
@@ -7684,6 +7672,7 @@
     });
     renderQuiz();
   }
+  window.__circQuizItems = quizItems;
 
   // --- Subcat Tab Switch & Live ECG Monitor ---
   const viewCirc = document.getElementById("view-circulation");
@@ -8097,6 +8086,7 @@
   const viewMi = document.getElementById("view-mi");
   const viewValve = document.getElementById("view-valve");
   const viewTamp = document.getElementById("view-tamponade");
+  const viewHeartQuiz = document.getElementById("view-heart-quiz");
   const viewCardioDx = document.getElementById("view-cardio-dx");
   const ihdSubBar = document.getElementById("ihd-subcat-bar");
   const ihdBtns = document.querySelectorAll("#ihd-subcat-bar .subcat-btn");
@@ -8134,6 +8124,7 @@
         if (viewMi) viewMi.style.display = "none";
         if (viewValve) viewValve.style.display = "none";
         if (viewTamp) viewTamp.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         if (viewCardioDx) viewCardioDx.style.display = "none";
         viewArr.classList.add("active");
         ecgActive = true;
@@ -8143,6 +8134,7 @@
         viewArr.classList.remove("active");
         if (viewValve) viewValve.style.display = "none";
         if (viewTamp) viewTamp.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         showIhdView();
@@ -8153,6 +8145,7 @@
         if (viewAngina) viewAngina.style.display = "none";
         if (viewMi) viewMi.style.display = "none";
         if (viewTamp) viewTamp.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         if (viewValve) viewValve.style.display = "flex";
@@ -8163,9 +8156,21 @@
         if (viewAngina) viewAngina.style.display = "none";
         if (viewMi) viewMi.style.display = "none";
         if (viewValve) viewValve.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         if (viewCardioDx) viewCardioDx.style.display = "none";
         ecgActive = false;
         if (viewTamp) viewTamp.style.display = "flex";
+      } else if (target === "heart_quiz") {
+        viewCirc.style.display = "none";
+        viewArr.classList.remove("active");
+        if (ihdSubBar) ihdSubBar.style.display = "none";
+        if (viewAngina) viewAngina.style.display = "none";
+        if (viewMi) viewMi.style.display = "none";
+        if (viewValve) viewValve.style.display = "none";
+        if (viewTamp) viewTamp.style.display = "none";
+        if (viewCardioDx) viewCardioDx.style.display = "none";
+        ecgActive = false;
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "flex";
       } else if (target === "cardio_dx") {
         viewCirc.style.display = "none";
         viewArr.classList.remove("active");
@@ -8174,6 +8179,7 @@
         if (viewMi) viewMi.style.display = "none";
         if (viewValve) viewValve.style.display = "none";
         if (viewTamp) viewTamp.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         ecgActive = false;
         if (viewCardioDx) viewCardioDx.style.display = "flex";
       } else {
@@ -8183,6 +8189,7 @@
         if (viewMi) viewMi.style.display = "none";
         if (viewValve) viewValve.style.display = "none";
         if (viewTamp) viewTamp.style.display = "none";
+        if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
         if (viewCardioDx) viewCardioDx.style.display = "none";
         viewCirc.style.display = "";
         ecgActive = false;
@@ -8586,6 +8593,7 @@
     if (viewMi) viewMi.style.display = "none";
     if (viewValve) viewValve.style.display = "none";
     if (viewTamp) viewTamp.style.display = "none";
+    if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
     if (viewCardioDx) viewCardioDx.style.display = "none";
     ecgActive = false;
   };
@@ -8635,6 +8643,7 @@
           if (viewMi) viewMi.style.display = "none";
           if (viewValve) viewValve.style.display = "none";
           if (viewTamp) viewTamp.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
           if (viewCardioDx) viewCardioDx.style.display = "none";
           ecgActive = true;
         } else if (activeSubVal === "ihd") {
@@ -8642,6 +8651,7 @@
           viewCirc.style.display = "none";
           if (viewValve) viewValve.style.display = "none";
           if (viewTamp) viewTamp.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
           if (viewCardioDx) viewCardioDx.style.display = "none";
           showIhdView();
           ecgActive = false;
@@ -8652,6 +8662,7 @@
           if (viewAngina) viewAngina.style.display = "none";
           if (viewMi) viewMi.style.display = "none";
           if (viewTamp) viewTamp.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
           if (viewCardioDx) viewCardioDx.style.display = "none";
           if (viewValve) viewValve.style.display = "flex";
           ecgActive = false;
@@ -8662,8 +8673,20 @@
           if (viewAngina) viewAngina.style.display = "none";
           if (viewMi) viewMi.style.display = "none";
           if (viewValve) viewValve.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
           if (viewCardioDx) viewCardioDx.style.display = "none";
           if (viewTamp) viewTamp.style.display = "flex";
+          ecgActive = false;
+        } else if (activeSubVal === "heart_quiz") {
+          viewArr.classList.remove("active");
+          viewCirc.style.display = "none";
+          if (ihdSubBar) ihdSubBar.style.display = "none";
+          if (viewAngina) viewAngina.style.display = "none";
+          if (viewMi) viewMi.style.display = "none";
+          if (viewValve) viewValve.style.display = "none";
+          if (viewTamp) viewTamp.style.display = "none";
+          if (viewCardioDx) viewCardioDx.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "flex";
           ecgActive = false;
         } else if (activeSubVal === "cardio_dx") {
           viewArr.classList.remove("active");
@@ -8673,6 +8696,7 @@
           if (viewMi) viewMi.style.display = "none";
           if (viewValve) viewValve.style.display = "none";
           if (viewTamp) viewTamp.style.display = "none";
+          if (viewHeartQuiz) viewHeartQuiz.style.display = "none";
           if (viewCardioDx) viewCardioDx.style.display = "flex";
           ecgActive = false;
         } else {
@@ -10479,6 +10503,179 @@
     renderAnginaQuiz();
   });
   renderAnginaQuiz();
+
+  // --- Unified Heart Quiz Engine (폐순환·심부전 5 + 허혈성 심질환 17 = 22) ---
+  (() => {
+    const circRaw = Array.isArray(window.__circQuizItems) ? window.__circQuizItems : [];
+    const anginaRaw = typeof anginaQuizData !== "undefined" && Array.isArray(anginaQuizData) ? anginaQuizData : [];
+    const circled = ["①", "②", "③", "④", "⑤", "⑥"];
+
+    const fullPool = [
+      ...circRaw.map((item, i) => ({
+        unit: "circ",
+        unitLabel: "폐순환 · 심부전",
+        src: item.src || `폐순환 ${i + 1}`,
+        stem: item.q || "",
+        box: item.box || "",
+        opts: item.opts || [],
+        ans: item.ans,
+        explainHtml: item.explain || "",
+        perOptExp: null
+      })),
+      ...anginaRaw.map((item, i) => ({
+        unit: "ihd",
+        unitLabel: "허혈성 심질환",
+        src: item.src || `허혈성 ${i + 1}`,
+        stem: item.stem || "",
+        box: item.box || "",
+        opts: item.opts || [],
+        ans: item.ans,
+        explainHtml: "",
+        perOptExp: Array.isArray(item.exp) ? item.exp : null
+      }))
+    ];
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const filterBtns = document.querySelectorAll(".hq-filter-btn");
+    const reshuffleBtn = document.getElementById("hq-reshuffle");
+    const unitBadge = document.getElementById("hq-unit-badge");
+    const srcEl = document.getElementById("hq-source");
+    const progEl = document.getElementById("hq-progress");
+    const qEl = document.getElementById("hq-question");
+    const boxEl = document.getElementById("hq-box");
+    const optsEl = document.getElementById("hq-options");
+    const fbEl = document.getElementById("hq-feedback");
+    const verdEl = document.getElementById("hq-verdict");
+    const expEl = document.getElementById("hq-explain");
+    const prevBtn = document.getElementById("hq-prev");
+    const nextBtn = document.getElementById("hq-next");
+
+    if (!qEl || !optsEl) return;
+
+    let curFilter = "all";
+    let deck = [];
+    let idx = 0;
+    let pickedMap = {};
+
+    function buildDeck(filter, doShuffle) {
+      curFilter = filter;
+      const base = filter === "all" ? fullPool : fullPool.filter(x => x.unit === filter);
+      deck = (doShuffle ? shuffleArr(base) : base.slice()).map(item => {
+        const origIndices = item.opts.map((_, k) => k);
+        const optOrder = shuffleArr(origIndices);
+        return {
+          ...item,
+          optOrder,
+          correctPos: optOrder.indexOf(item.ans)
+        };
+      });
+      idx = 0;
+      pickedMap = {};
+      render();
+    }
+
+    function render() {
+      if (!deck.length) return;
+      const q = deck[idx];
+      const picked = pickedMap[idx];
+      if (unitBadge) {
+        if (curFilter === "all" && picked === undefined) {
+          unitBadge.textContent = "실전 랜덤";
+          unitBadge.style.color = "#CBD5E1";
+          unitBadge.style.borderColor = "rgba(148,163,184,0.35)";
+          unitBadge.style.background = "rgba(148,163,184,0.12)";
+        } else {
+          unitBadge.textContent = q.unitLabel;
+          unitBadge.style.color = "#FDE68A";
+          unitBadge.style.borderColor = "rgba(251,191,36,0.4)";
+          unitBadge.style.background = "rgba(245,158,11,0.16)";
+        }
+      }
+      if (srcEl) srcEl.textContent = q.src || "";
+      if (progEl) progEl.textContent = `${idx + 1} / ${deck.length}`;
+      qEl.textContent = q.stem;
+      if (boxEl) {
+        if (q.box) {
+          boxEl.style.display = "block";
+          boxEl.innerHTML = q.box;
+        } else {
+          boxEl.style.display = "none";
+          boxEl.innerHTML = "";
+        }
+      }
+      optsEl.innerHTML = "";
+      q.optOrder.forEach((origIdx, dispIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        const label = circled[dispIdx] || `${dispIdx + 1}.`;
+        btn.textContent = `${label} ${q.opts[origIdx]}`;
+        if (picked !== undefined) {
+          btn.disabled = true;
+          if (dispIdx === q.correctPos) btn.classList.add("correct");
+          else if (dispIdx === picked) btn.classList.add("wrong");
+        }
+        btn.addEventListener("click", () => {
+          if (pickedMap[idx] !== undefined) return;
+          pickedMap[idx] = dispIdx;
+          render();
+        });
+        optsEl.appendChild(btn);
+      });
+
+      if (fbEl) {
+        if (picked !== undefined) {
+          const isOk = picked === q.correctPos;
+          fbEl.classList.add("show");
+          fbEl.classList.toggle("ok", isOk);
+          fbEl.classList.toggle("bad", !isOk);
+          if (verdEl) verdEl.textContent = isOk ? "정답이야! 👏" : `아쉬워! 정답은 ${circled[q.correctPos]}번이야`;
+          if (expEl) {
+            if (q.perOptExp) {
+              expEl.innerHTML = q.optOrder.map((origIdx, dispIdx) => {
+                const raw = (q.perOptExp[origIdx] || "").replace(/^[①②③④⑤⑥]\s*/, "");
+                const color = origIdx === q.ans ? "#6EE7B7" : "#CBD5E1";
+                return `<div style="color:${color};">${circled[dispIdx]} ${raw}</div>`;
+              }).join("");
+            } else {
+              expEl.innerHTML = q.explainHtml;
+            }
+          }
+        } else {
+          fbEl.classList.remove("show", "ok", "bad");
+          if (verdEl) verdEl.textContent = "";
+          if (expEl) expEl.innerHTML = "";
+        }
+      }
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "처음으로" : "다음 문제";
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        buildDeck(btn.getAttribute("data-hqfilter") || "all", true);
+      });
+    });
+    reshuffleBtn?.addEventListener("click", () => buildDeck(curFilter, true));
+    prevBtn?.addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+    nextBtn?.addEventListener("click", () => {
+      if (idx < deck.length - 1) idx++;
+      else idx = 0;
+      render();
+    });
+
+    buildDeck("all", true);
+  })();
 
   // 의견 · 건의함 (Formspree)
   (function () {
