@@ -12625,6 +12625,7 @@
     const favSet = loadFavs();
     window.__qbMasterData = masterData;
     window.__qbGetAnalysis = () => ({ deck: deck.slice(), pickedMap: Object.assign({}, pickedMap) });
+    window.__qbJumpToUnanswered = () => { const first = deck.findIndex((_, k) => pickedMap[k] === undefined); if (first >= 0) { idx = first; render(); } };
     window.__qbGetFavs = () => Array.from(favSet);
     window.__qbAddFav = (qid) => { favSet.add(qid); saveFavs(favSet); const ffb = document.getElementById("qb-fav-filter-btn"); if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`; if (deck.length && deck[idx]?.id === qid) syncFavBtn(qid); };
     window.__qbRemoveFav = (qid) => { favSet.delete(qid); saveFavs(favSet); const ffb = document.getElementById("qb-fav-filter-btn"); if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`; if (deck.length && deck[idx]?.id === qid) syncFavBtn(qid); };
@@ -12770,10 +12771,9 @@
           if (pickedMap[idx] !== undefined) return;
           pickedMap[idx] = pos;
           render();
-          if (deck.length > 0 && Object.keys(pickedMap).length >= deck.length && !window.__qbPopupShownForDeck) {
-            window.__qbPopupShownForDeck = true;
+          if (deck.length > 0 && (idx === deck.length - 1 || Object.keys(pickedMap).length >= deck.length)) {
             setTimeout(() => {
-              if (typeof window.__qbOpenCompletePopup === "function") window.__qbOpenCompletePopup();
+              if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
             }, 350);
           }
         });
@@ -12820,7 +12820,12 @@
       if (idx > 0) { idx -= 1; render(); }
     });
     nextBtn?.addEventListener("click", () => {
-      idx = (idx + 1) % deck.length;
+      if (!deck.length) return;
+      if (idx >= deck.length - 1) {
+        if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
+        return;
+      }
+      idx = idx + 1;
       render();
     });
 
@@ -13371,6 +13376,25 @@
   </div>
 </div>
 
+
+<!-- 미응답 문제 안내 팝업 -->
+<div id="qb-incomplete-popup" role="dialog" aria-modal="true" aria-label="안 푼 문제 안내" style="display:none;position:fixed;inset:0;z-index:1110;background:rgba(2,6,23,0.76);align-items:center;justify-content:center;padding:18px;">
+  <div style="width:min(360px,100%);background:#0F172A;border:1px solid rgba(251,113,133,0.55);border-radius:18px;padding:22px 18px 18px;box-shadow:0 18px 42px rgba(0,0,0,0.55);text-align:center;word-break:keep-all;display:flex;flex-direction:column;gap:13px;">
+    <div style="font-size:30px;line-height:1;">⚠️</div>
+    <div style="font-size:15px;font-weight:800;color:#F8FAFC;line-height:1.58;">
+      아직 안 푼 문제가 있어요! (<span id="qb-inc-count" style="color:#FDA4AF;">0</span>문제)<br>
+      그래도 분석하시겠어요?<br>
+      <span style="font-size:12.5px;font-weight:600;color:#FECACA;">풀지 않은 문제는 오답 처리돼요.</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;width:100%;">
+      <button type="button" id="qb-inc-solve" class="ctrl-btn" style="width:100%;padding:10px 10px;font-size:13px;font-weight:900;background:rgba(56,189,248,0.2);border-color:rgba(56,189,248,0.7);color:#E0F2FE;line-height:1.35;">
+        아니요, 문제 풀게요.<br>
+        <span style="font-size:10.8px;font-weight:600;color:#BAE6FD;">(안 푼 문제가 자동으로 정렬돼요.)</span>
+      </button>
+      <button type="button" id="qb-inc-yes" class="ctrl-btn" style="width:100%;padding:10px 10px;font-size:13px;font-weight:800;border-color:rgba(248,113,113,0.55);color:#FECACA;">네</button>
+    </div>
+  </div>
+</div>
 <!-- 문제 분석 전용 단독 창 -->
 <div id="qb-analysis-view" role="dialog" aria-modal="true" aria-label="문제 분석" style="display:none;position:fixed;inset:0;z-index:1150;background:#0B1120;flex-direction:column;">
   <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(148,163,184,0.24);background:#0F172A;">
@@ -13398,9 +13422,37 @@
   const circled = ["①", "②", "③", "④", "⑤", "⑥"];
   let lastWrongIds = [];
 
+  const incPopup = document.getElementById("qb-incomplete-popup");
+  const incCount = document.getElementById("qb-inc-count");
+  const incSolve = document.getElementById("qb-inc-solve");
+  const incYes = document.getElementById("qb-inc-yes");
+
   window.__qbOpenCompletePopup = () => {
     popup.style.display = "flex";
   };
+  window.__qbTriggerEndCheck = () => {
+    const snap = (typeof window.__qbGetAnalysis === "function") ? window.__qbGetAnalysis() : { deck: [], pickedMap: {} };
+    const total = (snap.deck || []).length;
+    const answered = Object.keys(snap.pickedMap || {}).length;
+    const left = Math.max(0, total - answered);
+    if (total === 0) return;
+    if (left > 0 && incPopup) {
+      if (incCount) incCount.textContent = String(left);
+      incPopup.style.display = "flex";
+    } else {
+      popup.style.display = "flex";
+    }
+  };
+  if (incSolve) incSolve.addEventListener("click", () => {
+    if (incPopup) incPopup.style.display = "none";
+    if (typeof window.__qbJumpToUnanswered === "function") window.__qbJumpToUnanswered();
+  });
+  if (incYes) incYes.addEventListener("click", () => {
+    if (incPopup) incPopup.style.display = "none";
+    renderAnalysis();
+    view.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  });
 
   if (btnNo) btnNo.addEventListener("click", () => {
     popup.style.display = "none";
@@ -13456,7 +13508,7 @@
       detail.style.cssText = `display:none;flex-direction:column;gap:8px;padding:12px 13px;border-radius:11px;background:rgba(15,23,42,0.92);border:1px solid ${bd};font-size:12.5px;color:#E2E8F0;line-height:1.62;`;
 
       const myOrig = pickedPos !== undefined && Array.isArray(q.optOrder) ? q.optOrder[pickedPos] : -1;
-      const myText = myOrig >= 0 ? `${circled[pickedPos] || (pickedPos + 1) + "."} ${q.opts[myOrig]}` : "선택 안 함";
+      const myText = myOrig >= 0 ? `${circled[pickedPos] || (pickedPos + 1) + "."} ${q.opts[myOrig]}` : "선택 안 함 (미응답 · 오답 처리)";
       const ansOrig = q.ans;
       const ansText = `${circled[q.correctPos] || (q.correctPos + 1) + "."} ${q.opts[ansOrig] || ""}`;
 
