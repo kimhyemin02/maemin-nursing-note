@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 13:43</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 13:48</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -7717,9 +7717,9 @@
         ["ST분절", "뚜렷한 상승 (볼록한 묘비 모양)"],
         ["Q파 / T파", "병적 Q파 출현 · T파 역전 진행"],
         ["심근효소", "Troponin I/T · CK-MB 상승"],
-        ["1차 처치", "즉시 PCI(90분) / 혈전용해제(12h 이내) + MONA"]
+        ["1차 처치", "산소 공급(우선!) → PCI(90분) / 혈전용해제(12h 이내) + MONA"]
       ],
-      tip: "<strong>왜 바로 뚫어야 해?</strong><br>완전 폐쇄 상태라 시간이 곧 심근이야! <strong>PCI (가능하면 90분 이내)</strong> 또는 <strong>혈전용해제 (증상 12시간 이내)</strong> + <strong>아스피린 · NTG · 모르핀 · 산소(저산소 시) · 헤파린</strong>을 즉시 시행해.<br><span style='color:#94A3B8;font-size:11.5px;'>※ ST↑의 반대는 <strong>NSTEMI(ST↓·T파 역전)</strong>! 둘 다 Troponin은 ↑, <strong>불안정 협심증</strong>은 Troponin 정상!</span>"
+      tip: "<strong>국시 우선순위 &amp; 재관류!</strong><br>· 흉통 + <strong>호흡곤란</strong> 동반 STEMI → <strong>산소 공급</strong>이 우선! <span style='color:#94A3B8;font-size:11px;'>(단, 임상 지침상 저산소·SpO₂ 90% 미만/호흡곤란 시 투여)</span><br>· 시간 = 심근! <strong>PCI(90분 이내)</strong> 또는 <strong>혈전용해제(12시간 이내)</strong> + <strong>아스피린(씹어 먹기)</strong> · NTG · 모르핀 · 헤파린<br><span style='color:#94A3B8;font-size:11.5px;'>※ 함정 주의: <strong>제세동</strong>은 VF/무맥성 VT에만! <strong>클로피도그렐</strong>은 씹지 말고 아스피린을 씹어 복용!<br>※ ST↑의 반대는 <strong>NSTEMI(ST↓·T파 역전)</strong>! 둘 다 Troponin↑, <strong>불안정 협심증</strong>은 Troponin 정상!</span>"
     },
     nstemi: {
       name: "NSTEMI (비ST분절 상승 심근경색)",
@@ -7928,44 +7928,36 @@
       return 0;
     }
     if (type === "stemi") {
-      // Classic STEMI: P wave + pathologic Q + R wave + prominent convex (tombstone) ST elevation merging into T wave
+      // Smooth continuous STEMI waveform matching classic textbook strip:
+      // P wave -> tiny Q -> sharp R -> J-point elevated (~-0.42) -> flat/convex ST plateau -> drop to slight negative T dip -> baseline
       if (hz <= 0.001) return 0;
       const p = ((t * hz) % 1 + 1) % 1;
-      if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
-      if (p >= 0.17 && p < 0.21) return 0.28 * Math.sin(Math.PI * (p - 0.17) / 0.04); // deep pathologic Q
-      if (p >= 0.21 && p < 0.26) return -0.94 * Math.sin(Math.PI * (p - 0.21) / 0.05); // tall R wave
-      if (p >= 0.26 && p < 0.30) {
-        // J-point stays strongly elevated (no deep S drop)
-        const u = (p - 0.26) / 0.04;
-        return -0.34 - 0.20 * Math.sin(Math.PI * 0.5 * u);
-      }
-      if (p >= 0.30 && p < 0.54) {
-        // Convex "tombstone" ST dome blending into hyperacute T wave
-        const u = (p - 0.30) / 0.24;
-        return -0.54 - 0.14 * Math.sin(Math.PI * u);
-      }
-      if (p >= 0.54 && p < 0.68) {
-        // Smooth descent back to baseline
-        const u = (p - 0.54) / 0.14;
-        return -0.54 * Math.cos(Math.PI * 0.5 * u);
-      }
-      return 0;
+      const gauss = (x, mu, sigma) => Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+      // Baseline-continuous smooth sum (no step discontinuities!)
+      const pWave = -0.15 * gauss(p, 0.08, 0.028);
+      const qDip  =  0.14 * gauss(p, 0.195, 0.012);
+      const rPeak = -0.96 * gauss(p, 0.228, 0.015);
+      // Elevated "flag" ST segment descending slightly from J-point into a shoulder before dropping
+      const stRise = 1 / (1 + Math.exp(-(p - 0.255) / 0.011));
+      const stDrop = 1 / (1 + Math.exp( (p - 0.415) / 0.016));
+      const stPlateau = (-0.43 + 0.07 * (p - 0.26) / 0.15) * (stRise * stDrop);
+      // Subtle negative/biphasic recovery dip right after ST falls below baseline
+      const tDip = 0.24 * gauss(p, 0.485, 0.036);
+      return pWave + qDip + rPeak + stPlateau + tDip;
     }
     if (type === "nstemi") {
-      // Classic NSTEMI: P wave + QRS + horizontal ST depression + inverted T wave
+      // Smooth continuous NSTEMI waveform (no step discontinuities): P -> Q -> R -> S -> flat ST depression -> inverted T
       if (hz <= 0.001) return 0;
       const p = ((t * hz) % 1 + 1) % 1;
-      if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
-      if (p >= 0.18 && p < 0.21) return 0.10 * Math.sin(Math.PI * (p - 0.18) / 0.03);
-      if (p >= 0.21 && p < 0.26) return -0.92 * Math.sin(Math.PI * (p - 0.21) / 0.05);
-      if (p >= 0.26 && p < 0.30) return 0.30 * Math.sin(Math.PI * 0.5 * (p - 0.26) / 0.04); // drop below baseline
-      if (p >= 0.30 && p < 0.44) return 0.28; // flat horizontal ST depression
-      if (p >= 0.44 && p < 0.60) {
-        // inverted T wave dipping further down then back to baseline
-        const u = (p - 0.44) / 0.16;
-        return 0.28 * (1 - u) + 0.34 * Math.sin(Math.PI * u);
-      }
-      return 0;
+      const gauss = (x, mu, sigma) => Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+      const pWave = -0.14 * gauss(p, 0.08, 0.028);
+      const qDip  =  0.10 * gauss(p, 0.195, 0.011);
+      const rPeak = -0.92 * gauss(p, 0.228, 0.015);
+      const stRise = 1 / (1 + Math.exp(-(p - 0.262) / 0.012));
+      const stFall = 1 / (1 + Math.exp( (p - 0.470) / 0.022));
+      const stDep = 0.27 * (stRise * stFall);
+      const tInv  = 0.22 * gauss(p, 0.515, 0.038);
+      return pWave + qDip + rPeak + stDep + tInv;
     }
     if (type === "pacemaker") {
       // Sharp vertical pacing spike right before a wide paced QRS + discordant T wave
