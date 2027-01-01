@@ -2745,7 +2745,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:46</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:47</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -13861,7 +13861,7 @@
     </div>
     <div id="qb-mb-text" style="font-size:13px;color:#E2E8F0;line-height:1.68;"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-      <button type="button" id="qb-mb-skip" class="ctrl-btn" style="font-size:11.3px;padding:7px 10px;color:#CBD5E1;">이해했으니 다시 보지 않기</button>
+      <button type="button" id="qb-mb-skip" class="ctrl-btn" style="font-size:11.3px;padding:7px 10px;color:#CBD5E1;">오늘 그만 보기</button>
       <button type="button" id="qb-mb-go" class="ctrl-btn" style="font-size:12.2px;padding:8px 13px;font-weight:900;background:linear-gradient(120deg,#EA580C,#F97316);border-color:rgba(254,215,170,0.85);color:#FFFBEB;">진행할게요</button>
     </div>
   </div>
@@ -13899,8 +13899,15 @@
   function activate(mode) {
     if (typeof window.__qbSetMode === "function") window.__qbSetMode(mode);
   }
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + day;
+  }
   function isSkipped(mode) {
-    try { return localStorage.getItem(mode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY) === "1"; } catch (_) { return false; }
+    try { return localStorage.getItem(mode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY) === todayStr(); } catch (_) { return false; }
   }
 
   pracBtn.addEventListener("click", (e) => {
@@ -13927,7 +13934,7 @@
   if (closeBtn) closeBtn.addEventListener("click", closeBubble);
   if (skipBtn) skipBtn.addEventListener("click", () => {
     if (!pendingMode) return;
-    try { localStorage.setItem(pendingMode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY, "1"); } catch (_) {}
+    try { localStorage.setItem(pendingMode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY, todayStr()); } catch (_) {}
     const m = pendingMode;
     closeBubble();
     activate(m);
