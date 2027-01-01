@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:20</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:25</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -12190,6 +12190,8 @@
     let deck = [];
     let idx = 0;
     let pickedMap = {};
+    let catchupQueue = null; // array of deck indices left to finish
+    let catchupPos = 0;
 
     function buildDeck(filter, doShuffle) {
       curFilter = filter;
@@ -12227,7 +12229,14 @@
         }
       }
       if (srcEl) srcEl.textContent = q.src || "";
-      if (progEl) progEl.textContent = `${idx + 1} / ${deck.length}`;
+      if (progEl) {
+        if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
+          const doneBefore = deck.length - catchupQueue.length;
+          progEl.textContent = `${Math.min(deck.length, doneBefore + catchupPos + 1)} / ${deck.length}`;
+        } else {
+          progEl.textContent = `${idx + 1} / ${deck.length}`;
+        }
+      }
       qEl.textContent = q.stem;
       if (boxEl) {
         if (q.box) {
@@ -12625,7 +12634,17 @@
     const favSet = loadFavs();
     window.__qbMasterData = masterData;
     window.__qbGetAnalysis = () => ({ deck: deck.slice(), pickedMap: Object.assign({}, pickedMap) });
-    window.__qbJumpToUnanswered = () => { const first = deck.findIndex((_, k) => pickedMap[k] === undefined); if (first >= 0) { idx = first; render(); } };
+    window.__qbJumpToUnanswered = () => {
+      const q = [];
+      for (let k = 0; k < deck.length; k++) {
+        if (pickedMap[k] === undefined) q.push(k);
+      }
+      if (!q.length) return;
+      catchupQueue = q;
+      catchupPos = 0;
+      idx = catchupQueue[0];
+      render();
+    };
     window.__qbGetFavs = () => Array.from(favSet);
     window.__qbAddFav = (qid) => { favSet.add(qid); saveFavs(favSet); const ffb = document.getElementById("qb-fav-filter-btn"); if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`; if (deck.length && deck[idx]?.id === qid) syncFavBtn(qid); };
     window.__qbRemoveFav = (qid) => { favSet.delete(qid); saveFavs(favSet); const ffb = document.getElementById("qb-fav-filter-btn"); if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`; if (deck.length && deck[idx]?.id === qid) syncFavBtn(qid); };
@@ -12700,6 +12719,8 @@
       });
       idx = 0;
       pickedMap = {};
+      catchupQueue = null;
+      catchupPos = 0;
       window.__qbPopupShownForDeck = false;
       window.__qbGetAnalysis = () => ({ deck: deck.slice(), pickedMap: Object.assign({}, pickedMap) });
       render();
@@ -12771,7 +12792,8 @@
           if (pickedMap[idx] !== undefined) return;
           pickedMap[idx] = pos;
           render();
-          if (deck.length > 0 && (idx === deck.length - 1 || Object.keys(pickedMap).length >= deck.length)) {
+          const atCatchupEnd = Array.isArray(catchupQueue) && catchupQueue.length > 0 && catchupPos >= catchupQueue.length - 1;
+          if (deck.length > 0 && (atCatchupEnd || idx === deck.length - 1 || Object.keys(pickedMap).length >= deck.length)) {
             setTimeout(() => {
               if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
             }, 350);
@@ -12803,8 +12825,13 @@
         }
       }
 
-      if (prevBtn) prevBtn.disabled = idx === 0;
-      if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "다 풀었어요!" : "다음 문제";
+      if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
+        if (prevBtn) prevBtn.disabled = catchupPos === 0;
+        if (nextBtn) nextBtn.textContent = catchupPos >= catchupQueue.length - 1 ? "다 풀었어요!" : "다음 문제";
+      } else {
+        if (prevBtn) prevBtn.disabled = idx === 0;
+        if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "다 풀었어요!" : "다음 문제";
+      }
     }
 
     filterBtns.forEach(btn => {
@@ -12817,10 +12844,24 @@
 
     reshuffleBtn?.addEventListener("click", () => buildDeck(curFilter, true));
     prevBtn?.addEventListener("click", () => {
+      if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
+        if (catchupPos > 0) { catchupPos -= 1; idx = catchupQueue[catchupPos]; render(); }
+        return;
+      }
       if (idx > 0) { idx -= 1; render(); }
     });
     nextBtn?.addEventListener("click", () => {
       if (!deck.length) return;
+      if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
+        if (catchupPos >= catchupQueue.length - 1) {
+          if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
+          return;
+        }
+        catchupPos += 1;
+        idx = catchupQueue[catchupPos];
+        render();
+        return;
+      }
       if (idx >= deck.length - 1) {
         if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
         return;
