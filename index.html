@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:40</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:42</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -13014,7 +13014,14 @@
         btn.classList.add("active");
         const l = parseInt(btn.getAttribute("data-l"), 10) || 2;
         const fio2 = 20 + 4 * l;
-     <div id="view-mypage" role="dialog" aria-modal="true" aria-label="마이페이지" style="display:none;position:fixed;inset:0;z-index:950;background:#0B1120;overflow-y:auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom));">
+        res.textContent = `비강캐뉼라 ${l} L/min → 약 ${fio2}%`;
+      });
+    });
+  }
+})();
+</script>
+
+<div id="view-mypage" role="dialog" aria-modal="true" aria-label="마이페이지" style="display:none;position:fixed;inset:0;z-index:950;background:#0B1120;overflow-y:auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom));">
   <div style="max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;word-break:keep-all;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.22);">
       <button type="button" id="mypage-back-btn" class="ctrl-btn" style="font-size:12.5px;padding:7px 12px;border-color:rgba(125,211,252,0.45);color:#BAE6FD;">← 돌아가기</button>
@@ -13103,7 +13110,18 @@
   const patchBtn = document.getElementById("mp-patch-acc-btn");
   const patchBody = document.getElementById("mp-patch-acc-body");
   const patchChev = document.getElementById("mp-patch-chev");
+  const fbBtn = document.getElementById("feedback-btn");
+  const fbOverlay = document.getElementById("feedback-overlay");
   if (!mpBtn || !mpView) return;
+
+  // Bind feedback button directly here too so Formspree modal always opens
+  if (fbBtn && fbOverlay) {
+    fbBtn.addEventListener("click", () => {
+      fbOverlay.classList.add("show");
+      fbOverlay.style.display = "";
+      fbOverlay.setAttribute("aria-hidden", "false");
+    });
+  }
 
   let snapshotIds = [];
   let currentQ = null;
@@ -13117,13 +13135,6 @@
       if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(qid);
       return false;
     } else {
-      try {
-        const raw = localStorage.getItem("qb_favs_v1");
-        const arr = raw ? JSON.parse(raw) : [];
-        if (!arr.includes(qid)) arr.push(qid);
-        localStorage.setItem("qb_favs_v1", JSON.stringify(arr));
-      } catch (_) {}
-      // Refresh via reload of favSet if helper exists
       if (typeof window.__qbAddFav === "function") window.__qbAddFav(qid);
       return true;
     }
@@ -13163,7 +13174,7 @@
         b.type = "button";
         b.className = "quiz-opt";
         b.style.cssText = "text-align:left;width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(255,255,255,0.03);color:#E2E8F0;font-size:12.6px;line-height:1.5;cursor:pointer;";
-        b.textContent = `${circled[i] || (i + 1) + "."} ${optText}`;
+        b.textContent = (circled[i] || (i + 1) + ".") + " " + optText;
         b.addEventListener("click", () => {
           const all = quizOpts.querySelectorAll("button");
           all.forEach((btn, j) => {
@@ -13179,7 +13190,8 @@
             }
           });
           if (quizExp) {
-            quizExp.innerHTML = `<strong>${i === q.ans ? "정답이에요! 🎉" : `아쉬워요! 정답은 ${circled[q.ans] || (q.ans + 1)}번`}</strong><br>${q.explain || ""}`;
+            const msg = i === q.ans ? "정답이에요! 🎉" : ("아쉬워요! 정답은 " + (circled[q.ans] || (q.ans + 1)) + "번");
+            quizExp.innerHTML = "<strong>" + msg + "</strong><br>" + (q.explain || "");
             quizExp.style.display = "block";
           }
         });
@@ -13209,7 +13221,7 @@
       const txt = document.createElement("button");
       txt.type = "button";
       txt.style.cssText = "background:transparent;border:none;padding:0;text-align:left;font-size:12.5px;color:#E2E8F0;line-height:1.5;flex:1;min-width:0;cursor:pointer;";
-      const tag = q.unitLabel ? `<span style="display:inline-block;font-size:10px;font-weight:800;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:1px 6px;margin-right:5px;">${q.unitLabel}</span>` : "";
+      const tag = q.unitLabel ? '<span style="display:inline-block;font-size:10px;font-weight:800;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:1px 6px;margin-right:5px;">' + q.unitLabel + '</span>' : "";
       txt.innerHTML = tag + (q.stem || "");
       txt.addEventListener("click", () => showInlineQuiz(q));
 
@@ -13269,14 +13281,6 @@
   function closeMyPage() {
     mpView.style.display = "none";
     document.body.style.overflow = "";
-  }
-  if (mpBack) mpBack.addEventListener("click", closeMyPage);
-  if (mpSolve) mpSolve.addEventListener("click", () => {
-    closeMyPage();
-    if (typeof window.__qbStartFavQuiz === "function") window.__qbStartFavQuiz();
-  });
-})();
-</script>
   }
   if (mpBack) mpBack.addEventListener("click", closeMyPage);
   if (mpSolve) mpSolve.addEventListener("click", () => {
