@@ -2478,6 +2478,21 @@
     justify-content: center;
   }
   .ny-close-btn:hover { background: rgba(51, 65, 85, 0.85); }
+  @keyframes tbMedsGradShift {
+    0% { background-position: 0% 50%; box-shadow: 0 0 12px rgba(244,114,182,0.22); }
+    50% { background-position: 100% 50%; box-shadow: 0 0 18px rgba(251,191,36,0.34); }
+    100% { background-position: 0% 50%; box-shadow: 0 0 12px rgba(244,114,182,0.22); }
+  }
+  #tb-acc-meds-btn {
+    background: linear-gradient(120deg, rgba(244,63,94,0.28), rgba(251,191,36,0.26), rgba(167,139,250,0.28), rgba(244,63,94,0.28));
+    background-size: 260% 260%;
+    border: 1.5px solid rgba(253,224,71,0.65);
+    animation: tbMedsGradShift 4.5s ease-in-out infinite;
+    color: #FEF9C3;
+  }
+  #tb-acc-meds-btn.active {
+    animation-duration: 6s;
+  }
 </style>
 </head>
 <body>
@@ -2486,7 +2501,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:31</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:35</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5214,21 +5229,21 @@
             <div class="tamp-key">항결핵제 <span style="font-size:9.5px;color:#94A3B8;">(21·24)</span></div>
             <div class="tamp-body" style="line-height:1.78;">
               <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가장 효과적인 방법!</span> 초기 1차 → 실패 시 2차 항결핵제<br>
-              · 1차 약제 <span style="font-size:10px;color:#94A3B8;">(22)</span> : <button type="button" class="inline-drug amber" data-jump-target="adult-meds-antitb" data-jump-group="adult-meds-antitb" data-jump-cat="meds">INH · RFP · PZA · EMB → 약물 보기</button><br>
+              · 1차 약제 <span style="font-size:10px;color:#94A3B8;">(22)</span> : <button type="button" class="inline-drug amber" data-jump-target="adult-meds-antitb" data-jump-group="adult-meds-antitb" data-jump-cat="meds">아이소니아지드 · 리팜핀 · 피라진아마이드 · 에탐부톨 → 약물 보기</button><br>
               · 여러 약물 한꺼번에 복용 → 상승효과, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">내성 발생 줄이기 위함</span><br>
               · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1일 1회 복용</span> : 정해진 시간에 한 번에 모두 복용 → 치료 효과 ↑<br>
               · <strong>장기 복용(6~18개월)</strong>, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공복 시 투여</span> (흡수율 최대)<br>
               · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">2주 정도 복용하면 전염력 현저히 감소</span><br>
-              · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵감염 예방 약제: 이소니아지드(INH), 리팜핀(RFP) 등</span>
+              · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵감염 예방 약제: 아이소니아지드, 리팜핀 등</span>
             </div>
           </div>
           <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
             <div class="tamp-key">부작용 <span style="font-size:9.5px;color:#94A3B8;">(19·20·25)</span></div>
-            <div class="tamp-body" style="line-height:1.82;">
-              · <strong>isoniazid (INH · 아이소니아)</strong> : 간염, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염</span>, 사지감각, 과민반응(발진·발열·관절통)<br>
-              · <strong>rifampin (RFP · 리팜핀)</strong> : 피부반응, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">오렌지색의 객담·소변·땀·눈물 등 분비물</span><br>
-              · <strong>pyrazinamide (PZA · 파라진)</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간독성</span>, 위장장애(오심·구토), <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">관절통</span>, 피부발진<br>
-              · <strong>ethambutol (EMB · 이탐)</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">시신경염</span>, 피부발진
+            <div class="tamp-body" style="line-height:1.85;">
+              · <strong>아이소니아지드</strong> : 간염, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염</span>, 사지감각, 과민반응(발진·발열·관절통) <span style="color:#FEF08A;font-weight:800;">(아이 손이 저려!)</span><br>
+              · <strong>리팜핀</strong> : 피부반응, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">오렌지색의 객담·소변·땀·눈물 등 분비물</span> <span style="color:#FEF08A;font-weight:800;">(소변이 ㄹㅇ(리얼) 빨강·주황·오렌지!)</span><br>
+              · <strong>피라진아마이드</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간독성</span>, 위장장애(오심·구토), <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">관절통</span>, 피부발진<br>
+              · <strong>에탐부톨</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">시신경염</span>, 피부발진 <span style="color:#FEF08A;font-weight:800;">(에구 눈이 안 보여!)</span>
             </div>
           </div>
         </div>
@@ -6413,7 +6428,7 @@
     </div>
     <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
       <button type="button" id="adult-meds-antitb-btn" class="meds-acc-btn" data-meds-target="adult-meds-antitb" aria-expanded="false">
-        <span>항결핵제 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">INH · RFP · PZA · EMB</span></span>
+        <span>항결핵제 <span style="font-size:11.5px;font-weight:600;color:var(--muted);margin-left:5px;">1차 결핵약 4종</span></span>
         <span class="meds-acc-chev">▾</span>
       </button>
       <div id="adult-meds-antitb" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
@@ -6423,24 +6438,24 @@
           · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1일 1회</span> 정해진 시간에 한꺼번에 모두 복용<br>
           · <strong>장기 복용(6~18개월)</strong> · <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공복 시 투여</span> (흡수율 최대)<br>
           · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">2주 정도 복용하면 전염력 현저히 감소</span><br>
-          · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵 예방 약제: INH, RFP 등</span>
+          · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵 예방 약제: 아이소니아지드, 리팜핀 등</span>
         </div>
-        <div class="med-card" id="med-card-inh" style="padding:11px 13px;line-height:1.75;">
-          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">1. Isoniazid (INH · 아이소니아)</div>
+        <div class="med-card" id="med-card-inh" style="padding:11px 13px;line-height:1.78;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">1. 아이소니아지드 <span style="color:#FDE68A;font-size:12px;font-weight:800;">(아이 손이 저려!)</span></div>
           · 부작용: 간염, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염</span>(손발 저림), 사지감각, 과민반응<br>
           · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염 예방: 비타민 B₆(피리독신) 병용!</span>
         </div>
-        <div class="med-card" id="med-card-rfp" style="padding:11px 13px;line-height:1.75;">
-          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">2. Rifampin (RFP · 리팜핀)</div>
+        <div class="med-card" id="med-card-rfp" style="padding:11px 13px;line-height:1.78;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">2. 리팜핀 <span style="color:#FDE68A;font-size:12px;font-weight:800;">(소변이 ㄹㅇ(리얼) 빨강·주황·오렌지!)</span></div>
           · 부작용: 피부반응, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">오렌지색 분비물</span>(객담·소변·땀·눈물)<br>
           · 주의: <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">경구피임약 효과 감소</span> (다른 피임법 안내!)
         </div>
-        <div class="med-card" id="med-card-pza" style="padding:11px 13px;line-height:1.75;">
-          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">3. Pyrazinamide (PZA · 파라진)</div>
+        <div class="med-card" id="med-card-pza" style="padding:11px 13px;line-height:1.78;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">3. 피라진아마이드</div>
           · 부작용: <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간독성</span>, 위장장애(오심·구토), <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">관절통(요산↑)</span>, 피부발진
         </div>
-        <div class="med-card" id="med-card-emb" style="padding:11px 13px;line-height:1.75;">
-          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">4. Ethambutol (EMB · 이탐)</div>
+        <div class="med-card" id="med-card-emb" style="padding:11px 13px;line-height:1.78;">
+          <div style="font-weight:900;color:#FEF08A;font-size:13.2px;">4. 에탐부톨 <span style="color:#FDE68A;font-size:12px;font-weight:800;">(에구 눈이 안 보여!)</span></div>
           · 부작용: <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">시신경염(적록색맹 · 시력저하)</span>, 피부발진
         </div>
       </div>
