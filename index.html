@@ -2617,9 +2617,14 @@
       font-size: 12.5px !important;
       padding: 6px 12px !important;
     }
+    .cat-bar {
+      gap: 4px !important;
+    }
     .cat-btn {
-      font-size: 12px !important;
-      padding: 6px 11px !important;
+      font-size: 11.3px !important;
+      padding: 4px 8.5px !important;
+      line-height: 1.25 !important;
+      min-height: 0 !important;
     }
     .subcat-btn {
       font-size: 11.2px !important;
@@ -2658,16 +2663,17 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:33</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:34</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
             <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
           </svg>
         </button>
-        <button type="button" id="feedback-btn" class="search-icon-btn feedback-icon-btn" aria-label="의견 보내기" title="의견 · 건의함">
+        <button type="button" id="mypage-btn" class="search-icon-btn feedback-icon-btn" aria-label="마이페이지" title="마이페이지">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </button>
       </div>
@@ -3972,6 +3978,7 @@
   <section id="view-quizbank" style="display:none;flex-direction:column;gap:10px;" aria-label="전 파트 문제은행">
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
       <button type="button" class="subcat-btn active qb-filter-btn" data-qbfilter="all" style="font-size:11.5px;padding:6px 11px;">전체 섞어 풀기 (78)</button>
+      <button type="button" class="subcat-btn qb-filter-btn" data-qbfilter="fav" id="qb-fav-filter-btn" style="font-size:11.5px;padding:6px 11px;border-color:rgba(250,204,21,0.45);color:#FDE68A;">★ 찜한 문제 (0)</button>
       <button type="button" class="subcat-btn qb-filter-btn" data-qbfilter="heart" style="font-size:11.5px;padding:6px 11px;">심장 (53)</button>
       <button type="button" class="subcat-btn qb-filter-btn" data-qbfilter="abe" style="font-size:11.5px;padding:6px 11px;">산·염기·전해질 (7)</button>
       <button type="button" class="subcat-btn qb-filter-btn" data-qbfilter="vessel" style="font-size:11.5px;padding:6px 11px;">혈관 (11)</button>
@@ -12615,6 +12622,10 @@
       try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
     };
     const favSet = loadFavs();
+    window.__qbMasterData = masterData;
+    window.__qbGetFavs = () => Array.from(favSet);
+    window.__qbRemoveFav = (qid) => { favSet.delete(qid); saveFavs(favSet); const ffb = document.getElementById("qb-fav-filter-btn"); if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`; if (deck.length && deck[idx]?.id === qid) syncFavBtn(qid); };
+    window.__qbStartFavQuiz = () => { const qbTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="quizbank"]'); if (qbTab) qbTab.click(); const fBtn = document.getElementById("qb-fav-filter-btn"); if (fBtn) fBtn.click(); };
     let favToastTimer = null;
     const syncFavBtn = (qid) => {
       if (!favBtn) return;
@@ -12637,6 +12648,8 @@
         }
         saveFavs(favSet);
         syncFavBtn(q.id);
+        const ffb = document.getElementById("qb-fav-filter-btn");
+        if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`;
         if (turnedOn && favToast) {
           favToast.classList.remove("show");
           void favToast.offsetWidth;
@@ -12668,7 +12681,11 @@
       curFilter = filter;
       const base = filter === "all"
         ? masterData
-        : masterData.filter(item => Array.isArray(item.cats) && item.cats.includes(filter));
+        : filter === "fav"
+          ? masterData.filter(item => favSet.has(item.id))
+          : masterData.filter(item => Array.isArray(item.cats) && item.cats.includes(filter));
+      const ffb = document.getElementById("qb-fav-filter-btn");
+      if (ffb) ffb.textContent = `★ 찜한 문제 (${favSet.size})`;
       deck = (doShuffle ? shuffleArr(base) : base.slice()).map(item => {
         const optOrder = shuffleArr(item.opts.map((_, k) => k));
         return {
@@ -12683,7 +12700,16 @@
     }
 
     function render() {
-      if (!deck.length) return;
+      if (!deck.length) {
+        if (progEl) progEl.textContent = "0 / 0";
+        if (qEl) qEl.textContent = curFilter === "fav" ? "아직 찜한 문제가 없어요! 문제 풀다가 ☆ 버튼을 눌러 담아 보세요." : "문제가 없습니다.";
+        if (imgWrap) imgWrap.style.display = "none";
+        if (boxEl) boxEl.style.display = "none";
+        if (optsEl) optsEl.innerHTML = "";
+        if (expEl) expEl.style.display = "none";
+        syncFavBtn(null);
+        return;
+      }
       const q = deck[idx];
       const picked = pickedMap[idx];
 
@@ -12991,6 +13017,94 @@
       });
     });
   }
+})();
+</script>
+
+<div id="view-mypage" role="dialog" aria-modal="true" aria-label="마이페이지" style="display:none;position:fixed;inset:0;z-index:950;background:#0B1120;overflow-y:auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom));">
+  <div style="max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px;word-break:keep-all;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.22);">
+      <button type="button" id="mypage-back-btn" class="ctrl-btn" style="font-size:12.5px;padding:7px 12px;border-color:rgba(125,211,252,0.45);color:#BAE6FD;">← 돌아가기</button>
+      <strong style="font-size:16.5px;color:#F8FAFC;letter-spacing:-0.01em;">마이페이지</strong>
+      <span style="width:74px;"></span>
+    </div>
+
+    <div class="elyte-card" style="gap:10px;padding:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:15px;color:#FDE68A;">★ 내가 찜한 문제 <span id="mp-fav-count" style="color:#FACC15;">0</span>개</strong>
+        <button type="button" id="mp-solve-favs-btn" class="ctrl-btn" style="font-size:12px;padding:6px 12px;background:rgba(250,204,21,0.18);border-color:rgba(250,204,21,0.65);color:#FEF9C3;font-weight:800;">찜한 문제 모아 풀기 →</button>
+      </div>
+      <div id="mp-fav-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+    </div>
+
+    <div class="elyte-card" style="gap:10px;padding:14px;">
+      <strong style="font-size:15px;color:#BAE6FD;">💬 의견 · 건의함</strong>
+      <div style="font-size:12.5px;color:#94A3B8;line-height:1.6;">오타, 헷갈리는 문제, 추가해 줬으면 하는 내용이 있으면 편하게 보내 줘!</div>
+      <button type="button" id="feedback-btn" class="ctrl-btn" style="align-self:flex-start;font-size:12.5px;padding:8px 14px;background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.55);color:#E0F2FE;font-weight:800;">의견 보내기</button>
+    </div>
+
+    <div style="font-size:11.5px;color:#64748B;text-align:center;line-height:1.55;">찜한 문제는 내 기기 브라우저에만 따로 저장돼요. (캐시 삭제 시 초기화)</div>
+  </div>
+</div>
+<script>
+(function(){
+  const mpBtn = document.getElementById("mypage-btn");
+  const mpView = document.getElementById("view-mypage");
+  const mpBack = document.getElementById("mypage-back-btn");
+  const mpCount = document.getElementById("mp-fav-count");
+  const mpList = document.getElementById("mp-fav-list");
+  const mpSolve = document.getElementById("mp-solve-favs-btn");
+  if (!mpBtn || !mpView) return;
+
+  function renderMyPage() {
+    const ids = (typeof window.__qbGetFavs === "function") ? window.__qbGetFavs() : [];
+    const data = Array.isArray(window.__qbMasterData) ? window.__qbMasterData : [];
+    if (mpCount) mpCount.textContent = String(ids.length);
+    if (!mpList) return;
+    if (!ids.length) {
+      mpList.innerHTML = '<div style="font-size:12.5px;color:#94A3B8;padding:8px 2px;">아직 찜한 문제가 없어요. 문제 풀다가 <strong>☆</strong> 버튼을 눌러 모아 보세요!</div>';
+      if (mpSolve) mpSolve.disabled = true;
+      return;
+    }
+    if (mpSolve) mpSolve.disabled = false;
+    mpList.innerHTML = "";
+    ids.forEach((qid) => {
+      const q = data.find(item => item.id === qid);
+      if (!q) return;
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.2);";
+      const txt = document.createElement("div");
+      txt.style.cssText = "font-size:12.4px;color:#E2E8F0;line-height:1.5;flex:1;min-width:0;";
+      const tag = q.unitLabel ? `<span style="display:inline-block;font-size:10px;font-weight:800;color:#FDE68A;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);border-radius:999px;padding:1px 6px;margin-right:5px;">${q.unitLabel}</span>` : "";
+      txt.innerHTML = tag + (q.stem || "");
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "찜 해제");
+      del.style.cssText = "background:rgba(148,163,184,0.15);border:none;color:#CBD5E1;width:26px;height:26px;border-radius:999px;cursor:pointer;flex-shrink:0;font-size:14px;line-height:1;";
+      del.addEventListener("click", () => {
+        if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(qid);
+        renderMyPage();
+      });
+      row.appendChild(txt);
+      row.appendChild(del);
+      mpList.appendChild(row);
+    });
+  }
+
+  mpBtn.addEventListener("click", () => {
+    renderMyPage();
+    mpView.style.display = "block";
+    document.body.style.overflow = "hidden";
+  });
+  function closeMyPage() {
+    mpView.style.display = "none";
+    document.body.style.overflow = "";
+  }
+  if (mpBack) mpBack.addEventListener("click", closeMyPage);
+  if (mpSolve) mpSolve.addEventListener("click", () => {
+    closeMyPage();
+    if (typeof window.__qbStartFavQuiz === "function") window.__qbStartFavQuiz();
+  });
 })();
 </script>
 </body>
