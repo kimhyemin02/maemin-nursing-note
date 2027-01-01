@@ -2501,7 +2501,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:40</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:41</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5274,7 +5274,44 @@
           </div>
         </div>
       </div>
-      <div id="resp-low-effusion" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">흉막삼출 (Pleural effusion)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-effusion" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">흉막삼출 (가슴막삼출, Pleural effusion)</strong>
+          <span style="font-size:10.5px;color:#94A3B8;font-weight:700;">기출 13·18</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">정의</div>
+          <div class="tamp-body" style="line-height:1.72;">
+            흉막액이 비정상적으로 증가된 상태<br>
+            <span style="font-size:11.6px;color:#94A3B8;">참고: 정상 늑막액 <strong style="color:#E2E8F0;">5~15 mL</strong></span>
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">원인</div>
+          <div class="tamp-body" style="line-height:1.76;">
+            · <strong>과잉 형성</strong> : 좌심부전, 폐렴, 흉막염증, 무기폐, 복수, 흉관 손상, 간경화증, 신부전, 폐결핵 등<br>
+            · <strong>부적절한 흡수</strong> : 림프관 폐쇄, 상대정맥증후군, 우심부전 등
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상 <span style="font-size:9.5px;color:#94A3B8;">(18)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            · 흉막성 흉통, 호흡곤란, 마른기침<br>
+            · 타진 : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">탁음</span> / 삼출액 부위 : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호흡음 감소 또는 소실</span><br>
+            · 흉막액 부위 : <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">양명성음</span> 들림 <span style="font-size:11.5px;color:#94A3B8;">(‘이’가 ‘아’로 변성되어 들림)</span><br>
+            · 350 mL 이상의 삼출액 존재 시 공명음이 들리지 않음
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재</div>
+          <div class="tamp-body" style="line-height:1.82;">
+            · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">염증 부위를 아래로</span> 위치하고 눕기 (지지하여 통증 완화)<br>
+            · 흉곽천자 후 체액 검사 → 원인규명, <button type="button" id="effusion-ctd-btn" class="elyte-sign-badge compact" aria-expanded="false">밀봉흉곽배액</button> 시행<br>
+            · <strong>흉막유착술</strong> : 흉관을 삽입해 흉막강 내 tetracycline·방사능 물질·화학요법제 주입 → 벽측·장측흉막 유착 → 액체 축적 예방<br>
+            · <strong>흉막절제술</strong> : 장측흉막에서 벽측흉막을 외과적으로 제거
+          </div>
+        </div>
+      </div>
       <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">기흉 (Pneumothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
       <div id="resp-low-hemo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">혈흉 (Hemothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
       <div id="resp-low-pe" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐색전증 (PE)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
