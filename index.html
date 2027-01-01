@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:09</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:11</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5746,9 +5746,69 @@
       </div>
     </div>
     <div id="resp-panel-o2vent" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
-      <div class="elyte-card" style="padding:15px 13px;gap:8px;">
-        <strong style="font-size:15px;color:#7DD3FC;">산소요법 · 기계환기</strong>
-        <div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="resp-o2-therapy" aria-expanded="false">
+          <span>1. 산소요법 <span style="font-size:11px;font-weight:700;color:#94A3B8;margin-left:4px;">저유량 · 고유량 (14·20·26)</span></span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="resp-o2-therapy" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+          <div class="elyte-card" style="padding:13px;gap:9px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:6px;">
+              <strong style="font-size:14.2px;color:#FDE68A;">① 저유량 산소요법</strong>
+              <span style="font-size:10.8px;color:#94A3B8;">호흡양상에 따라 주입 산소량 변동</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;line-height:1.74;color:#E2E8F0;">
+              <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(251,191,36,0.32);border-radius:10px;padding:9px 11px;">
+                <strong style="font-size:13.8px;color:#FEF08A;">비강캐뉼라 (코삽입관)</strong> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span><br>
+                · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1~6 L/분 (24~44%)</span><br>
+                · 저농도 산소 적합 · <span style="color:#86EFAC;font-weight:800;">COPD 환자 적용 가능</span> · <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">식사·대화 시 방해되지 않음</span><br>
+                · 6 L/분 이상은 공기 건조 → 비강·인두 점막 자극으로 제한
+              </div>
+              <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.24);border-radius:10px;padding:9px 11px;">
+                <strong style="font-size:13.8px;color:#E2E8F0;">단순마스크</strong><br>
+                · <strong>5~8 L/분 (40~60%)</strong><br>
+                · 적어도 <strong>5 L/분 이상</strong> 유통 속도 필요 (호기 공기 재호흡 방지)<br>
+                · 마스크 닿는 부위는 피부 간호 필요
+              </div>
+              <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(244,114,182,0.32);border-radius:10px;padding:9px 11px;">
+                <strong style="font-size:13.8px;color:#F9A8D4;">부분재호흡 마스크 ★</strong><br>
+                · <strong>6~10 L/분 (60~90%)</strong><br>
+                · <span style="color:#F9A8D4;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호기 공기 일부가 저장주머니에 유입되어 산소와 혼합</span><br>
+                · <span style="color:#FDE68A;font-weight:800;">저장주머니에 산소를 채운 후 착용!</span>
+              </div>
+              <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(244,63,94,0.36);border-radius:10px;padding:9px 11px;">
+                <strong style="font-size:13.8px;color:#FDA4AF;">비재호흡 마스크</strong> <span style="font-size:10px;color:#94A3B8;">(20)</span><br>
+                · <strong>6~15 L/분 (90~100%)</strong><br>
+                · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">일방향(one-way) 밸브</span> → 저장주머니에 <strong>산소만</strong> 저장<br>
+                · 환자는 저장주머니에서만 공기 공급 · <strong>채운 후 착용!</strong>
+              </div>
+            </div>
+            <div style="font-size:11.5px;color:#94A3B8;">참고: <strong>습윤병은 멸균증류수로 채움</strong></div>
+          </div>
+
+          <div class="elyte-card" style="padding:13px;gap:8px;border-color:rgba(56,189,248,0.4);">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(56,189,248,0.22);padding-bottom:6px;">
+              <strong style="font-size:14.2px;color:#7DD3FC;">② 고유량 산소요법</strong>
+              <span style="font-size:10.8px;color:#94A3B8;">호흡양상 무관 · 정확한 FiO₂</span>
+            </div>
+            <div style="font-size:12.1px;line-height:1.78;color:#E2E8F0;">
+              <strong style="font-size:14px;color:#FEF08A;">벤츄리 마스크</strong><br>
+              · 마스크 입구의 커다란 관으로 산소 농도 조절<br>
+              · <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가장 정확한 산소 전달 가능!</span><br>
+              · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">COPD(만성 폐쇄성 폐질환) 환자에게 적합!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="meds-acc-btn" data-meds-target="resp-mech-vent" aria-expanded="false">
+          <span>2. 기계환기</span>
+          <span class="meds-acc-chev">▾</span>
+        </button>
+        <div id="resp-mech-vent" class="meds-group-box" style="display:none;flex-direction:column;gap:8px;">
+          <div style="font-size:12.4px;color:#94A3B8;padding:4px 2px;">기계환기 사진 보내 주면 바로 채울게!</div>
+        </div>
       </div>
     </div>
   </section>
