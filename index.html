@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:21</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:23</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5606,8 +5606,90 @@
           </div>
         </div>
       </div>
-      <div id="resp-low-ards" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">급성호흡곤란증후군 (ARDS)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      <div id="resp-low-cancer" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐암 (Lung cancer)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-ards" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">급성호흡곤란증후군 (ARDS)</strong>
+          <span style="font-size:10.5px;color:#FDA4AF;font-weight:800;">기출 16·19·26</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">정의</div>
+          <div class="tamp-body" style="line-height:1.74;">
+            ① 폐질환 기왕력 없이 갑자기 발생하는 고도의 호흡곤란<br>
+            ② <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">일반적인 산소요법에 반응하지 않으며</span> 과잉탄산증 없이 심한 저산소혈증<br>
+            ③ 손상 후 <strong>48시간 내</strong> 호흡곤란이 급속히 진전됨
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">원인</div>
+          <div class="tamp-body" style="line-height:1.72;">쇼크, 외상, 신경계손상, 췌장염, 지방/양수색전, 폐감염, 폐흡인, 약물섭취(헤로인·아편제제·아스피린 등), 수혈과다 등</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상 <span style="font-size:9.5px;color:#94A3B8;">(16)</span></div>
+          <div class="tamp-body" style="line-height:1.76;">
+            ① PaO₂ 감소(저산소혈증) → 진행 시 저산소혈증 악화 및 PaCO₂ 증가<br>
+            ② <strong>급성 호흡성 알칼리증</strong>, <span style="color:#FDE68A;font-weight:800;">폐모세혈관쐐기압 &lt;18 mmHg</span>, 호흡곤란, 과호흡, 청색증, 늑간 함몰, 비정상적 폐음 없음<br>
+            ③ 혼돈, 혼수, 저혈압, 빈맥, 부정맥, 저산소혈증 등
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재</div>
+          <div class="tamp-body" style="line-height:1.8;">
+            ① 산소 공급<br>
+            ② 인공호흡기로 <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">호기말양압(PEEP) 적용</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span> <span style="color:#7DD3FC;font-size:11.3px;">(기능잔기용량 늘림!)</span><br>
+            &nbsp;&nbsp;→ 기도 허탈 방지 (합병증으로 <strong>기흉</strong> 가능 → 폐음 자주 사정)<br>
+            ③ 급속히 진행되므로 <strong>조기 발견</strong>이 가장 중요<br>
+            ④ <button type="button" class="inline-drug" data-medjump="adult-meds-immuno">corticosteroids(스테로이드)</button> · <button type="button" class="inline-drug amber" data-medjump="adult-meds-abx">항생제</button> · 수액요법<br>
+            ⑤ 활력징후 · 폐모세혈관쐐기압 · 섭취량/배설량(I/O) 측정<br>
+            ⑥ 무균법 · 철저한 손 씻기 · 위관영양/비경구 영양 공급<br>
+            ⑦ 정서적 지지, 침상안정·휴식, 좌위 · <strong>입술 오므리기 호흡법</strong> 교육(피로↓)
+          </div>
+        </div>
+      </div>
+      <div id="resp-low-cancer" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">폐암 (Lung cancer)</strong>
+          <span style="font-size:10.5px;color:#94A3B8;font-weight:700;">기출 13·25</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">특징 · 원인</div>
+          <div class="tamp-body" style="line-height:1.74;">
+            · 모든 원발성 폐암의 <strong>90% 이상</strong>이 기관지 상피조직에서 발생<br>
+            · 전이: 장골, 척추, 부신, 간, 뇌, 식도, 후두신경, 상대정맥, 림프절<br>
+            · 원인: <span style="color:#FDA4AF;font-weight:800;">흡연(가장 흔함)</span>, 유전, 대기오염, 석면, 방사선, 중금속 등
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상</div>
+          <div class="tamp-body" style="line-height:1.76;">
+            ① 지속적 기침, 객혈, 악취나는 화농성 객담, 혈담, 천명음, 고상지두, 호흡곤란<br>
+            ② 늑막삼출, 악액질, 식욕저하, 체중감소, 발열, 흉부/어깨/팔 통증<br>
+            ③ 쿠싱증후군, 여성형 유방<br>
+            ④ <strong>후기증상</strong>: 쉰 목소리, 상대정맥 폐쇄, 심낭삼출물, 연하곤란 등
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">폐절제술 <span style="font-size:9.5px;color:#94A3B8;">(13·25)</span></div>
+          <div class="tamp-body" style="line-height:1.76;">
+            방사선요법, 화학요법, 폐절제술 <span style="font-size:11.2px;color:#94A3B8;">(참고: 수술 전 항암·방사선으로 종양 크기↓ · 25)</span><br>
+            · <strong>폐전절제술</strong> : 폐의 한쪽 전체 제거<br>
+            · <strong>폐엽절제술</strong> : 좌·우 폐엽의 하나 제거<br>
+            · <strong>폐분절절제술</strong> : 폐엽 일부분인 폐 분절 제거<br>
+            · <strong>쐐기절제술</strong> : 폐 표면 가까이·작고 국한된 병변 제거
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">수술 후 간호</div>
+          <div class="tamp-body" style="line-height:1.8;">
+            · 반좌위, 산소요법, 습도 조절 · 흉관 관리, 심호흡·기침 격려<br>
+            <div style="margin:4px 0;padding:8px 10px;border-radius:9px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.36);font-size:11.9px;line-height:1.7;">
+              <strong style="color:#FEF08A;">수술 후 체위 (핵심 감별!)</strong><br>
+              · <strong>폐전절제술</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">수술 받은 쪽을 아래로!</span> (종격동 이동 방지 → 봉합선 파열 예방)<br>
+              · <strong>폐엽 · 폐분절절제술</strong> : <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">수술 받은 쪽이 위로!</span>
+            </div>
+            · 통증 관리 및 <strong>팔운동</strong>(수술 당일부터 수동적 운동 시행) · 적절한 영양/수분 공급
+          </div>
+        </div>
+      </div>
     </div>
     <div id="resp-panel-dx" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
       <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;">
