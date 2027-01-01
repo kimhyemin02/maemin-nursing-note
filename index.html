@@ -2745,7 +2745,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:50</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:51</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -12993,8 +12993,15 @@
       }
       if (idx > 0) { idx -= 1; render(); }
     });
-    nextBtn?.addEventListener("click", () => {
+    nextBtn?.addEventListener("click", (e) => {
       if (!deck.length) return;
+      if (!quizMode) {
+        const r = nextBtn.getBoundingClientRect();
+        const tx = (e && e.clientX) ? e.clientX : r.left + r.width / 2;
+        const ty = (e && e.clientY) ? e.clientY - 12 : r.top - 8;
+        showEchoAt(tx, ty, "모드를 먼저 선택해 주세요.");
+        return;
+      }
       if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
         if (catchupPos >= catchupQueue.length - 1) {
           if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
