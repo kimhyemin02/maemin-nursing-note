@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:39</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:42</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2586,6 +2586,7 @@
     <button type="button" class="cat-btn" data-cat="vessel">혈관</button>
     <button type="button" class="cat-btn" data-cat="blood">혈액</button>
     <button type="button" class="cat-btn" data-cat="resp">호흡기</button>
+    <button type="button" class="cat-btn" data-cat="gi">위장관</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
     <button type="button" class="cat-btn" data-cat="labs">진단검사 모음</button>
     <button type="button" class="cat-btn" data-cat="quizbank" style="border-color:rgba(251,191,36,0.55);color:#FDE68A;">📝 문제은행</button>
@@ -5023,7 +5024,7 @@
               </div>
             </div>
             <div class="tamp-row" style="grid-template-columns:76px minmax(0,1fr);column-gap:12px;">
-              <span class="tamp-label" style="color:#7DD3FC;">항콜린제</span>
+              <span class="tamp-label" style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span>
               <div class="tamp-body" style="line-height:1.72;">
                 부교감신경 차단 · 교감신경 자극 → 기관지 확장, 폐 분비물 감소<br>
                 · <strong>ipratropium (atrovent · 이프라트로피움)</strong>
@@ -5977,6 +5978,13 @@
     </div>
   </section>
 
+  <section id="view-gi" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="위장관">
+    <div class="elyte-card" style="padding:15px 13px;gap:8px;">
+      <strong style="font-size:15.5px;color:#FEF08A;">위장관 (GI)</strong>
+      <div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+    </div>
+  </section>
+
   <section id="view-vessel" style="display:none;flex-direction:column;gap:10px;" aria-label="혈관">
     <div id="vessel-panel-htn" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
       <div class="elyte-card" style="gap:9px;padding:14px 13px;">
@@ -6516,7 +6524,7 @@
           </div>
           <div style="font-size:12.5px;color:#CBD5E1;line-height:1.55;">
             • <strong>아데노신</strong>: 발작성 상심실성 빈맥(SVT) → 반감기 매우 짧아 <strong>급속 정맥주사(IV push) + 생리식염수 플러시</strong> (일시적 무수축·안면홍조·가슴답답함)<br>
-            • <strong>아트로핀</strong>: 항콜린제 → <strong>유증상 서맥 1차</strong> (심박수 ↑ · 녹내장/전립선비대 주의)
+            • <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">아트로핀</span>: <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span> → <strong>유증상 서맥 1차</strong> (심박수 ↑ · 녹내장/전립선비대 주의)
           </div>
         </div>
       </div>
@@ -6982,7 +6990,7 @@
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">2. 페니실린계</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-실린</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">암피실린(Ampicillin) · 아목시실린(Amoxicillin) · 피페라실린</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">암피실린(Ampicillin) · 아목시실린(Amoxicillin) · 피페라실린</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>투여 전 필수</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">알레르기 확인 · 피부반응검사(AST)</span><br>
             · <strong>부작용</strong> : <span style="color:#FDA4AF;font-weight:800;">과민반응(아나필락시스)</span> → 알레르기 시 마크로라이드 대체!
@@ -6990,7 +6998,7 @@
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">3. 세팔로스포린계</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">세ㅍ-</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">세파졸린(1세대) · 세프트리악손(3세대) · 세페핌(4세대)</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">세파졸린(1세대) · 세프트리악손(3세대) · 세페핌(4세대)</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>주의</strong> : 페니실린과 <span style="color:#FDE68A;font-weight:800;">교차알레르기</span> 가능성 확인<br>
             · <strong>부작용</strong> : 위장장애 · 신독성 · 과민반응
@@ -6998,7 +7006,7 @@
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">4. 마크로라이드계</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-마이신</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">에리스로마이신(Erythromycin) · 아지스로마이신 · 클래리트로마이신</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">에리스로마이신(Erythromycin) · 아지스로마이신 · 클래리트로마이신</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>특징</strong> : <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">페니실린 알레르기 환자 대체약!</span> (비정형 폐렴 등)<br>
             · <strong>부작용</strong> : 위장장애 · 간독성 · QT 연장 주의
@@ -7006,21 +7014,21 @@
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">5. 아미노글리코사이드계</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-마이신 · -카신</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">겐타마이신(Gentamicin) · 아미카신(Amikacin) · 토브라마이신</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">겐타마이신(Gentamicin) · 아미카신(Amikacin) · 토브라마이신</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>대표 부작용</strong> : <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">신독성 · 이독성</span> (소변량·BUN/Cr·이명·청력 저하 사정)
           </div>
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">6. 퀴놀론계 (Fluoroquinolone)</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-사신</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">시프로플록사신(Ciprofloxacin) · 레보플록사신(Levofloxacin)</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">시프로플록사신(Ciprofloxacin) · 레보플록사신(Levofloxacin)</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>부작용 · 주의</strong> : <span style="color:#FDA4AF;font-weight:800;">건(아킬레스건) 파열 위험</span> · 광과민성 · 소아/임부 금기
           </div>
         </div>
         <div class="elyte-card" style="gap:6px;padding:11px 13px;">
           <strong style="font-size:14.5px;color:#FEF08A;">7. 테트라사이클린계</strong> <span style="display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FDE68A;font-size:11px;font-weight:900;vertical-align:middle;">-사이클린</span>
-          <div style="font-size:11.6px;color:#7DD3FC;font-weight:700;">독시사이클린(Doxycycline) · 미노사이클린</div>
+          <div style="font-size:13.4px;color:#BAE6FD;font-weight:800;line-height:1.5;padding:3px 0;">독시사이클린(Doxycycline) · 미노사이클린</div>
           <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
             · <strong>금기 · 주의</strong> : <span style="color:#FDA4AF;font-weight:800;">8세 미만 · 임부 금기</span> (치아 변색 · 뼈 성장 저해)<br>
             · 광과민성 · <strong>우유/제산제/철분제와 동시 복용 금지</strong> (흡수 저하!)
@@ -7073,7 +7081,7 @@
       <div id="adult-meds-immuno" class="meds-group-box" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
         <div id="med-card-steroid" class="elyte-card" style="gap:9px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:14.5px;color:#FDE68A;">1. 코르티코스테로이드 (프레드니손 · 덱사메타손)</strong>
+            <strong style="font-size:14.5px;color:#FDE68A;">1. 코르티코스테로이드 (프레드니손 · 덱사메타손 · 베타메타손)</strong>
             <span style="font-size:11px;font-weight:700;color:#FDA4AF;background:rgba(244,63,94,0.14);border:1px solid rgba(251,113,133,0.35);border-radius:999px;padding:2px 8px;">서서히 감량!</span>
           </div>
           <div style="font-size:12.4px;color:#CBD5E1;line-height:1.6;">
@@ -9406,6 +9414,7 @@
   const viewBlood = document.getElementById("view-blood");
   const respSubBar = document.getElementById("resp-subcat-bar");
   const viewResp = document.getElementById("view-resp");
+  const viewGi = document.getElementById("view-gi");
 
   if (respSubBar) {
     const respSubBtns = respSubBar.querySelectorAll(".subcat-btn");
@@ -9475,6 +9484,7 @@
     if (viewBlood) viewBlood.style.display = "none";
     if (respSubBar) respSubBar.style.display = "none";
     if (viewResp) viewResp.style.display = "none";
+    if (viewGi) viewGi.style.display = "none";
     if (viewQuizBank) viewQuizBank.style.display = "none";
   };
   const hideHeartViews = () => {
@@ -9515,6 +9525,10 @@
         hideAllNonHeart();
         if (respSubBar) respSubBar.style.display = "";
         if (viewResp) viewResp.style.display = "flex";
+      } else if (cat === "gi") {
+        hideHeartViews();
+        hideAllNonHeart();
+        if (viewGi) viewGi.style.display = "flex";
       } else if (cat === "meds") {
         hideHeartViews();
         hideAllNonHeart();
