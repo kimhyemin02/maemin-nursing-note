@@ -588,6 +588,88 @@
   }
 
   /* --- Quiz Panel --- */
+  /* --- Quiz Mode Fraction Honey Badges & Fire Gradient --- */
+  .qb-mode-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 78px;
+    flex-shrink: 0;
+  }
+  .qb-mode-divider {
+    width: 100%;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.72), transparent);
+  }
+  .qb-mode-btn {
+    width: 100%;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 9px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #E2E8F0;
+    background: linear-gradient(180deg, rgba(51, 65, 85, 0.92), rgba(30, 41, 59, 0.96));
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
+    white-space: nowrap;
+  }
+  .qb-mode-btn:active { transform: translateY(1px); }
+  .qb-mode-btn.is-active-fire {
+    border-color: rgba(254, 215, 170, 0.95);
+    color: #FFFBEB;
+    background: linear-gradient(120deg, #DC2626, #F97316, #FACC15, #EA580C, #DC2626);
+    background-size: 260% 260%;
+    animation: qbFireGrad 2.4s ease infinite;
+    box-shadow: 0 0 14px rgba(249, 115, 22, 0.65), 0 2px 0 rgba(154, 52, 18, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    text-shadow: 0 1px 2px rgba(124, 45, 18, 0.75);
+  }
+  .qb-mode-btn.is-muted-gray {
+    background: linear-gradient(180deg, #475569, #334155);
+    border-color: rgba(148, 163, 184, 0.35);
+    color: #94A3B8;
+    opacity: 0.62;
+    box-shadow: none;
+  }
+  @keyframes qbFireGrad {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .qb-echo-toast {
+    position: fixed;
+    z-index: 1300;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(251, 191, 36, 0.75);
+    color: #FEF08A;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+    transform: translate(-50%, -100%);
+    animation: qbEchoPop 1.15s ease forwards;
+  }
+  @keyframes qbEchoPop {
+    0%   { opacity: 0; transform: translate(-50%, -70%) scale(0.88); }
+    16%  { opacity: 1; transform: translate(-50%, -115%) scale(1.03); }
+    72%  { opacity: 1; transform: translate(-50%, -125%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -155%) scale(0.96); }
+  }
+  .quiz-opt.exam-selected {
+    background: rgba(56, 189, 248, 0.24) !important;
+    border-color: rgba(56, 189, 248, 0.85) !important;
+    color: #E0F2FE !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+  }
   .qb-fav-wrap {
     position: relative;
     display: inline-flex;
@@ -2663,7 +2745,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:25</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:44</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -4015,6 +4097,11 @@
       </div>
       <div class="quiz-nav">
         <button type="button" class="ctrl-btn" id="qb-prev">이전 문제</button>
+        <div class="qb-mode-frac" role="group" aria-label="풀이 모드 선택">
+          <button type="button" class="qb-mode-btn" id="qb-mode-practice">연습모드</button>
+          <span class="qb-mode-divider" aria-hidden="true"></span>
+          <button type="button" class="qb-mode-btn" id="qb-mode-exam">실전모드</button>
+        </div>
         <button type="button" class="ctrl-btn" id="qb-next">다음 문제</button>
       </div>
     </div>
@@ -12192,6 +12279,43 @@
     let pickedMap = {};
     let catchupQueue = null; // array of deck indices left to finish
     let catchupPos = 0;
+    let quizMode = null; // null | "practice" | "exam"
+    const modePracBtn = document.getElementById("qb-mode-practice");
+    const modeExamBtn = document.getElementById("qb-mode-exam");
+
+    function showEchoAt(x, y, msg) {
+      const el = document.createElement("div");
+      el.className = "qb-echo-toast";
+      el.textContent = msg;
+      const safeX = Math.max(85, Math.min(window.innerWidth - 85, x || window.innerWidth / 2));
+      const safeY = Math.max(60, Math.min(window.innerHeight - 24, y || window.innerHeight / 2));
+      el.style.left = safeX + "px";
+      el.style.top = safeY + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+
+    function syncModeUI() {
+      if (modePracBtn) {
+        modePracBtn.classList.toggle("is-active-fire", quizMode === "practice");
+        modePracBtn.classList.toggle("is-muted-gray", quizMode === "exam");
+      }
+      if (modeExamBtn) {
+        modeExamBtn.classList.toggle("is-active-fire", quizMode === "exam");
+        modeExamBtn.classList.toggle("is-muted-gray", quizMode === "practice");
+      }
+      if (reshuffleBtn) {
+        reshuffleBtn.style.opacity = quizMode === "exam" ? "0.42" : "1";
+      }
+    }
+
+    window.__qbGetMode = () => quizMode;
+    window.__qbSetMode = (m) => {
+      quizMode = m;
+      syncModeUI();
+      render();
+    };
+    window.__qbShowEchoAt = showEchoAt;
 
     function buildDeck(filter, doShuffle) {
       curFilter = filter;
@@ -12302,7 +12426,14 @@
         buildDeck(btn.getAttribute("data-hqfilter") || "all", true);
       });
     });
-    reshuffleBtn?.addEventListener("click", () => buildDeck(curFilter, true));
+    reshuffleBtn?.addEventListener("click", (e) => {
+      if (quizMode === "exam") {
+        const r = reshuffleBtn.getBoundingClientRect();
+        showEchoAt(r.left + r.width / 2, r.top - 8, "실전모드에선 다시 섞기할 수 없어요.");
+        return;
+      }
+      buildDeck(curFilter, true);
+    });
     prevBtn?.addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
     nextBtn?.addEventListener("click", () => {
       if (idx < deck.length - 1) idx++;
@@ -12721,6 +12852,8 @@
       pickedMap = {};
       catchupQueue = null;
       catchupPos = 0;
+      quizMode = null;
+      syncModeUI();
       window.__qbPopupShownForDeck = false;
       window.__qbGetAnalysis = () => ({ deck: deck.slice(), pickedMap: Object.assign({}, pickedMap) });
       render();
@@ -12784,26 +12917,39 @@
         b.style.wordBreak = "keep-all";
         b.textContent = `${circled[pos] || (pos + 1) + "."} ${q.opts[origIdx]}`;
         if (picked !== undefined) {
-          b.disabled = true;
-          if (pos === q.correctPos) b.classList.add("correct");
-          else if (pos === picked) b.classList.add("wrong");
+          if (quizMode === "exam") {
+            if (pos === picked) b.classList.add("exam-selected");
+          } else {
+            b.disabled = true;
+            if (pos === q.correctPos) b.classList.add("correct");
+            else if (pos === picked) b.classList.add("wrong");
+          }
         }
-        b.addEventListener("click", () => {
-          if (pickedMap[idx] !== undefined) return;
+        b.addEventListener("click", (e) => {
+          if (!quizMode) {
+            const rect = b.getBoundingClientRect();
+            const tx = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
+            const ty = (e && e.clientY) ? e.clientY - 14 : rect.top - 6;
+            showEchoAt(tx, ty, "모드를 먼저 선택해 주세요.");
+            return;
+          }
+          if (quizMode === "practice" && pickedMap[idx] !== undefined) return;
           pickedMap[idx] = pos;
           render();
-          const atCatchupEnd = Array.isArray(catchupQueue) && catchupQueue.length > 0 && catchupPos >= catchupQueue.length - 1;
-          if (deck.length > 0 && (atCatchupEnd || idx === deck.length - 1 || Object.keys(pickedMap).length >= deck.length)) {
-            setTimeout(() => {
-              if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
-            }, 350);
+          if (quizMode === "exam") {
+            const atCatchupEnd = Array.isArray(catchupQueue) && catchupQueue.length > 0 && catchupPos >= catchupQueue.length - 1;
+            if (deck.length > 0 && (atCatchupEnd || idx === deck.length - 1 || Object.keys(pickedMap).length >= deck.length)) {
+              setTimeout(() => {
+                if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
+              }, 300);
+            }
           }
         });
         optsEl.appendChild(b);
       });
 
       if (fbEl && verdEl && expEl) {
-        if (picked !== undefined) {
+        if (picked !== undefined && quizMode !== "exam") {
           const ok = picked === q.correctPos;
           fbEl.className = "quiz-feedback show " + (ok ? "ok" : "bad");
           verdEl.textContent = ok
@@ -12825,12 +12971,13 @@
         }
       }
 
+      const endLabel = quizMode === "practice" ? "처음으로" : "다 풀었어요!";
       if (Array.isArray(catchupQueue) && catchupQueue.length > 0) {
         if (prevBtn) prevBtn.disabled = catchupPos === 0;
-        if (nextBtn) nextBtn.textContent = catchupPos >= catchupQueue.length - 1 ? "다 풀었어요!" : "다음 문제";
+        if (nextBtn) nextBtn.textContent = catchupPos >= catchupQueue.length - 1 ? endLabel : "다음 문제";
       } else {
         if (prevBtn) prevBtn.disabled = idx === 0;
-        if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "다 풀었어요!" : "다음 문제";
+        if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? endLabel : "다음 문제";
       }
     }
 
@@ -12863,6 +13010,11 @@
         return;
       }
       if (idx >= deck.length - 1) {
+        if (quizMode === "practice") {
+          idx = 0;
+          render();
+          return;
+        }
         if (typeof window.__qbTriggerEndCheck === "function") window.__qbTriggerEndCheck();
         return;
       }
@@ -13696,6 +13848,95 @@
     if (scoreEl) scoreEl.textContent = `${correctCount} / ${deck.length}`;
     syncWrongBtn();
   }
+})();
+</script>
+
+<!-- 모드 안내 말풍선 -->
+<div id="qb-mode-bubble-overlay" role="dialog" aria-modal="true" aria-label="풀이 모드 안내" style="display:none;position:fixed;inset:0;z-index:1250;background:rgba(2,6,23,0.64);align-items:center;justify-content:center;padding:18px;">
+  <div style="width:min(380px,100%);background:#0F172A;border:1.5px solid rgba(251,146,60,0.65);border-radius:18px;padding:18px 16px 15px;box-shadow:0 18px 44px rgba(0,0,0,0.6);word-break:keep-all;display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <strong id="qb-mb-title" style="font-size:15.5px;color:#FDE68A;">연습모드</strong>
+      <button type="button" id="qb-mb-close" style="background:rgba(148,163,184,0.16);border:none;color:#CBD5E1;width:26px;height:26px;border-radius:999px;cursor:pointer;font-size:14px;line-height:1;">×</button>
+    </div>
+    <div id="qb-mb-text" style="font-size:13px;color:#E2E8F0;line-height:1.68;"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <button type="button" id="qb-mb-skip" class="ctrl-btn" style="font-size:11.3px;padding:7px 10px;color:#CBD5E1;">이해했으니 다시 보지 않기</button>
+      <button type="button" id="qb-mb-go" class="ctrl-btn" style="font-size:12.2px;padding:8px 13px;font-weight:900;background:linear-gradient(120deg,#EA580C,#F97316);border-color:rgba(254,215,170,0.85);color:#FFFBEB;">진행할게요</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const pracBtn = document.getElementById("qb-mode-practice");
+  const examBtn = document.getElementById("qb-mode-exam");
+  const overlay = document.getElementById("qb-mode-bubble-overlay");
+  const titleEl = document.getElementById("qb-mb-title");
+  const textEl = document.getElementById("qb-mb-text");
+  const closeBtn = document.getElementById("qb-mb-close");
+  const skipBtn = document.getElementById("qb-mb-skip");
+  const goBtn = document.getElementById("qb-mb-go");
+  if (!pracBtn || !examBtn || !overlay) return;
+
+  const PRAC_SKIP_KEY = "qb_skip_practice_tip_v1";
+  const EXAM_SKIP_KEY = "qb_skip_exam_tip_v1";
+  const PRAC_TEXT = "답을 고르면 즉시 정답과 오답 여부를 알 수 있고 해설을 볼 수 있어요.(단, 연습모드로 진행 중에는 실전모드로 바꿀 수 없으며, 문제를 다 풀고 난 후에 문제분석은 할 수 없어요.)";
+  const EXAM_TEXT = "실전모드는 답을 고르면 즉시 정답 여부, 해설이 나오지 않아요.(단, 다 풀고 나서는 오답 분석을 진행할 수 있어요. 도중에 연습모드로 전환할 수 있으나 다시 실전모드로 전환할 수 없고 문제분석을 할 수 없게 돼요.)";
+
+  let pendingMode = null;
+
+  function openBubble(mode) {
+    pendingMode = mode;
+    if (titleEl) titleEl.textContent = mode === "practice" ? "🔥 연습모드" : "🔥 실전모드";
+    if (textEl) textEl.textContent = mode === "practice" ? PRAC_TEXT : EXAM_TEXT;
+    if (goBtn) goBtn.textContent = mode === "practice" ? "연습모드로 진행할게요" : "실전모드로 진행할게요";
+    overlay.style.display = "flex";
+  }
+  function closeBubble() {
+    overlay.style.display = "none";
+    pendingMode = null;
+  }
+  function activate(mode) {
+    if (typeof window.__qbSetMode === "function") window.__qbSetMode(mode);
+  }
+  function isSkipped(mode) {
+    try { return localStorage.getItem(mode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY) === "1"; } catch (_) { return false; }
+  }
+
+  pracBtn.addEventListener("click", (e) => {
+    const cur = typeof window.__qbGetMode === "function" ? window.__qbGetMode() : null;
+    if (cur === "practice") return;
+    if (isSkipped("practice")) { activate("practice"); return; }
+    openBubble("practice");
+  });
+
+  examBtn.addEventListener("click", (e) => {
+    const cur = typeof window.__qbGetMode === "function" ? window.__qbGetMode() : null;
+    if (cur === "practice") {
+      const r = examBtn.getBoundingClientRect();
+      if (typeof window.__qbShowEchoAt === "function") {
+        window.__qbShowEchoAt(r.left + r.width / 2, r.top - 8, "연습모드에선 실전모드로 바꿀 수 없어요.");
+      }
+      return;
+    }
+    if (cur === "exam") return;
+    if (isSkipped("exam")) { activate("exam"); return; }
+    openBubble("exam");
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeBubble);
+  if (skipBtn) skipBtn.addEventListener("click", () => {
+    if (!pendingMode) return;
+    try { localStorage.setItem(pendingMode === "practice" ? PRAC_SKIP_KEY : EXAM_SKIP_KEY, "1"); } catch (_) {}
+    const m = pendingMode;
+    closeBubble();
+    activate(m);
+  });
+  if (goBtn) goBtn.addEventListener("click", () => {
+    if (!pendingMode) return;
+    const m = pendingMode;
+    closeBubble();
+    activate(m);
+  });
 })();
 </script>
 </body>
