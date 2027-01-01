@@ -153,17 +153,17 @@
   }
 
   /* Level 4 category hierarchy (연한 노란색): e.g. 협심증 / 심근경색증, 하부호흡기질환 */
-  #ihd-subcat-bar, #resp-lower-bar {
+  #ihd-subcat-bar, #resp-lower-bar, #gi-oral-bar, #gi-stomach-bar, #gi-bowel-bar {
     background: rgba(250, 204, 21, 0.05) !important;
     border: 1px solid rgba(253, 224, 71, 0.24) !important;
     padding: 6px 8px !important;
     border-radius: 12px !important;
   }
-  #ihd-subcat-bar .subcat-btn, #resp-lower-bar .subcat-btn {
+  #ihd-subcat-bar .subcat-btn, #resp-lower-bar .subcat-btn, #gi-oral-bar .subcat-btn, #gi-stomach-bar .subcat-btn, #gi-bowel-bar .subcat-btn {
     border-color: rgba(253, 224, 71, 0.16);
     color: #CBD5E1;
   }
-  #ihd-subcat-bar .subcat-btn.active, #resp-lower-bar .subcat-btn.active {
+  #ihd-subcat-bar .subcat-btn.active, #resp-lower-bar .subcat-btn.active, #gi-oral-bar .subcat-btn.active, #gi-stomach-bar .subcat-btn.active, #gi-bowel-bar .subcat-btn.active {
     background: rgba(253, 224, 71, 0.18);
     border-color: rgba(254, 240, 138, 0.72);
     color: #FEF9C3;
@@ -175,7 +175,7 @@
     padding-left: 8px;
     border-left: 2.5px solid rgba(52, 211, 153, 0.45);
   }
-  #ihd-subcat-bar, #resp-lower-bar {
+  #ihd-subcat-bar, #resp-lower-bar, #gi-oral-bar, #gi-stomach-bar, #gi-bowel-bar {
     border-left: 2.5px solid rgba(253, 224, 71, 0.6) !important;
   }
 
@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 22:30</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 22:34</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -10774,6 +10774,25 @@
       } else if (st.adultCat === "resp") {
         const respTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="resp"]');
         if (respTab) respTab.click();
+        if (st.respSub) {
+          document.querySelector(`#resp-subcat-bar .subcat-btn[data-respsub="${st.respSub}"]`)?.click();
+        }
+        if (st.respSub === "lower" && st.respLow) {
+          document.querySelector(`#resp-lower-bar .subcat-btn[data-rlow="${st.respLow}"]`)?.click();
+        }
+      } else if (st.adultCat === "gi") {
+        const giTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="gi"]');
+        if (giTab) giTab.click();
+        if (st.giSub) {
+          document.querySelector(`#gi-subcat-bar .subcat-btn[data-gisub="${st.giSub}"]`)?.click();
+        }
+        if (st.giSub === "oral" && st.giOral) {
+          document.querySelector(`#gi-oral-bar .subcat-btn[data-gioral="${st.giOral}"]`)?.click();
+        } else if (st.giSub === "stomach" && st.giStom) {
+          document.querySelector(`#gi-stomach-bar .subcat-btn[data-gistom="${st.giStom}"]`)?.click();
+        } else if (st.giSub === "bowel" && st.giBowel) {
+          document.querySelector(`#gi-bowel-bar .subcat-btn[data-gibowel="${st.giBowel}"]`)?.click();
+        }
       } else if (st.adultCat === "labs") {
         const labsTab = document.querySelector('#subject-adult > .cat-bar .cat-btn[data-cat="labs"]');
         if (labsTab) labsTab.click();
@@ -10822,11 +10841,23 @@
     const subKey = activeSub ? activeSub.getAttribute("data-subcat") : "arrhythmia";
     const ihdKey = (subKey === "ihd" && activeIhd) ? activeIhd.getAttribute("data-ihd") : null;
     const rKey = (subKey === "arrhythmia" && activeRhythm) ? activeRhythm.getAttribute("data-rhythm") : null;
+    const respSubKey = document.querySelector("#resp-subcat-bar .subcat-btn.active")?.getAttribute("data-respsub") || null;
+    const respLowKey = document.querySelector("#resp-lower-bar .subcat-btn.active")?.getAttribute("data-rlow") || null;
+    const giSubKey = document.querySelector("#gi-subcat-bar .subcat-btn.active")?.getAttribute("data-gisub") || null;
+    const giOralKey = document.querySelector("#gi-oral-bar .subcat-btn.active")?.getAttribute("data-gioral") || null;
+    const giStomKey = document.querySelector("#gi-stomach-bar .subcat-btn.active")?.getAttribute("data-gistom") || null;
+    const giBowelKey = document.querySelector("#gi-bowel-bar .subcat-btn.active")?.getAttribute("data-gibowel") || null;
     jumpReturnState = {
       adultCat: adultCatKey,
       subcat: subKey,
       ihdSub: ihdKey,
       rhythm: rKey,
+      respSub: respSubKey,
+      respLow: respLowKey,
+      giSub: giSubKey,
+      giOral: giOralKey,
+      giStom: giStomKey,
+      giBowel: giBowelKey,
       scrollY: window.scrollY || window.pageYOffset || 0
     };
     if (jumpBackBtn && jumpBackBar) {
@@ -10834,16 +10865,22 @@
         ? "산·염기·전해질"
         : adultCatKey === "vessel"
           ? "혈관"
-          : adultCatKey === "labs"
-            ? "진단검사 모음"
-            : subKey === "ihd"
-              ? (ihdKey === "mi" ? "심근경색증" : "협심증")
-              : subKey === "valve"
-                ? "판막성 심질환"
-                : subKey === "tamponade"
-                  ? "심낭압전"
-                  : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
-      const josa = adultCatKey === "abe" ? "로" : "으로";
+          : adultCatKey === "blood"
+            ? "혈액"
+            : adultCatKey === "resp"
+              ? "호흡기"
+              : adultCatKey === "gi"
+                ? "위장관"
+                : adultCatKey === "labs"
+                  ? "진단검사 모음"
+                  : subKey === "ihd"
+                    ? (ihdKey === "mi" ? "심근경색증" : "협심증")
+                    : subKey === "valve"
+                      ? "판막성 심질환"
+                      : subKey === "tamponade"
+                        ? "심낭압전"
+                        : (rKey && labelMap[rKey]) ? labelMap[rKey] : "이전 화면";
+      const josa = (adultCatKey === "abe" || adultCatKey === "resp") ? "로" : "으로";
       jumpBackBtn.textContent = `← ${originLabel}${josa} 돌아가기`;
       jumpBackBar.classList.add("show");
     }
