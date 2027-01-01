@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:14</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:20</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -12804,7 +12804,7 @@
       }
 
       if (prevBtn) prevBtn.disabled = idx === 0;
-      if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "처음으로" : "다음 문제";
+      if (nextBtn) nextBtn.textContent = idx === deck.length - 1 ? "다 풀었어요!" : "다음 문제";
     }
 
     filterBtns.forEach(btn => {
@@ -13058,6 +13058,10 @@
       <span id="mp-fav-chev" class="meds-acc-chev" style="color:#FDE68A;">▾</span>
     </button>
     <div id="mp-fav-acc-body" style="display:none;flex-direction:column;gap:9px;">
+      <div style="display:flex;gap:6px;justify-content:flex-end;">
+        <button type="button" id="mp-fav-all-on" class="ctrl-btn" style="font-size:11.5px;padding:4px 10px;border-color:rgba(250,204,21,0.5);color:#FDE68A;">전체 찜</button>
+        <button type="button" id="mp-fav-all-off" class="ctrl-btn" style="font-size:11.5px;padding:4px 10px;">전체 해제</button>
+      </div>
       <div id="mp-fav-list" style="display:flex;flex-direction:column;gap:7px;"></div>
       <div id="mp-quiz-box" class="elyte-card" style="display:none;gap:10px;padding:14px;border-color:rgba(250,204,21,0.45);">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -13356,6 +13360,16 @@
     mpView.style.display = "none";
     document.body.style.overflow = "";
   }
+  const mpAllOn = document.getElementById("mp-fav-all-on");
+  const mpAllOff = document.getElementById("mp-fav-all-off");
+  if (mpAllOn) mpAllOn.addEventListener("click", () => {
+    snapshotIds.forEach(qid => { if (typeof window.__qbAddFav === "function") window.__qbAddFav(qid); });
+    renderMyPageList();
+  });
+  if (mpAllOff) mpAllOff.addEventListener("click", () => {
+    snapshotIds.forEach(qid => { if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(qid); });
+    renderMyPageList();
+  });
   if (mpBack) mpBack.addEventListener("click", closeMyPage);
   if (mpSolve) mpSolve.addEventListener("click", () => {
     closeMyPage();
@@ -13397,14 +13411,19 @@
 </div>
 <!-- 문제 분석 전용 단독 창 -->
 <div id="qb-analysis-view" role="dialog" aria-modal="true" aria-label="문제 분석" style="display:none;position:fixed;inset:0;z-index:1150;background:#0B1120;flex-direction:column;">
-  <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(148,163,184,0.24);background:#0F172A;">
-    <strong style="font-size:16.5px;color:#F8FAFC;">📊 문제 분석</strong>
-    <span id="qb-analysis-score" style="font-size:14px;font-weight:900;color:#FEF08A;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);border-radius:999px;padding:4px 12px;">0 / 0</span>
+  <div style="flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,0.24);background:#0F172A;">
+    <strong style="font-size:16px;color:#F8FAFC;">📊 문제 분석</strong>
+    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+      <button type="button" id="qb-an-all-fav" class="ctrl-btn" style="font-size:11px;padding:4px 8px;border-color:rgba(250,204,21,0.5);color:#FDE68A;">모두 찜</button>
+      <button type="button" id="qb-an-all-unfav" class="ctrl-btn" style="font-size:11px;padding:4px 8px;">모두 해제</button>
+      <span id="qb-analysis-score" style="font-size:13px;font-weight:900;color:#FEF08A;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);border-radius:999px;padding:3px 10px;">0 / 0</span>
+    </div>
   </div>
   <div id="qb-analysis-list" style="flex:1;overflow-y:auto;padding:12px 14px 18px;display:flex;flex-direction:column;gap:8px;max-width:600px;width:100%;margin:0 auto;box-sizing:border-box;word-break:keep-all;"></div>
-  <div style="flex-shrink:0;display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(148,163,184,0.24);background:#0F172A;max-width:600px;width:100%;margin:0 auto;box-sizing:border-box;">
-    <button type="button" id="qb-analysis-exit" class="ctrl-btn" style="flex:0 0 auto;min-width:86px;padding:11px 14px;font-size:13px;font-weight:800;">나가기</button>
-    <button type="button" id="qb-analysis-fav-wrong" class="ctrl-btn" style="flex:1;padding:11px 12px;font-size:12.8px;font-weight:900;background:rgba(250,204,21,0.18);border-color:rgba(250,204,21,0.65);color:#FEF9C3;">오답인 문제들을 모두 찜 해놓을까요?</button>
+  <div style="flex-shrink:0;position:relative;display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(148,163,184,0.24);background:#0F172A;max-width:600px;width:100%;margin:0 auto;box-sizing:border-box;">
+    <span id="qb-an-toast" class="qb-fav-toast" style="bottom:calc(100% + 4px);left:65%;" aria-hidden="true">찜 완료!</span>
+    <button type="button" id="qb-analysis-exit" class="ctrl-btn" style="flex:0 0 auto;min-width:82px;padding:11px 12px;font-size:13px;font-weight:800;">나가기</button>
+    <button type="button" id="qb-analysis-fav-wrong" class="ctrl-btn" style="flex:1;padding:11px 10px;font-size:12.2px;font-weight:900;background:rgba(250,204,21,0.18);border-color:rgba(250,204,21,0.65);color:#FEF9C3;">오답인 문제들을 모두 찜 해놓을까요?</button>
   </div>
 </div>
 <script>
@@ -13420,16 +13439,57 @@
   if (!popup || !view) return;
 
   const circled = ["①", "②", "③", "④", "⑤", "⑥"];
+  const allFavBtn = document.getElementById("qb-an-all-fav");
+  const allUnfavBtn = document.getElementById("qb-an-all-unfav");
+  const anToast = document.getElementById("qb-an-toast");
   let lastWrongIds = [];
+  let lastAllIds = [];
+  let anToastTimer = null;
+
+  function showAnToast(msg) {
+    if (!anToast) return;
+    anToast.textContent = msg;
+    anToast.classList.remove("show");
+    void anToast.offsetWidth;
+    anToast.classList.add("show");
+    if (anToastTimer) clearTimeout(anToastTimer);
+    anToastTimer = setTimeout(() => { anToast.classList.remove("show"); }, 1050);
+  }
+  function isFav(qid) {
+    const ids = (typeof window.__qbGetFavs === "function") ? window.__qbGetFavs() : [];
+    return ids.includes(qid);
+  }
+  function syncWrongBtn() {
+    if (!favWrongBtn) return;
+    if (!lastWrongIds.length) {
+      favWrongBtn.textContent = "오답 없음! 만점이에요 🎉";
+      favWrongBtn.disabled = true;
+      favWrongBtn.style.opacity = "0.7";
+      return;
+    }
+    const allWrongFav = lastWrongIds.every(isFav);
+    favWrongBtn.disabled = false;
+    favWrongBtn.style.opacity = "1";
+    favWrongBtn.textContent = allWrongFav
+      ? `오답 찜 모두 해제하기 (${lastWrongIds.length}개)`
+      : `오답인 문제들을 모두 찜 해놓을까요? (${lastWrongIds.length}개)`;
+  }
+  function syncAllRowStars() {
+    listEl?.querySelectorAll(".an-star-btn").forEach(btn => {
+      const qid = btn.getAttribute("data-qid");
+      const on = isFav(qid);
+      btn.textContent = on ? "★" : "☆";
+      btn.classList.toggle("is-fav", on);
+    });
+    syncWrongBtn();
+  }
 
   const incPopup = document.getElementById("qb-incomplete-popup");
   const incCount = document.getElementById("qb-inc-count");
   const incSolve = document.getElementById("qb-inc-solve");
   const incYes = document.getElementById("qb-inc-yes");
 
-  window.__qbOpenCompletePopup = () => {
-    popup.style.display = "flex";
-  };
+  window.__qbOpenCompletePopup = () => { popup.style.display = "flex"; };
   window.__qbTriggerEndCheck = () => {
     const snap = (typeof window.__qbGetAnalysis === "function") ? window.__qbGetAnalysis() : { deck: [], pickedMap: {} };
     const total = (snap.deck || []).length;
@@ -13454,30 +13514,41 @@
     document.body.style.overflow = "hidden";
   });
 
-  if (btnNo) btnNo.addEventListener("click", () => {
-    popup.style.display = "none";
-  });
-
+  if (btnNo) btnNo.addEventListener("click", () => { popup.style.display = "none"; });
   if (btnYes) btnYes.addEventListener("click", () => {
     popup.style.display = "none";
     renderAnalysis();
     view.style.display = "flex";
     document.body.style.overflow = "hidden";
   });
-
   if (exitBtn) exitBtn.addEventListener("click", () => {
     view.style.display = "none";
     document.body.style.overflow = "";
   });
 
+  if (allFavBtn) allFavBtn.addEventListener("click", () => {
+    lastAllIds.forEach(qid => { if (typeof window.__qbAddFav === "function") window.__qbAddFav(qid); });
+    syncAllRowStars();
+    showAnToast("모두 찜!");
+  });
+  if (allUnfavBtn) allUnfavBtn.addEventListener("click", () => {
+    lastAllIds.forEach(qid => { if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(qid); });
+    syncAllRowStars();
+    showAnToast("모두 해제!");
+  });
+
   if (favWrongBtn) favWrongBtn.addEventListener("click", () => {
     if (!lastWrongIds.length) return;
-    lastWrongIds.forEach(qid => {
-      if (typeof window.__qbAddFav === "function") window.__qbAddFav(qid);
-    });
-    favWrongBtn.textContent = `✓ 오답 ${lastWrongIds.length}개 찜 완료!`;
-    favWrongBtn.disabled = true;
-    favWrongBtn.style.opacity = "0.8";
+    const allWrongFav = lastWrongIds.every(isFav);
+    if (allWrongFav) {
+      lastWrongIds.forEach(qid => { if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(qid); });
+      syncAllRowStars();
+      showAnToast("찜 해제!");
+    } else {
+      lastWrongIds.forEach(qid => { if (typeof window.__qbAddFav === "function") window.__qbAddFav(qid); });
+      syncAllRowStars();
+      showAnToast("찜 완료!");
+    }
   });
 
   function renderAnalysis() {
@@ -13486,31 +13557,67 @@
     const pickedMap = snap.pickedMap || {};
     let correctCount = 0;
     lastWrongIds = [];
+    lastAllIds = [];
     if (!listEl) return;
     listEl.innerHTML = "";
 
     deck.forEach((q, i) => {
       const pickedPos = pickedMap[i];
       const isOk = pickedPos === q.correctPos;
+      if (q.id) lastAllIds.push(q.id);
       if (isOk) correctCount++;
       else if (q.id) lastWrongIds.push(q.id);
 
-      const bar = document.createElement("button");
-      bar.type = "button";
       const bg = isOk ? "rgba(16,185,129,0.14)" : "rgba(239,68,68,0.16)";
       const bd = isOk ? "rgba(52,211,153,0.55)" : "rgba(248,113,113,0.6)";
       const fg = isOk ? "#A7F3D0" : "#FECACA";
-      const shortStem = (q.stem || "").length > 40 ? (q.stem || "").slice(0, 40) + "…" : (q.stem || "");
-      bar.style.cssText = `width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-radius:11px;border:1px solid ${bd};background:${bg};color:${fg};font-size:12.6px;font-weight:800;text-align:left;cursor:pointer;line-height:1.4;`;
-      bar.innerHTML = `<span style="flex:1;min-width:0;">${isOk ? "⭕" : "❌"} ${i + 1}. ${shortStem}</span><span class="an-chev" style="flex-shrink:0;">▾</span>`;
+
+      const barWrap = document.createElement("div");
+      barWrap.style.cssText = `width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:11px;border:1px solid ${bd};background:${bg};box-sizing:border-box;`;
+
+      const barTxt = document.createElement("button");
+      barTxt.type = "button";
+      barTxt.style.cssText = `flex:1;min-width:0;background:transparent;border:none;padding:0;color:${fg};font-size:12.6px;font-weight:800;text-align:left;cursor:pointer;line-height:1.5;`;
+      barTxt.innerHTML = `${isOk ? "⭕" : "❌"} ${i + 1}. ${q.stem || ""}`;
+
+      const rightCtrl = document.createElement("div");
+      rightCtrl.style.cssText = "display:flex;align-items:center;gap:6px;flex-shrink:0;";
+
+      const star = document.createElement("button");
+      star.type = "button";
+      const on = isFav(q.id);
+      star.className = "qb-fav-btn an-star-btn" + (on ? " is-fav" : "");
+      star.setAttribute("data-qid", q.id || "");
+      star.textContent = on ? "★" : "☆";
+      star.setAttribute("aria-label", "문제 찜하기");
+      star.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!q.id) return;
+        if (isFav(q.id)) {
+          if (typeof window.__qbRemoveFav === "function") window.__qbRemoveFav(q.id);
+          showAnToast("찜 해제!");
+        } else {
+          if (typeof window.__qbAddFav === "function") window.__qbAddFav(q.id);
+          showAnToast("찜!");
+        }
+        syncAllRowStars();
+      });
+
+      const chev = document.createElement("span");
+      chev.textContent = "▾";
+      chev.style.cssText = `color:${fg};font-size:13px;cursor:pointer;`;
+
+      rightCtrl.appendChild(star);
+      rightCtrl.appendChild(chev);
+      barWrap.appendChild(barTxt);
+      barWrap.appendChild(rightCtrl);
 
       const detail = document.createElement("div");
       detail.style.cssText = `display:none;flex-direction:column;gap:8px;padding:12px 13px;border-radius:11px;background:rgba(15,23,42,0.92);border:1px solid ${bd};font-size:12.5px;color:#E2E8F0;line-height:1.62;`;
 
       const myOrig = pickedPos !== undefined && Array.isArray(q.optOrder) ? q.optOrder[pickedPos] : -1;
       const myText = myOrig >= 0 ? `${circled[pickedPos] || (pickedPos + 1) + "."} ${q.opts[myOrig]}` : "선택 안 함 (미응답 · 오답 처리)";
-      const ansOrig = q.ans;
-      const ansText = `${circled[q.correctPos] || (q.correctPos + 1) + "."} ${q.opts[ansOrig] || ""}`;
+      const ansText = `${circled[q.correctPos] || (q.correctPos + 1) + "."} ${q.opts[q.ans] || ""}`;
 
       let expHtml = "";
       if (Array.isArray(q.perOptExp) && q.perOptExp.length && Array.isArray(q.optOrder)) {
@@ -13527,36 +13634,26 @@
       const ansRow = isOk ? "" : `<div style="padding:7px 10px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.4);color:#A7F3D0;"><strong>정답 :</strong> ${ansText}</div>`;
 
       detail.innerHTML = `
-        <div style="font-weight:700;color:#F8FAFC;">${q.stem || ""}</div>
         ${imgHtml}
         <div style="padding:7px 10px;border-radius:8px;background:${isOk ? "rgba(16,185,129,0.14)" : "rgba(239,68,68,0.14)"};border:1px solid ${bd};color:${fg};"><strong>내 선택 :</strong> ${myText}</div>
         ${ansRow}
         <div style="padding:9px 10px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(125,211,252,0.28);display:flex;flex-direction:column;gap:4px;"><strong style="color:#BAE6FD;">💡 해설</strong>${expHtml}</div>
       `;
 
-      bar.addEventListener("click", () => {
+      const toggleDetail = () => {
         const open = detail.style.display === "flex";
         detail.style.display = open ? "none" : "flex";
-        const chev = bar.querySelector(".an-chev");
-        if (chev) chev.textContent = open ? "▾" : "▴";
-      });
+        chev.textContent = open ? "▾" : "▴";
+      };
+      barTxt.addEventListener("click", toggleDetail);
+      chev.addEventListener("click", toggleDetail);
 
-      listEl.appendChild(bar);
+      listEl.appendChild(barWrap);
       listEl.appendChild(detail);
     });
 
     if (scoreEl) scoreEl.textContent = `${correctCount} / ${deck.length}`;
-    if (favWrongBtn) {
-      if (lastWrongIds.length === 0) {
-        favWrongBtn.textContent = "오답 없음! 만점이에요 🎉";
-        favWrongBtn.disabled = true;
-        favWrongBtn.style.opacity = "0.7";
-      } else {
-        favWrongBtn.textContent = `오답인 문제들을 모두 찜 해놓을까요? (${lastWrongIds.length}개)`;
-        favWrongBtn.disabled = false;
-        favWrongBtn.style.opacity = "1";
-      }
-    }
+    syncWrongBtn();
   }
 })();
 </script>
