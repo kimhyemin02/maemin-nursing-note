@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 12:54</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 12:58</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2850,9 +2850,49 @@
         <div class="symptom-grid" id="detail-symptoms"></div>
       </section>
 
+      <style>
+        #hf-interventions-btn {
+          position: relative;
+          overflow: hidden;
+          border-color: rgba(251, 191, 36, 0.45);
+          background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(45, 36, 18, 0.88));
+          animation: hfSubtlePulse 3.6s ease-in-out infinite;
+        }
+        #hf-interventions-btn::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -120%;
+          width: 65%;
+          height: 100%;
+          background: linear-gradient(
+            105deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(254, 240, 138, 0.14) 50%,
+            rgba(255, 255, 255, 0) 100%
+          );
+          transform: skewX(-18deg);
+          pointer-events: none;
+          animation: hfSubtleSheen 4.2s ease-in-out infinite;
+        }
+        @keyframes hfSubtlePulse {
+          0%, 100% {
+            border-color: rgba(251, 191, 36, 0.32);
+            box-shadow: 0 0 0 rgba(251, 191, 36, 0), 0 4px 12px rgba(2, 6, 23, 0.28);
+          }
+          50% {
+            border-color: rgba(251, 191, 36, 0.68);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.22), 0 4px 14px rgba(2, 6, 23, 0.32);
+          }
+        }
+        @keyframes hfSubtleSheen {
+          0%, 28% { left: -120%; }
+          72%, 100% { left: 165%; }
+        }
+      </style>
       <div class="meds-acc-item" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
         <button type="button" id="hf-interventions-btn" class="meds-acc-btn" data-meds-target="hf-interventions-box" aria-expanded="false">
-          <span>④ 울혈성 심부전의 중재 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">심근수축력 · 심부하 감소 · 간호중재</span></span>
+          <span>울혈성 심부전의 중재 <span style="font-size:12px;font-weight:600;color:var(--muted);margin-left:5px;">심근수축력 · 심부하 감소 · 간호중재</span></span>
           <span class="meds-acc-chev">▾</span>
         </button>
 
@@ -2865,7 +2905,7 @@
               &nbsp;&nbsp;- <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">digoxin 투여 전 1분간 심첨맥박 측정</span>, <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">서맥 주의</span> <span style="font-size:10px;color:#94A3B8;">(14·19)</span><br>
               &nbsp;&nbsp;- <span style="color:#FDE68A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">digitalis 독작용(부작용) 사정</span> : 오심, 구토, 설사, 복통, 부정맥, 기면, 시력장애 등<br>
               &nbsp;&nbsp;- <strong>혈중 칼륨 농도 모니터링</strong> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">낮은 칼륨 농도(저칼륨혈증)는 digitalis 독작용을 가중시킴!</span><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>furosemide(푸로세미드)</strong>는 혈중 칼륨 농도를 낮출 수 있으므로 주의하여 모니터링함 <span style="font-size:10px;color:#94A3B8;">(14·20)</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>furosemide(퓨로세마이드)</strong>는 혈중 칼륨 농도를 낮출 수 있으므로 주의하여 모니터링함 <span style="font-size:10px;color:#94A3B8;">(14·20)</span><br>
               • <strong>dopamine, dobutamine</strong> 투여 : 1회 박출량과 심근수축력을 증가시킴
             </div>
           </div>
@@ -2879,7 +2919,7 @@
                 • <button type="button" class="inline-drug" data-medjump="adult-meds-diuretics">이뇨제</button> <span style="font-size:10px;color:#94A3B8;">(14·18)</span><br>
                 &nbsp;&nbsp;- 작용 : 체내 수분 및 염분 배출 증가 → 순환 혈량 감소 → <strong>전부하 감소</strong><br>
                 &nbsp;&nbsp;- 부작용 : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">저칼륨혈증</span>, 저혈압 등<br>
-                &nbsp;&nbsp;- 약물 : <strong>푸로세미드(furosemide)</strong> 등 <span style="font-size:10px;color:#94A3B8;">(26)</span><br>
+                &nbsp;&nbsp;- 약물 : <strong>퓨로세마이드(furosemide)</strong> 등 <span style="font-size:10px;color:#94A3B8;">(26)</span><br>
                 • <button type="button" class="inline-drug" data-medjump="adult-meds-vasodilator" data-medcard="med-card-ntg">정맥확장제</button> 투여 <span style="font-size:10px;color:#94A3B8;">(15·22·23)</span><br>
                 &nbsp;&nbsp;- 작용 : 혈관 확장 → 혈관 내 용적 증가 → 귀환 혈액량 감소 → <strong>전부하 감소, 혈압 저하</strong><br>
                 &nbsp;&nbsp;- 부작용 : 두통, 저혈압 등<br>
@@ -3401,7 +3441,7 @@
               <button type="button" class="elyte-ekg-btn" aria-label="저칼륨혈증 EKG 보기">EKG</button>
               <div class="elyte-text">
                 <b>↓ 저칼륨혈증</b>
-                구토·설사·이뇨제(푸로세미드)<br>
+                구토·설사·이뇨제(퓨로세마이드)<br>
                 ECG: <strong>평탄한 T파 · U파</strong><br>
                 근력 약화 · 장마비 · <strong>디곡신 독성↑</strong>
               </div>
