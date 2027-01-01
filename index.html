@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:44</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:45</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -8163,7 +8163,7 @@
   </div>
 </div>
 
-<div id="feedback-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="의견 및 건의함">
+<div id="feedback-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="의견 및 건의함" style="z-index:1200;">
   <div class="search-panel" style="gap:11px;padding:16px 15px 15px;word-break:keep-all;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <strong style="font-size:15.5px;color:#FEF08A;">💬 의견 · 건의함</strong>
@@ -13123,10 +13123,19 @@
   // Bind feedback button directly here too so Formspree modal always opens
   if (fbBtn && fbOverlay) {
     fbBtn.addEventListener("click", () => {
+      fbOverlay.style.zIndex = "1200";
       fbOverlay.classList.add("show");
-      fbOverlay.style.display = "";
+      fbOverlay.style.display = "flex";
       fbOverlay.setAttribute("aria-hidden", "false");
     });
+    const fbCloseBtn = document.getElementById("feedback-close-btn");
+    if (fbCloseBtn) {
+      fbCloseBtn.addEventListener("click", () => {
+        fbOverlay.classList.remove("show");
+        fbOverlay.style.display = "none";
+        fbOverlay.setAttribute("aria-hidden", "true");
+      });
+    }
   }
 
   let snapshotIds = [];
