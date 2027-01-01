@@ -2745,7 +2745,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:47</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:49</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -13859,7 +13859,7 @@
       <strong id="qb-mb-title" style="font-size:15.5px;color:#FDE68A;">연습모드</strong>
       <button type="button" id="qb-mb-close" style="background:rgba(148,163,184,0.16);border:none;color:#CBD5E1;width:26px;height:26px;border-radius:999px;cursor:pointer;font-size:14px;line-height:1;">×</button>
     </div>
-    <div id="qb-mb-text" style="font-size:13px;color:#E2E8F0;line-height:1.68;"></div>
+    <div id="qb-mb-text" style="font-size:13px;color:#E2E8F0;line-height:1.68;white-space:pre-line;"></div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
       <button type="button" id="qb-mb-skip" class="ctrl-btn" style="font-size:11.3px;padding:7px 10px;color:#CBD5E1;">오늘 그만 보기</button>
       <button type="button" id="qb-mb-go" class="ctrl-btn" style="font-size:12.2px;padding:8px 13px;font-weight:900;background:linear-gradient(120deg,#EA580C,#F97316);border-color:rgba(254,215,170,0.85);color:#FFFBEB;">진행할게요</button>
@@ -13880,8 +13880,8 @@
 
   const PRAC_SKIP_KEY = "qb_skip_practice_tip_v1";
   const EXAM_SKIP_KEY = "qb_skip_exam_tip_v1";
-  const PRAC_TEXT = "답을 고르면 즉시 정답과 오답 여부를 알 수 있고 해설을 볼 수 있어요.(단, 연습모드로 진행 중에는 실전모드로 바꿀 수 없으며, 문제를 다 풀고 난 후에 문제분석은 할 수 없어요.)";
-  const EXAM_TEXT = "실전모드는 답을 고르면 즉시 정답 여부, 해설이 나오지 않아요.(단, 다 풀고 나서는 오답 분석을 진행할 수 있어요. 도중에 연습모드로 전환할 수 있으나 다시 실전모드로 전환할 수 없고 문제분석을 할 수 없게 돼요.)";
+  const PRAC_TEXT = "답을 고르면 즉시 정답과 오답 여부를 알 수 있고 해설을 볼 수 있어요.(단, 연습모드로 진행 중에는 실전모드로 바꿀 수 없으며, 문제를 다 풀고 난 후에 문제분석은 할 수 없어요.)\n\n초기화하고 싶다면 다시 섞기 버튼을 누르면 돼요.";
+  const EXAM_TEXT = "실전모드는 답을 고르면 즉시 정답 여부, 해설이 나오지 않아요.(단, 다 풀고 나서는 오답 분석을 진행할 수 있어요. 도중에 연습모드로 전환할 수 있으나 다시 실전모드로 전환할 수 없고 문제분석을 할 수 없게 돼요.)\n\n초기화하고 싶다면 다시 섞기 버튼을 누르면 돼요.";
 
   let pendingMode = null;
 
