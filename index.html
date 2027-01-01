@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:42</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:45</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5508,9 +5508,103 @@
           · 함부로 잠그기(Clamping) 금지! <span style="color:#94A3B8;">(긴장성 기흉 위험)</span>
         </div>
       </div>
-      <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">기흉 (Pneumothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      <div id="resp-low-hemo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">혈흉 (Hemothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      <div id="resp-low-pe" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐색전증 (PE)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">기흉 (Pneumothorax)</strong>
+          <span style="font-size:10.5px;color:#FDA4AF;font-weight:800;">기출 13·14·15·21·26</span>
+        </div>
+        <div style="font-size:12.2px;color:#E2E8F0;line-height:1.7;">
+          <strong>병태생리</strong> : 흉막 손상 → 흉막강 내 공기 유입 → <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">흉막내압 상승 → 폐 허탈</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.28);border-radius:11px;padding:10px 12px;font-size:12.1px;line-height:1.74;">
+            <strong style="font-size:13.8px;color:#7DD3FC;">① 폐쇄성 기흉</strong> <span style="font-size:10px;color:#94A3B8;">(13)</span><br>
+            · <strong>원인</strong> : 자연 기흉(폐포 파열), 비관통 외상(늑골 골편), 기침·기계적 환기, 쇄골하정맥관 삽입 등<br>
+            · <strong>증상</strong> : 흡기 시 날카롭고 갑작스러운 흉통, 호흡곤란, 빈맥, 저혈압, 환측 호흡음 감소/소실, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">타진 시 과공명음</span><br>
+            · <strong>중재</strong> : 산소 공급, 반좌위, 흉관 삽입 · <button type="button" class="elyte-sign-badge compact" data-open-ctd="true" aria-expanded="false">밀봉흉곽배액</button>, <span style="color:#86EFAC;font-weight:800;">스쿠버다이빙 · 비행기 탑승 피하기</span>, 재발 시 부분적 흉막절제술·흉막유착술
+          </div>
+          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(251,191,36,0.34);border-radius:11px;padding:10px 12px;font-size:12.1px;line-height:1.74;">
+            <strong style="font-size:13.8px;color:#FDE68A;">② 개방성 기흉</strong> <span style="font-size:10px;color:#94A3B8;">(13)</span><br>
+            · <strong>원인</strong> : 외상 → 횡격막·흉벽 천공(자상, 흉곽천자, 중심정맥관 삽입 등) → 늑막강 내 공기 유입<br>
+            · <strong>증상</strong> : 상처 주변 <strong>흡인음</strong> 들림, 기관변위, 빈맥, 저산소증, 청색증, 목·흉곽상부 피하기종, <span style="color:#FDE68A;font-weight:800;">과공명음</span><br>
+            · <strong>중재</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">즉시 바셀린 거즈로 드레싱</span> (천공 막고 흉관 삽입 → 공기 배출!), 폐쇄 드레싱 관리, 긴장성 기흉 여부 관찰, 감염 주의
+          </div>
+          <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(244,63,94,0.45);border-radius:11px;padding:10px 12px;font-size:12.1px;line-height:1.74;">
+            <strong style="font-size:13.8px;color:#FDA4AF;">③ 긴장성 기흉</strong> <span style="font-size:10px;color:#94A3B8;">(21)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span><br>
+            · <strong>원인</strong> : 호기 시 공기가 배출되지 못함 → 흉막내압 상승, 대정맥 압박 → <strong>순환장애 · 응급상황!</strong><br>
+            · <strong>증상</strong> : 흉곽 비대칭, <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">건강한 쪽으로 기관변위됨!</span>, 환측 호흡음 상실·과공명음, <strong>경정맥 확장</strong>, 청색증, 피하기종, 쇼크<br>
+            · <strong>응급처치</strong> <span style="font-size:10px;color:#94A3B8;">(21)</span> : <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">손상 부위 늑간에 바늘 삽입 → 공기 배출</span> 후 흉관 삽입 → 밀봉배액!
+          </div>
+        </div>
+        <div style="font-size:11.6px;color:#94A3B8;">진단 공통: 흉부 X선 검사 (15) · 비교: <strong>기흉 = 과공명음</strong> ↔ <strong>혈흉·흉막삼출 = 둔탁음(탁음)</strong></div>
+      </div>
+      <div id="resp-low-hemo" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">혈흉 (Hemothorax)</strong>
+          <span style="font-size:10.5px;color:#94A3B8;font-weight:700;">기출 15·21·23</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">정의</div>
+          <div class="tamp-body" style="line-height:1.72;">늑막강 내 <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">혈액이 축적된 상태</span></div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상 <span style="font-size:9.5px;color:#94A3B8;">(15·21·23)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ① 호흡 억제, 호흡음 감소, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">타진 시 둔탁음</span>, 객혈, 폐의 반상출혈(손상된 쪽)<br>
+            ② 비대칭적 흉곽운동, 빈맥, 가슴이 죄이는 느낌<br>
+            ③ 저혈압, <strong>저혈량성 쇼크</strong>, 안절부절 못함 등<br>
+            &nbsp;&nbsp;· 단순 혈흉: <strong>1,500 mL 이하</strong>의 혈액이 고인 것<br>
+            &nbsp;&nbsp;· 심한 혈흉: <strong>1,500 mL 이상</strong>의 혈액이 고인 것
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재</div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ① <strong>흉관 즉시 삽입</strong> → 혈액 배액 도움<br>
+            ② 수액 또는 <strong>수혈</strong> → 혈액량 보충<br>
+            ③ 다량 출혈 시 <strong>개흉술</strong> 실시<br>
+            ④ 활력징후 · 쇼크 증상 확인<br>
+            ⑤ 편안한 체위, <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, 늑간 신경 차단술 등 → 통증 감소
+          </div>
+        </div>
+      </div>
+      <div id="resp-low-pe" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">폐색전증 (PE)</strong>
+          <span style="font-size:10.5px;color:#FDA4AF;font-weight:800;">기출 15·22·23·26</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">정의</div>
+          <div class="tamp-body" style="line-height:1.72;">전신 정맥 순환에 혈전, 종양세포, 공기, 지방 등이 유입되어 <strong>폐혈관을 폐쇄</strong>하는 것</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">원인 <span style="font-size:9.5px;color:#94A3B8;">(15)</span></div>
+          <div class="tamp-body" style="line-height:1.76;">
+            ① <strong>심부정맥 혈전증(DVT)의 혈괴</strong>가 폐혈관을 막음 → 폐혈류 감소/정지 → 관류장애 → 환기관류 불균형<br>
+            ② 폐동맥 큰 혈관 폐쇄 → 폐혈관 저항↑ → 폐동맥압↑ → <strong>우심부전</strong> 초래<br>
+            ③ 뇌졸중, 외상, 골반농양, 울혈성 심부전, 정맥관 삽입 등
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상 <span style="font-size:9.5px;color:#94A3B8;">(26)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            갑작스러운 호흡곤란, 흉통, 저혈압, 빈맥, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">D-dimer 증가</span> <span style="color:#7DD3FC;font-size:11.4px;">(떨어져 나온 피떡!)</span>, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">환기-관류 폐스캔에서 혈류 감소</span> 등 <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span>
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:68px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재</div>
+          <div class="tamp-body" style="line-height:1.82;">
+            산소요법, 기계적 환기(심한 저산소증 시)<br>
+            <strong>① 항응고요법</strong> <span style="font-size:10px;color:#94A3B8;">(22·23)</span><br>
+            &nbsp;&nbsp;· <button type="button" class="inline-drug" data-medjump="adult-meds-anticoag" data-medcard="med-card-heparin">헤파린(heparin)</button> : PTT 1.5~2.5배 유지, 4시간마다 검사, 7~10일간 사용<br>
+            &nbsp;&nbsp;· <button type="button" class="inline-drug amber" data-medjump="adult-meds-anticoag" data-medcard="med-card-warfarin">와파린(warfarin)</button> : PT 1.5~2.5배 유지, 헤파린 중지 <strong>3~5일 전</strong>부터 시작 → 3~6개월 지속<br>
+            <strong>② <button type="button" class="inline-drug rose" data-medjump="adult-meds-thrombo">혈전용해요법</button></strong> <span style="font-size:10px;color:#94A3B8;">(26)</span> : urokinase, streptokinase, <span style="color:#FDA4AF;font-weight:800;">t-PA</span> 투여<br>
+            &nbsp;&nbsp;· 시행 전: PT, aPTT, Hct, PLT 검사<br>
+            &nbsp;&nbsp;· 시행 후: 주입 부위 <span style="color:#FDE68A;font-weight:800;">10분 이상 압박</span>, 4시간마다 PT·aPTT·Hct·PLT 및 출혈 모니터링<br>
+            · 수액요법 · 심근수축력 증가 약물 · 심리적 지지 · 항불안제 투여
+          </div>
+        </div>
+      </div>
       <div id="resp-low-ards" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">급성호흡곤란증후군 (ARDS)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
       <div id="resp-low-cancer" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐암 (Lung cancer)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
     </div>
@@ -11708,10 +11802,43 @@
   }
 
   setMode("1");
+  let activeTrigger = btn;
+  function placePopFrom(el) {
+    activeTrigger = el || btn;
+    const r = activeTrigger.getBoundingClientRect();
+    const popW = Math.min(440, window.innerWidth - 24);
+    pop.style.width = popW + "px";
+    pop.style.display = "flex";
+    pop.style.visibility = "hidden";
+    const popH = pop.offsetHeight || 340;
+    let left = r.left + r.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+    let top = r.bottom + 10;
+    let above = false;
+    if (top + popH > window.innerHeight - 12 && r.top - popH - 10 > 12) {
+      top = r.top - popH - 10;
+      above = true;
+    } else if (top + popH > window.innerHeight - 12) {
+      top = Math.max(12, window.innerHeight - popH - 12);
+    }
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.style.setProperty("--tail-x", Math.max(16, Math.min(popW - 28, r.left + r.width / 2 - left - 7)) + "px");
+    pop.classList.toggle("above", above);
+    pop.style.visibility = "visible";
+    activeTrigger.setAttribute("aria-expanded", "true");
+  }
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (pop.style.display === "flex") closePop();
-    else placePop();
+    if (pop.style.display === "flex" && activeTrigger === btn) closePop();
+    else placePopFrom(btn);
+  });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-open-ctd]");
+    if (!t) return;
+    e.stopPropagation();
+    if (pop.style.display === "flex" && activeTrigger === t) closePop();
+    else placePopFrom(t);
   });
   if (closeBtn) closeBtn.addEventListener("click", closePop);
   pop.querySelectorAll(".ctd-tab-btn").forEach(b => {
