@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 15:58</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 18:24</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5122,8 +5122,117 @@
           </div>
         </div>
       </div>
-      <div id="resp-low-pneumonia" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐렴 (Pneumonia)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
-      <div id="resp-low-tb" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">폐결핵 (Pulmonary TB)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
+      <div id="resp-low-pneumonia" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">폐렴 (Pneumonia)</strong>
+          <span style="font-size:10.5px;color:#94A3B8;font-weight:700;">기출 14</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">정의</div>
+          <div class="tamp-body" style="line-height:1.72;">폐 실질에서 일어나는 <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">급성 염증 상태</span></div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">병태생리</div>
+          <div class="tamp-body" style="line-height:1.72;">폐 염증 → 폐조직 부종, 폐포의 수분 이동 발생</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상 <span style="font-size:9.5px;color:#94A3B8;">(14)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ① 저산소증, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호흡성 산증</span>, 고탄산증<br>
+            ② 점액 과다 분비(기관지 점막 비후로 발생), 화농성 객담<br>
+            ③ 흉통, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">호흡곤란</span>, 빈호흡, 기관지 경련, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">천명음</span>, 비익 확장, 호흡 보조근 사용<br>
+            ④ 두통, 오한, 발열, 기침, 빈맥 등<br>
+            ⑤ <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">백혈구(WBC) 및 호중구 증가</span><br>
+            ⑥ 청진 시 <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">악설음</span>, 촉진 시 <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">진탕음</span>
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">진단</div>
+          <div class="tamp-body" style="line-height:1.72;">객담검사, 흉부 X선 검사, 혈액검사, 산소포화도(SpO₂) 측정 등</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재 <span style="font-size:9.5px;color:#94A3B8;">(14)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ① <button type="button" class="inline-drug" data-jump-target="adult-meds-antibiotic" data-jump-group="adult-meds-antibiotic" data-jump-cat="meds">항생제</button>(1~3주), 기관지확장제(기관지경련), <button type="button" class="inline-drug" data-jump-target="adult-meds-analgesics" data-jump-group="adult-meds-analgesics" data-jump-cat="meds">진통제</button> 투여<br>
+            ② 침상 안정 및 휴식, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">금연</span>하도록 함<br>
+            ③ <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">고칼로리 · 고단백식이</span> 제공, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">수분섭취 증가</span> 및 수액 주입<br>
+            ④ 흉부물리요법, 체위배액, 심호흡과 기침 격려<br>
+            ⑤ 폐렴구균백신 예방접종(요약집: 65세 이상, 매년 접종) · 감염 환자와의 접촉 회피<br>
+            <span style="font-size:11.4px;color:#94A3B8;">※ 임상·국시 보충: 보통 인플루엔자는 매년, 폐렴구균 백신은 65세 이상 1~2회 접종!</span>
+          </div>
+        </div>
+      </div>
+      <div id="resp-low-tb" class="elyte-card" style="display:none;padding:15px 13px;gap:10px;word-break:keep-all;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15.5px;color:#FEF08A;">폐결핵 (Pulmonary TB)</strong>
+          <span style="font-size:10.5px;color:#FDA4AF;font-weight:800;">초빈출 13~26!</span>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">원인</div>
+          <div class="tamp-body" style="line-height:1.72;"><i>Mycobacterium tuberculosis</i> (결핵균)</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">병태생리</div>
+          <div class="tamp-body" style="line-height:1.72;">
+            <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공기전파</span>로 결핵균 전파<br>
+            <span style="font-size:11.6px;color:#94A3B8;">결핵의 특성: 건락화, 결절형성, 섬유화, 석회화, 공동형성</span>
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">증상</div>
+          <div class="tamp-body" style="line-height:1.72;">피로, 식욕부진, 체중감소, 기침, 객담, 흉통, 가슴압박 등</div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">진단 <span style="font-size:9.5px;color:#94A3B8;">(16·17·20)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ① <strong>투베르쿨린 반응검사</strong> : <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">48~72시간 후 판독</span>, 전박 내측 피내주사<br>
+            &nbsp;&nbsp;↳ 경결 지름: <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">10mm 이상 (양성)</span><br>
+            ② <strong>객담검사</strong> <span style="color:#7DD3FC;font-weight:700;">(가래 항산균 배양검사)</span> <span style="display:inline-block;margin-left:3px;padding:1px 6px;border-radius:999px;background:#DC2626;color:#FFF;font-size:9.5px;font-weight:900;vertical-align:middle;">26 국시!</span><br>
+            &nbsp;&nbsp;· 객담배양검사 3개 표본에서 <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">AFB균 검출 → 결핵으로 확진</span><br>
+            &nbsp;&nbsp;· <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가래 배출 어려우면 분무요법 시행</span><br>
+            ③ <strong>흉부 X선 검사</strong> : 과거 결핵균 노출 흔적, 폐 침윤, 공동 확인 가능
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">항결핵제 <span style="font-size:9.5px;color:#94A3B8;">(21·24)</span></div>
+          <div class="tamp-body" style="line-height:1.78;">
+            <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">가장 효과적인 방법!</span> 초기 1차 → 실패 시 2차 항결핵제<br>
+            · 1차 약제 <span style="font-size:10px;color:#94A3B8;">(22)</span> : <strong>INH · RFP · PZA · EMB</strong><br>
+            · 여러 약물 한꺼번에 복용 → 상승효과, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">내성 발생 줄이기 위함</span><br>
+            · <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">1일 1회 복용</span> : 정해진 시간에 한 번에 모두 복용 → 치료 효과 ↑<br>
+            · <strong>장기 복용(6~18개월)</strong>, <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">공복 시 투여</span> (흡수율 최대)<br>
+            · <span style="color:#86EFAC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">2주 정도 복용하면 전염력 현저히 감소</span><br>
+            · <span style="font-size:11.6px;color:#94A3B8;">잠복결핵감염 예방 약제: 이소니아지드(INH), 리팜핀(RFP) 등</span>
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">부작용 <span style="font-size:9.5px;color:#94A3B8;">(19·20·25)</span></div>
+          <div class="tamp-body" style="line-height:1.82;">
+            · <strong>isoniazid (INH · 아이소니아)</strong> : 간염, <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">말초신경염</span>, 사지감각, 과민반응(발진·발열·관절통)<br>
+            · <strong>rifampin (RFP · 리팜핀)</strong> : 피부반응, <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">오렌지색의 객담·소변·땀·눈물 등 분비물</span><br>
+            · <strong>pyrazinamide (PZA · 파라진)</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">간독성</span>, 위장장애(오심·구토), <span style="color:#FDE68A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">관절통</span>, 피부발진<br>
+            · <strong>ethambutol (EMB · 이탐)</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">시신경염</span>, 피부발진
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">중재 · 예방</div>
+          <div class="tamp-body" style="line-height:1.78;">
+            ② <strong>BCG 예방접종</strong> : 투베르쿨린 <span style="color:#7DD3FC;font-weight:800;text-decoration:underline;text-underline-offset:2px;">음성</span>인 사람에게만 접종 · 피내주사 후 <span style="color:#FDE68A;font-weight:800;">6~10주</span> 후 양성 반응이면 효과 있음<br>
+            ③ <strong>결핵 확진 시 (AFB 3회 양성)</strong> : <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">음압격리실</span> 입원 치료<br>
+            ④ 마스크, 일광소독, 환기, 코와 입을 막고 기침 → 감염 전파 예방<br>
+            ⑤ 약물을 꾸준히 복용하도록 교육 (내성 발생 예방)<br>
+            ⑥ 고단백, 고칼로리, 비타민 보충 식이
+          </div>
+        </div>
+        <div class="tamp-row" style="grid-template-columns:72px minmax(0,1fr);column-gap:12px;">
+          <div class="tamp-key">간호진단</div>
+          <div class="tamp-body" style="line-height:1.72;">
+            · 폐용량 감소와 관련된 비효율적 호흡양상<br>
+            · 통증/분비물 정체와 관련된 가스교환장애<br>
+            · 식욕부진/섭취량 저하와 관련된 영양부족
+          </div>
+        </div>
+      </div>
       <div id="resp-low-effusion" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">흉막삼출 (Pleural effusion)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
       <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">기흉 (Pneumothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
       <div id="resp-low-hemo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">혈흉 (Hemothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
