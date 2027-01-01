@@ -2663,7 +2663,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:42</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:44</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -13064,23 +13064,29 @@
       <span style="color:#A7F3D0;">📋 패치노트 <span style="font-size:11.5px;font-weight:600;color:#94A3B8;margin-left:4px;">최근 업데이트 내역</span></span>
       <span id="mp-patch-chev" class="meds-acc-chev">▾</span>
     </button>
-    <div id="mp-patch-acc-body" style="display:none;flex-direction:column;gap:8px;">
-      <div class="elyte-card" style="padding:12px 13px;gap:6px;">
-        <strong style="font-size:13px;color:#FEF08A;">27.01.02 (토)</strong>
-        <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
-          · <strong>마이페이지 전용 화면</strong> 신설 (찜한 문제 막대·안에서 바로 풀기·의견함 이동·패치노트)<br>
-          · 문제은행 <strong>☆ 찜하기</strong> 버튼 + 1초 <code>찜!</code> 애니메이션 (내 기기 브라우저 저장)<br>
-          · 모바일 세로(480px 이하) 전용 버튼·2단계 카테고리 슬림화
-        </div>
+    <div id="mp-patch-acc-body" style="display:none;flex-direction:column;gap:7px;">
+      <div style="display:flex;gap:6px;justify-content:flex-end;">
+        <button type="button" id="mp-patch-open-all" class="ctrl-btn" style="font-size:11.5px;padding:4px 10px;">모두 열기</button>
+        <button type="button" id="mp-patch-close-all" class="ctrl-btn" style="font-size:11.5px;padding:4px 10px;">모두 닫기</button>
       </div>
-      <div class="elyte-card" style="padding:12px 13px;gap:6px;">
-        <strong style="font-size:13px;color:#BAE6FD;">27.01.01 (금)</strong>
-        <div style="font-size:12.2px;color:#CBD5E1;line-height:1.68;">
-          · <strong>위장관</strong> 신설 · 신체사정 · 진단검사 · 구강/식도장애 4종 완주 (그림 3장 포함)<br>
-          · <strong>호흡기</strong> 전체 완주 (상부 3 · 하부 10 · 산소요법 5종 그림 · 기계환기 · FiO₂ 계산 · 밀봉흉곽배액 1·2·3병)<br>
-          · <strong>약물</strong> 확장 (항생제 7계열·항결핵제·위장관 약물·항콜린제 <code>-트로-</code>)<br>
-          · <strong>문제은행</strong> 중복 제거 <strong>총 78문항</strong> 통합 완료
-        </div>
+      <button type="button" class="meds-acc-btn mp-patch-day-btn" data-patch-day="270102" aria-expanded="false" style="padding:10px 13px;font-size:13px;">
+        <span style="color:#FEF08A;">27.01.02 (토)</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="mp-patch-day-270102" class="elyte-card mp-patch-day-body" style="display:none;padding:11px 13px;font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+        · <strong>마이페이지 전용 화면</strong> 신설 (찜한 문제 막대·안에서 바로 풀기·의견함 이동·패치노트)<br>
+        · 문제은행 <strong>☆ 찜하기</strong> 버튼 + 1초 <code>찜!</code> 애니메이션 (내 기기 브라우저 저장)<br>
+        · 모바일 세로(480px 이하) 전용 버튼·2단계 카테고리 슬림화
+      </div>
+      <button type="button" class="meds-acc-btn mp-patch-day-btn" data-patch-day="270101" aria-expanded="false" style="padding:10px 13px;font-size:13px;">
+        <span style="color:#BAE6FD;">27.01.01 (금)</span>
+        <span class="meds-acc-chev">▾</span>
+      </button>
+      <div id="mp-patch-day-270101" class="elyte-card mp-patch-day-body" style="display:none;padding:11px 13px;font-size:12.2px;color:#CBD5E1;line-height:1.68;">
+        · <strong>위장관</strong> 신설 · 신체사정 · 진단검사 · 구강/식도장애 4종 완주 (그림 3장 포함)<br>
+        · <strong>호흡기</strong> 전체 완주 (상부 3 · 하부 10 · 산소요법 5종 그림 · 기계환기 · FiO₂ 계산 · 밀봉흉곽배액 1·2·3병)<br>
+        · <strong>약물</strong> 확장 (항생제 7계열·항결핵제·위장관 약물·항콜린제 <code>-트로-</code>)<br>
+        · <strong>문제은행</strong> 중복 제거 <strong>총 78문항</strong> 통합 완료
       </div>
     </div>
 
@@ -13263,6 +13269,30 @@
       if (patchChev) patchChev.textContent = open ? "▾" : "▴";
     });
   }
+  // Patch notes per-day accordion & open/close all
+  const patchDayBtns = document.querySelectorAll(".mp-patch-day-btn");
+  const patchOpenAll = document.getElementById("mp-patch-open-all");
+  const patchCloseAll = document.getElementById("mp-patch-close-all");
+  function setPatchDayOpen(btn, shouldOpen) {
+    const key = btn.getAttribute("data-patch-day");
+    const box = document.getElementById("mp-patch-day-" + key);
+    const chev = btn.querySelector(".meds-acc-chev");
+    if (box) box.style.display = shouldOpen ? "flex" : "none";
+    btn.classList.toggle("active", shouldOpen);
+    btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+    if (chev) chev.textContent = shouldOpen ? "▴" : "▾";
+  }
+  patchDayBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-patch-day");
+      const box = document.getElementById("mp-patch-day-" + key);
+      const isOpen = box && box.style.display === "flex";
+      setPatchDayOpen(btn, !isOpen);
+    });
+  });
+  if (patchOpenAll) patchOpenAll.addEventListener("click", () => patchDayBtns.forEach(b => setPatchDayOpen(b, true)));
+  if (patchCloseAll) patchCloseAll.addEventListener("click", () => patchDayBtns.forEach(b => setPatchDayOpen(b, false)));
+
   if (quizBack) quizBack.addEventListener("click", renderMyPageList);
   if (quizStar) quizStar.addEventListener("click", () => {
     if (!currentQ) return;
