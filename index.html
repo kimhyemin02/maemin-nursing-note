@@ -2493,6 +2493,62 @@
   #tb-acc-meds-btn.active {
     animation-duration: 6s;
   }
+  @keyframes ctdBubbleRise {
+    0% { transform: translateY(0px) scale(0.75); opacity: 0; }
+    18% { opacity: 0.92; }
+    82% { opacity: 0.78; }
+    100% { transform: translateY(-34px) scale(1.1); opacity: 0; }
+  }
+  @keyframes ctdBubbleRiseTall {
+    0% { transform: translateY(0px) scale(0.7); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.75; }
+    100% { transform: translateY(-56px) scale(1.08); opacity: 0; }
+  }
+  @keyframes ctdTidaling {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  .ctd-bubble {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ctdBubbleRise 2.2s ease-in infinite;
+  }
+  .ctd-bubble.intermittent {
+    animation-duration: 3.4s;
+  }
+  .ctd-bubble.tall {
+    animation-name: ctdBubbleRiseTall;
+    animation-duration: 1.55s;
+  }
+  .ctd-tidal {
+    animation: ctdTidaling 3.2s ease-in-out infinite;
+  }
+  .ctd-tab-btn {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(148,163,184,0.3);
+    background: rgba(15,23,42,0.7);
+    color: #CBD5E1;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .ctd-tab-btn.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(14,165,233,0.18));
+    border-color: rgba(125,211,252,0.8);
+    color: #E0F2FE;
+    box-shadow: 0 0 10px rgba(56,189,248,0.22);
+  }
+  #effusion-pop-ctd {
+    width: min(440px, calc(100vw - 24px));
+    max-width: 440px;
+    max-height: 80vh;
+    overflow-y: auto;
+    word-break: keep-all;
+  }
 </style>
 </head>
 <body>
@@ -2501,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:05</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 19:12</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5310,6 +5366,123 @@
             · <strong>흉막유착술</strong> : 흉관을 삽입해 흉막강 내 tetracycline·방사능 물질·화학요법제 주입 → 벽측·장측흉막 유착 → 액체 축적 예방<br>
             · <strong>흉막절제술</strong> : 장측흉막에서 벽측흉막을 외과적으로 제거
           </div>
+        </div>
+      </div>
+      <div id="effusion-pop-ctd" class="ecg-speech-bubble sky floating-pop" style="display:none;flex-direction:column;gap:8px;padding:12px;">
+        <div class="ecg-speech-head" style="margin-bottom:0;">
+          <strong style="color:#7DD3FC;font-size:13.8px;">밀봉흉곽배액 (CTD) 원리 비교</strong>
+          <button type="button" id="effusion-ctd-close" class="ecg-speech-close" aria-label="닫기">×</button>
+        </div>
+        <div style="display:flex;gap:6px;" role="tablist" aria-label="밀봉흉곽배액 병 수">
+          <button type="button" class="ctd-tab-btn active" data-ctd="1">1병</button>
+          <button type="button" class="ctd-tab-btn" data-ctd="2">2병</button>
+          <button type="button" class="ctd-tab-btn" data-ctd="3">3병 (+흡인)</button>
+        </div>
+        <div style="background:rgba(15,23,42,0.88);border:1px solid rgba(148,163,184,0.24);border-radius:12px;padding:8px;">
+          <svg id="ctd-svg" viewBox="0 0 360 175" width="100%" style="display:block;height:auto;" aria-label="밀봉흉곽배액 모식도">
+            <!-- Patient label -->
+            <rect x="8" y="10" width="66" height="22" rx="6" fill="rgba(244,63,94,0.22)" stroke="#FDA4AF" stroke-width="1"/>
+            <text x="41" y="25" fill="#FFE4E6" font-size="10.5" font-weight="800" text-anchor="middle">환자 흉관</text>
+
+            <!-- 1-Bottle View -->
+            <g id="ctd-view-1">
+              <!-- Tube from patient -->
+              <path d="M 74 21 L 166 21 L 166 130" fill="none" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Vent tube -->
+              <path d="M 198 48 L 198 18" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="3,2"/>
+              <text x="205" y="22" fill="#CBD5E1" font-size="9.5" font-weight="700">대기 개방</text>
+              <!-- Bottle 1 -->
+              <rect x="136" y="48" width="90" height="106" rx="10" fill="rgba(30,41,59,0.65)" stroke="#7DD3FC" stroke-width="2"/>
+              <!-- Water + Drainage -->
+              <rect x="138" y="106" width="86" height="46" rx="8" fill="rgba(56,189,248,0.28)"/>
+              <line x1="138" y1="106" x2="224" y2="106" stroke="#7DD3FC" stroke-width="1.8" class="ctd-tidal"/>
+              <!-- Tidaling inside tube -->
+              <rect x="164" y="102" width="4" height="28" fill="#7DD3FC" opacity="0.7" class="ctd-tidal"/>
+              <!-- Depth label -->
+              <line x1="145" y1="106" x2="145" y2="130" stroke="#FDE68A" stroke-width="1.5"/>
+              <text x="148" y="121" fill="#FDE68A" font-size="8.8" font-weight="800">2cm</text>
+              <!-- Intermittent Bubbles -->
+              <circle class="ctd-bubble intermittent" cx="166" cy="128" r="2.7" fill="#E0F2FE"/>
+              <circle class="ctd-bubble intermittent" cx="171" cy="131" r="2.1" fill="#BAE6FD" style="animation-delay:1.7s;"/>
+              <!-- Label -->
+              <text x="181" y="168" fill="#FEF08A" font-size="10.5" font-weight="800" text-anchor="middle">1병: 배액 + 밀봉수 (함께)</text>
+              <text x="181" y="96" fill="#FDE68A" font-size="9" font-weight="700" text-anchor="middle">파동(tidaling) ↑↓</text>
+            </g>
+
+            <!-- 2-Bottle View -->
+            <g id="ctd-view-2" style="display:none;">
+              <!-- Tube patient -> bottle 1 -->
+              <path d="M 74 21 L 116 21 L 116 74" fill="none" stroke="#FDA4AF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Bottle 1 -> bottle 2 -->
+              <path d="M 140 60 L 140 30 L 218 30 L 218 130" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Vent -->
+              <path d="M 248 48 L 248 20" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="3,2"/>
+              <text x="254" y="24" fill="#CBD5E1" font-size="9" font-weight="700">대기</text>
+              <!-- Bottle 1: Drainage -->
+              <rect x="88" y="48" width="76" height="106" rx="10" fill="rgba(30,41,59,0.65)" stroke="#FDE68A" stroke-width="2"/>
+              <rect x="90" y="120" width="72" height="32" rx="7" fill="rgba(244,63,94,0.34)"/>
+              <text x="126" y="140" fill="#FFE4E6" font-size="9.5" font-weight="800" text-anchor="middle">배액량 측정</text>
+              <text x="126" y="168" fill="#FDE68A" font-size="10" font-weight="800" text-anchor="middle">① 배액병</text>
+              <!-- Bottle 2: Water seal -->
+              <rect x="192" y="48" width="78" height="106" rx="10" fill="rgba(30,41,59,0.65)" stroke="#7DD3FC" stroke-width="2"/>
+              <rect x="194" y="106" width="74" height="46" rx="7" fill="rgba(56,189,248,0.28)"/>
+              <line x1="194" y1="106" x2="268" y2="106" stroke="#7DD3FC" stroke-width="1.8" class="ctd-tidal"/>
+              <rect x="216" y="102" width="4" height="28" fill="#7DD3FC" opacity="0.7" class="ctd-tidal"/>
+              <text x="200" y="122" fill="#FDE68A" font-size="8.5" font-weight="800">2cm</text>
+              <circle class="ctd-bubble intermittent" cx="218" cy="128" r="2.6" fill="#E0F2FE"/>
+              <circle class="ctd-bubble intermittent" cx="223" cy="131" r="2" fill="#BAE6FD" style="animation-delay:1.8s;"/>
+              <text x="231" y="168" fill="#7DD3FC" font-size="10" font-weight="800" text-anchor="middle">② 밀봉수병</text>
+              <text x="231" y="96" fill="#BAE68A" font-size="8.5" font-weight="700" text-anchor="middle">파동 ↑↓</text>
+            </g>
+
+            <!-- 3-Bottle View -->
+            <g id="ctd-view-3" style="display:none;">
+              <!-- Tube patient -> bottle 1 -->
+              <path d="M 52 32 L 52 72" fill="none" stroke="#FDA4AF" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- B1 -> B2 -->
+              <path d="M 74 58 L 74 30 L 146 30 L 146 130" fill="none" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- B2 -> B3 -->
+              <path d="M 172 58 L 172 30 L 236 30 L 236 62" fill="none" stroke="#6EE7B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- B3 pressure control tube open to air -->
+              <path d="M 256 140 L 256 26" fill="none" stroke="#CBD5E1" stroke-width="2.6"/>
+              <text x="256" y="21" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">대기</text>
+              <!-- B3 -> Wall Suction -->
+              <path d="M 278 58 L 278 30 L 306 30" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="306" y="18" width="48" height="24" rx="6" fill="rgba(167,139,250,0.24)" stroke="#C4B5FD" stroke-width="1"/>
+              <text x="330" y="34" fill="#EDE9FE" font-size="9" font-weight="800" text-anchor="middle">벽 흡인</text>
+              <!-- Bottle 1: Drainage -->
+              <rect x="28" y="48" width="66" height="106" rx="9" fill="rgba(30,41,59,0.65)" stroke="#FDE68A" stroke-width="1.9"/>
+              <rect x="30" y="120" width="62" height="32" rx="6" fill="rgba(244,63,94,0.34)"/>
+              <text x="61" y="140" fill="#FFE4E6" font-size="8.8" font-weight="800" text-anchor="middle">배액량</text>
+              <text x="61" y="168" fill="#FDE68A" font-size="9.5" font-weight="800" text-anchor="middle">① 배액병</text>
+              <!-- Bottle 2: Water seal -->
+              <rect x="122" y="48" width="68" height="106" rx="9" fill="rgba(30,41,59,0.65)" stroke="#7DD3FC" stroke-width="1.9"/>
+              <rect x="124" y="106" width="64" height="46" rx="6" fill="rgba(56,189,248,0.28)"/>
+              <line x1="124" y1="106" x2="188" y2="106" stroke="#7DD3FC" stroke-width="1.7" class="ctd-tidal"/>
+              <rect x="144" y="102" width="3.5" height="28" fill="#7DD3FC" opacity="0.7" class="ctd-tidal"/>
+              <text x="128" y="122" fill="#FDE68A" font-size="8" font-weight="800">2cm</text>
+              <circle class="ctd-bubble intermittent" cx="146" cy="128" r="2.2" fill="#E0F2FE"/>
+              <text x="156" y="168" fill="#7DD3FC" font-size="9.5" font-weight="800" text-anchor="middle">② 밀봉수병</text>
+              <!-- Bottle 3: Suction control -->
+              <rect x="218" y="48" width="76" height="106" rx="9" fill="rgba(30,41,59,0.65)" stroke="#6EE7B7" stroke-width="1.9"/>
+              <rect x="220" y="76" width="72" height="76" rx="6" fill="rgba(52,211,153,0.22)"/>
+              <line x1="220" y1="76" x2="292" y2="76" stroke="#6EE7B7" stroke-width="1.6"/>
+              <text x="224" y="102" fill="#A7F3D0" font-size="7.6" font-weight="800">15~20</text>
+              <text x="224" y="111" fill="#A7F3D0" font-size="7.6" font-weight="800">cm</text>
+              <!-- Continuous gentle bubbles in bottle 3 -->
+              <circle class="ctd-bubble tall" cx="256" cy="138" r="2.8" fill="#D1FAE5"/>
+              <circle class="ctd-bubble tall" cx="261" cy="138" r="2.2" fill="#A7F3D0" style="animation-delay:0.5s;"/>
+              <circle class="ctd-bubble tall" cx="252" cy="138" r="2.4" fill="#6EE7B7" style="animation-delay:1.05s;"/>
+              <text x="256" y="168" fill="#6EE7B7" font-size="9.5" font-weight="800" text-anchor="middle">③ 흡인압 조절</text>
+            </g>
+          </svg>
+        </div>
+        <div id="ctd-desc" style="font-size:12px;color:#E2E8F0;line-height:1.7;"></div>
+        <div style="border-top:1px dashed rgba(148,163,184,0.3);padding-top:7px;font-size:11.6px;color:#CBD5E1;line-height:1.68;">
+          <strong style="color:#FDA4AF;">국시 핵심 치트키</strong><br>
+          · 병 위치: 항상 환자 <span style="color:#FDE68A;font-weight:800;">가슴보다 낮게</span> (약 70~90cm 아래)<br>
+          · 밀봉수병 <strong>지속적 기포</strong> → 공기 누출 의심 · 관 빠지면 즉시 <span style="color:#7DD3FC;font-weight:800;">멸균 바셀린 거즈</span><br>
+          · 함부로 잠그기(Clamping) 금지! <span style="color:#94A3B8;">(긴장성 기흉 위험)</span>
         </div>
       </div>
       <div id="resp-low-pneumo" class="elyte-card" style="display:none;padding:15px 13px;gap:8px;"><strong style="font-size:15px;color:#FEF08A;">기흉 (Pneumothorax)</strong><div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div></div>
@@ -11455,6 +11628,79 @@
 
     buildDeck("all", true);
   })();
+</script>
+<script>
+(function(){
+  const btn = document.getElementById("effusion-ctd-btn");
+  const pop = document.getElementById("effusion-pop-ctd");
+  const closeBtn = document.getElementById("effusion-ctd-close");
+  const desc = document.getElementById("ctd-desc");
+  if (!btn || !pop || !desc) return;
+
+  const texts = {
+    "1": "<strong style='color:#FEF08A;'>1병 (단일병 배액)</strong><br>배액 + 밀봉수가 <strong>한 병</strong>에! 관 끝을 <strong style='color:#7DD3FC;'>물 아래 2cm</strong>에 잠가 외부 공기 역류를 막아요.<br><span style='color:#94A3B8;font-size:11.4px;'>단점: 배액액이 많이 차면 잠긴 깊이가 깊어져 압력 저항↑</span>",
+    "2": "<strong style='color:#FDE68A;'>2병 (이중병 배액)</strong><br><strong>① 배액병</strong>(물 없음 · 배액량/양상 측정) + <strong style='color:#7DD3FC;'>② 밀봉수병</strong>(2cm 잠김 · 파동/기포) 분리!<br><span style='color:#94A3B8;font-size:11.4px;'>장점: 배액이 많이 차도 밀봉수 깊이가 2cm로 일정해요!</span>",
+    "3": "<strong style='color:#6EE7B7;'>3병 (삼중병 배액 + 흡인압 조절)</strong><br>① 배액병 + ② 밀봉수병(2cm) + <strong style='color:#6EE7B7;'>③ 흡인압력 조절병(15~20cm)</strong>!<br>흡인압은 벽 흡인 세기가 아니라 <strong>③번 병의 물 깊이</strong>로 결정돼요. <strong style='color:#A7F3D0;'>부드럽고 연속적인 기포</strong>가 정상!"
+  };
+
+  function setMode(m) {
+    pop.querySelectorAll(".ctd-tab-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-ctd") === m);
+    });
+    ["1","2","3"].forEach(k => {
+      const g = document.getElementById("ctd-view-" + k);
+      if (g) g.style.display = (k === m) ? "inline" : "none";
+    });
+    desc.innerHTML = texts[m] || "";
+  }
+
+  function placePop() {
+    const r = btn.getBoundingClientRect();
+    const popW = Math.min(440, window.innerWidth - 24);
+    pop.style.width = popW + "px";
+    pop.style.display = "flex";
+    pop.style.visibility = "hidden";
+    const popH = pop.offsetHeight || 340;
+    let left = r.left + r.width / 2 - popW / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+    let top = r.bottom + 10;
+    let above = false;
+    if (top + popH > window.innerHeight - 12 && r.top - popH - 10 > 12) {
+      top = r.top - popH - 10;
+      above = true;
+    } else if (top + popH > window.innerHeight - 12) {
+      top = Math.max(12, window.innerHeight - popH - 12);
+    }
+    pop.style.left = left + "px";
+    pop.style.top = top + "px";
+    pop.style.setProperty("--tail-x", Math.max(16, Math.min(popW - 28, r.left + r.width / 2 - left - 7)) + "px");
+    pop.classList.toggle("above", above);
+    pop.style.visibility = "visible";
+    btn.setAttribute("aria-expanded", "true");
+  }
+
+  function closePop() {
+    pop.style.display = "none";
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  setMode("1");
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (pop.style.display === "flex") closePop();
+    else placePop();
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closePop);
+  pop.querySelectorAll(".ctd-tab-btn").forEach(b => {
+    b.addEventListener("click", () => setMode(b.getAttribute("data-ctd")));
+  });
+  document.addEventListener("click", (e) => {
+    if (pop.style.display !== "flex") return;
+    if (pop.contains(e.target) || btn.contains(e.target)) return;
+    closePop();
+  });
+  window.addEventListener("resize", () => { if (pop.style.display === "flex") placePop(); });
+})();
 </script>
 </body>
 </html>
