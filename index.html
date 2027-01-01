@@ -2486,7 +2486,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 13:38</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 13:43</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2977,6 +2977,8 @@
       <button type="button" class="rhythm-btn shock" data-rhythm="vt">심실빈맥</button>
       <button type="button" class="rhythm-btn shock" data-rhythm="vf">심실세동</button>
       <button type="button" class="rhythm-btn" data-rhythm="asystole">심실무수축</button>
+      <button type="button" class="rhythm-btn shock" data-rhythm="stemi">STEMI (ST↑)</button>
+      <button type="button" class="rhythm-btn" data-rhythm="nstemi" style="border-color:rgba(251,191,36,0.5);">NSTEMI (ST↓·T역전)</button>
       <div class="rhythm-special-row">
         <button type="button" class="rhythm-btn pacemaker" data-rhythm="pacemaker">⚡ 인공심장박동조율기</button>
         <button type="button" class="rhythm-btn ecg-quiz-btn" data-rhythm="ecgquiz">📝 부정맥 문제</button>
@@ -7703,6 +7705,38 @@
       ],
       tip: "<strong>국시 기본 기준선!</strong><br>먼저 <strong>① P파 있는지 → ② R-R 규칙적인지 → ③ QRS 좁은지</strong> 이 3가지만 보면 나머지 부정맥이 훨씬 쉽게 구분돼요."
     },
+    stemi: {
+      name: "STEMI (ST분절 상승 심근경색)",
+      avgLabel: "평균 참고 수치: 약 75~110 bpm (교감신경 항진)",
+      defaultBpm: 92,
+      badge: "초응급! 재관류",
+      badgeCls: "danger",
+      color: "#DC2626",
+      summary: "관상동맥이 <strong>혈전으로 완전히(100%) 막혀</strong> 심근 전층에 괴사가 진행 중인 초응급 상태예요. <strong>묘비형(tombstone) ST분절 상승</strong>이 핵심!",
+      facts: [
+        ["ST분절", "뚜렷한 상승 (볼록한 묘비 모양)"],
+        ["Q파 / T파", "병적 Q파 출현 · T파 역전 진행"],
+        ["심근효소", "Troponin I/T · CK-MB 상승"],
+        ["1차 처치", "즉시 PCI(90분) / 혈전용해제(12h 이내) + MONA"]
+      ],
+      tip: "<strong>왜 바로 뚫어야 해?</strong><br>완전 폐쇄 상태라 시간이 곧 심근이야! <strong>PCI (가능하면 90분 이내)</strong> 또는 <strong>혈전용해제 (증상 12시간 이내)</strong> + <strong>아스피린 · NTG · 모르핀 · 산소(저산소 시) · 헤파린</strong>을 즉시 시행해.<br><span style='color:#94A3B8;font-size:11.5px;'>※ ST↑의 반대는 <strong>NSTEMI(ST↓·T파 역전)</strong>! 둘 다 Troponin은 ↑, <strong>불안정 협심증</strong>은 Troponin 정상!</span>"
+    },
+    nstemi: {
+      name: "NSTEMI (비ST분절 상승 심근경색)",
+      avgLabel: "평균 참고 수치: 약 70~100 bpm",
+      defaultBpm: 84,
+      badge: "허혈 · 심근괴사",
+      badgeCls: "warn",
+      color: "#D97706",
+      summary: "관상동맥이 <strong>부분적으로 막혀</strong> 심내막 아래층에 괴사가 생긴 상태예요. ST분절은 올라가지 않고 <strong>ST분절 하강</strong>과 <strong>T파 역전</strong>이 보여요.",
+      facts: [
+        ["ST분절", "하강 (수평·하강형)"],
+        ["T파", "역전 (Inverted T wave)"],
+        ["심근효소", "Troponin I/T · CK-MB 상승 (↑)"],
+        ["핵심 감별", "불안정 협심증 vs NSTEMI → Troponin!"]
+      ],
+      tip: "<strong>국시 최빈출 감별 공식!</strong><br>· <strong>ST↑ + Troponin↑</strong> → <strong>STEMI</strong> (완전 폐쇄 · 혈전용해제 O)<br>· <strong>ST↓/T역전 + Troponin↑</strong> → <strong>NSTEMI</strong> (부분 폐쇄 · 혈전용해제 보통 X, 항혈소판/항응고 + 조기 PCI 검토)<br>· <strong>ST↓/T역전 + Troponin 정상</strong> → <strong>불안정 협심증</strong> (괴사 X)"
+    },
     afib: {
       name: "심방세동 (AFib)",
       avgLabel: "평균 참고 수치: 약 110~140 bpm (불규칙)",
@@ -7891,6 +7925,46 @@
       if (p >= 0.21 && p < 0.26) return -0.92 * Math.sin(Math.PI * (p - 0.21) / 0.05);
       if (p >= 0.26 && p < 0.30) return 0.26 * Math.sin(Math.PI * (p - 0.26) / 0.04);
       if (p >= 0.42 && p < 0.58) return -0.26 * Math.sin(Math.PI * (p - 0.42) / 0.16);
+      return 0;
+    }
+    if (type === "stemi") {
+      // Classic STEMI: P wave + pathologic Q + R wave + prominent convex (tombstone) ST elevation merging into T wave
+      if (hz <= 0.001) return 0;
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
+      if (p >= 0.17 && p < 0.21) return 0.28 * Math.sin(Math.PI * (p - 0.17) / 0.04); // deep pathologic Q
+      if (p >= 0.21 && p < 0.26) return -0.94 * Math.sin(Math.PI * (p - 0.21) / 0.05); // tall R wave
+      if (p >= 0.26 && p < 0.30) {
+        // J-point stays strongly elevated (no deep S drop)
+        const u = (p - 0.26) / 0.04;
+        return -0.34 - 0.20 * Math.sin(Math.PI * 0.5 * u);
+      }
+      if (p >= 0.30 && p < 0.54) {
+        // Convex "tombstone" ST dome blending into hyperacute T wave
+        const u = (p - 0.30) / 0.24;
+        return -0.54 - 0.14 * Math.sin(Math.PI * u);
+      }
+      if (p >= 0.54 && p < 0.68) {
+        // Smooth descent back to baseline
+        const u = (p - 0.54) / 0.14;
+        return -0.54 * Math.cos(Math.PI * 0.5 * u);
+      }
+      return 0;
+    }
+    if (type === "nstemi") {
+      // Classic NSTEMI: P wave + QRS + horizontal ST depression + inverted T wave
+      if (hz <= 0.001) return 0;
+      const p = ((t * hz) % 1 + 1) % 1;
+      if (p < 0.10) return -0.14 * Math.sin(Math.PI * p / 0.10);
+      if (p >= 0.18 && p < 0.21) return 0.10 * Math.sin(Math.PI * (p - 0.18) / 0.03);
+      if (p >= 0.21 && p < 0.26) return -0.92 * Math.sin(Math.PI * (p - 0.21) / 0.05);
+      if (p >= 0.26 && p < 0.30) return 0.30 * Math.sin(Math.PI * 0.5 * (p - 0.26) / 0.04); // drop below baseline
+      if (p >= 0.30 && p < 0.44) return 0.28; // flat horizontal ST depression
+      if (p >= 0.44 && p < 0.60) {
+        // inverted T wave dipping further down then back to baseline
+        const u = (p - 0.44) / 0.16;
+        return 0.28 * (1 - u) + 0.34 * Math.sin(Math.PI * u);
+      }
       return 0;
     }
     if (type === "pacemaker") {
