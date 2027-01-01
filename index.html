@@ -588,6 +588,63 @@
   }
 
   /* --- Quiz Panel --- */
+  .qb-fav-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .qb-fav-btn {
+    background: transparent;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    color: #94A3B8;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .qb-fav-btn:active {
+    transform: scale(0.86);
+  }
+  .qb-fav-btn.is-fav {
+    background: rgba(250, 204, 21, 0.2);
+    border-color: rgba(250, 204, 21, 0.85);
+    color: #FACC15;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+  }
+  .qb-fav-toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%);
+    background: #FACC15;
+    color: #0F172A;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    z-index: 20;
+  }
+  .qb-fav-toast.show {
+    animation: qbFavPop 1s ease forwards;
+  }
+  @keyframes qbFavPop {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+    18% { opacity: 1; transform: translate(-50%, -2px) scale(1.06); }
+    70% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+  }
   .quiz-progress {
     font-size: 11.5px;
     font-weight: 800;
@@ -2557,7 +2614,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 23:35</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 00:23</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -3887,7 +3944,13 @@
           <span>실전 문제은행</span>
           <span id="qb-unit-badge" style="font-size:10.5px;font-weight:800;color:#CBD5E1;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.35);border-radius:999px;padding:2px 8px;">실전 랜덤</span>
         </span>
-        <span class="quiz-progress" id="qb-progress">1 / 59</span>
+        <span class="qb-fav-wrap">
+          <span class="quiz-progress" id="qb-progress">1 / 78</span>
+          <span style="position:relative;display:inline-flex;">
+            <span id="qb-fav-toast" class="qb-fav-toast" aria-hidden="true">찜!</span>
+            <button type="button" id="qb-fav-btn" class="qb-fav-btn" aria-label="문제 찜하기" aria-pressed="false" title="찜하기">☆</button>
+          </span>
+        </span>
       </h2>
       <p class="quiz-question" id="qb-question" style="word-break:keep-all;line-height:1.6;"></p>
       <div id="qb-img-wrap" style="display:none;text-align:center;margin:4px 0 8px;">
@@ -12097,6 +12160,7 @@
     function render() {
       if (!deck.length) return;
       const q = deck[idx];
+      syncFavBtn(q.id);
       const picked = pickedMap[idx];
       if (unitBadge) {
         if (curFilter === "all" && picked === undefined) {
@@ -12493,6 +12557,51 @@
     const reshuffleBtn = document.getElementById("qb-reshuffle");
     const unitBadge = document.getElementById("qb-unit-badge");
     const progEl = document.getElementById("qb-progress");
+    const favBtn = document.getElementById("qb-fav-btn");
+    const favToast = document.getElementById("qb-fav-toast");
+    const FAV_KEY = "qb_favs_v1";
+    const loadFavs = () => {
+      try {
+        const raw = localStorage.getItem(FAV_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) { return new Set(); }
+    };
+    const saveFavs = (set) => {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(set))); } catch (_) {}
+    };
+    const favSet = loadFavs();
+    let favToastTimer = null;
+    const syncFavBtn = (qid) => {
+      if (!favBtn) return;
+      const on = qid && favSet.has(qid);
+      favBtn.textContent = on ? "★" : "☆";
+      favBtn.classList.toggle("is-fav", Boolean(on));
+      favBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    };
+    if (favBtn) {
+      favBtn.addEventListener("click", () => {
+        if (!deck.length) return;
+        const q = deck[idx];
+        if (!q || !q.id) return;
+        let turnedOn = false;
+        if (favSet.has(q.id)) {
+          favSet.delete(q.id);
+        } else {
+          favSet.add(q.id);
+          turnedOn = true;
+        }
+        saveFavs(favSet);
+        syncFavBtn(q.id);
+        if (turnedOn && favToast) {
+          favToast.classList.remove("show");
+          void favToast.offsetWidth;
+          favToast.classList.add("show");
+          if (favToastTimer) clearTimeout(favToastTimer);
+          favToastTimer = setTimeout(() => { favToast.classList.remove("show"); }, 1050);
+        }
+      });
+    }
     const qEl = document.getElementById("qb-question");
     const imgWrap = document.getElementById("qb-img-wrap");
     const imgEl = document.getElementById("qb-img");
