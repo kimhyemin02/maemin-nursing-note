@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 21:59</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 22:07</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -6146,21 +6146,169 @@
         <button type="button" class="subcat-btn" data-gioral="achalasia" style="font-size:12px;padding:6px 12px;">식도이완불능증</button>
         <button type="button" class="subcat-btn" data-gioral="esocancer" style="font-size:12px;padding:6px 12px;">식도암</button>
       </div>
-      <div id="gi-oral-stomatitis" class="elyte-card" style="padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">구내염</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      <div id="gi-oral-stomatitis" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:9px;padding:13px;">
+          <strong style="font-size:15px;color:#FEF08A;">1. 아프타성 구내염</strong>
+          <div class="tamp-list" style="gap:8px;">
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+              <div class="tamp-body" style="line-height:1.68;"><strong>정서적 스트레스</strong>, 비타민 부족, 알레르기, 바이러스 감염 등</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">증상</span>
+              <div class="tamp-body" style="line-height:1.68;">구강·입술·혀·뺨 안쪽에 호발하는 작은 궤양, <strong>경계가 작고 붉은 염증 반응</strong> · 특별한 치료 없이 자연적으로 회복됨</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#86EFAC;">중재</span>
+              <div class="tamp-body" style="line-height:1.68;"><button type="button" class="inline-drug" data-medjump="adult-meds-immuno">스테로이드</button> 사용(국소·전신), 알레르기 유발물질 피함, 잦은 구강간호, 부드러운 칫솔 사용, 통증 심하면 식염수 등으로 함수</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="elyte-card" style="gap:9px;padding:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:#FEF08A;">2. 아구창 (구강칸디다증)</strong>
+            <span style="font-size:11px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:2px 8px;">23</span>
+          </div>
+          <div class="tamp-list" style="gap:8px;">
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+              <div class="tamp-body" style="line-height:1.68;">구강 내 정상 <strong>진균</strong>(candida albicans)이 주된 원인 → 면역력 저하 시 발생(항암치료, 장기간 <button type="button" class="inline-drug" data-medjump="adult-meds-antibiotic">항생제</button> 복용 등)</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">증상</span>
+              <div class="tamp-body" style="line-height:1.68;">혀·구개·구강 점막에 <span style="color:#FEF08A;font-weight:900;text-decoration:underline;text-underline-offset:2px;">우유 찌꺼기 모양의 제거하기 어려운 백반</span>이 붙어 있음</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#86EFAC;">중재</span>
+              <div class="tamp-body" style="line-height:1.72;">
+                · <strong>항진균제(니스타틴/nystatin 등)</strong> 현탁액이나 연고를 바름<br>
+                · <span style="color:#FDA4AF;font-weight:800;text-decoration:underline;text-underline-offset:2px;">미지근한 식염수 또는 과산화수소로 함수</span>, 부드러운 칫솔·거즈 사용<br>
+                · <span style="color:#FEF08A;font-weight:800;">메모</span> : <span style="color:#BAE6FD;font-weight:800;text-decoration:underline;text-underline-offset:2px;">녹을 때까지 입에 물고 있다가 삼킨 후 30분간 음료·음식 섭취 금지!</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="gi-oral-gerd" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">위식도역류질환 (GERD)</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+
+      <div id="gi-oral-gerd" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:9px;padding:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:#FEF08A;">위식도역류병 (GERD)</strong>
+            <span style="font-size:11px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:2px 8px;">13·14·15·19·20·23·24·25</span>
+          </div>
+          <div class="tamp-list" style="gap:9px;">
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">정의</span>
+              <div class="tamp-body" style="line-height:1.68;">위 내용물이 식도로 역류하여 식도 점막을 손상시키는 상태</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+              <div class="tamp-body" style="line-height:1.68;">위·식도 구조적 이상, 복압 상승(비만·임신·복수·기침), 하부식도 괄약근 기능 저하(음주·흡연·기름진 음식)</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">증상</span>
+              <div class="tamp-body" style="line-height:1.68;">가슴앓이, 위산역류, 연하통, 연하곤란, 오심, 심한 경우 등·턱·목 방사통</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">진단</span>
+              <div class="tamp-body" style="line-height:1.68;">
+                · 가슴앓이·위산역류 증상 확인<br>
+                · <strong>보행성 24시간 pH 측정 검사</strong> (정상 pH 6.5~7.0, <strong>역류 시 &lt; 4.0</strong>)<br>
+                · 심장 문제(협심증 등)와 혼동하지 않도록 주의
+              </div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#86EFAC;">중재</span>
+              <div class="tamp-body" style="line-height:1.72;">
+                <strong>[약물요법]</strong><br>
+                · <strong>제산제</strong> : 위산 중화 → 통증 감소, 식사 1시간 전 또는 식후 2~3시간 후 복용<br>
+                · <strong>프로톤(양성자)펌프억제제(PPI) (25)</strong> : 강력한 위산 억제, <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">하루 한 번 아침 식전 복용</span> (<strong>오메프라졸</strong>)<br>
+                · <span style="color:#FDA4AF;font-weight:900;text-decoration:underline;text-underline-offset:2px;">금기약</span> : <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button> → <span style="color:#FDA4AF;font-weight:800;">식도괄약근 압력 감소 · 위 배출속도 지연!</span><br>
+                <strong>[시술 · 수술]</strong> 내시경적 치료(괄약근 조임) · <strong>위저부 추벽 성형술</strong><br>
+                <strong>[생활 · 식이 (13·15)]</strong><br>
+                · 소량씩 자주(하루 4번), 식사 중 적당한 수분, 저지방식 (15)<br>
+                · 담배·자극적 양념·술·커피·오렌지 주스·너무 뜨겁거나 찬 음식 피함<br>
+                · 잠들기 3시간 전 음식물 섭취 금지 · <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">수면 시 머리 올려줌 → 역류 예방 (13)</span><br>
+                · 적절한 체중 유지, 꽉 끼는 옷 피하기 → 복압 증가 예방<br>
+                · 탄산음료·가스발생 음식 제한, 빨대 사용 제한<br>
+                · <button type="button" class="inline-drug" data-medjump="adult-meds-antiplatelet">아스피린</button> <strong>사용 제한</strong> (식도염을 악화시킴!)
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="gi-oral-achalasia" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">식도이완불능증 (Achalasia)</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+
+      <div id="gi-oral-achalasia" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:9px;padding:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:#FEF08A;">식도이완불능증 (Achalasia)</strong>
+            <span style="font-size:11px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:2px 8px;">20 · 22 · 26 국시!</span>
+          </div>
+          <div class="tamp-list" style="gap:9px;">
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+              <div class="tamp-body" style="line-height:1.68;">하부식도괄약근의 압력↑ → 연하 시에도 이완되지 않음 · 위암의 식도침윤, 방사선치료, 약물, 식도손상, 미주신경장애 등</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">증상</span>
+              <div class="tamp-body" style="line-height:1.68;">식도 하부에 음식 축적 → 연하곤란, 가슴앓이, 역류 → 기도흡인, 기관지 합병증 유발</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">진단 (22)</span>
+              <div class="tamp-body" style="line-height:1.68;"><strong>바륨연하검사</strong>, <strong>식도내압측정</strong></div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#86EFAC;">중재 (26)</span>
+              <div class="tamp-body" style="line-height:1.72;">
+                · <span style="color:#7DD3FC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">항콜린제</span>, <button type="button" class="inline-drug" data-medjump="adult-meds-vasodilator">nitrates 설하 투여</button>, <button type="button" class="inline-drug" data-medjump="adult-meds-htn">칼슘차단제</button> 투여 → <strong>압력 감소</strong> (GERD와 정반대!)<br>
+                · <button type="button" class="inline-drug" data-medjump="adult-meds-analgesics">진통제</button>, 보툴리눔독소 주사, 풍선확장술, 식도근 절개술<br>
+                · 소량씩 자주 섭취, 따뜻한 음식/유동식 공급, 수면 시 머리 높여 기도흡인 방지, 금연·금주
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="gi-oral-esocancer" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
-        <strong style="font-size:15px;color:#FEF08A;">식도암</strong>
-        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+
+      <div id="gi-oral-esocancer" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;">
+        <div class="elyte-card" style="gap:9px;padding:13px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <strong style="font-size:15px;color:#FEF08A;">식도암</strong>
+            <span style="font-size:11px;font-weight:800;color:#86EFAC;background:rgba(34,197,94,0.14);border:1px solid rgba(74,222,128,0.35);border-radius:999px;padding:2px 8px;">16·18·22·23·25</span>
+          </div>
+          <div class="tamp-list" style="gap:9px;">
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">정의</span>
+              <div class="tamp-body" style="line-height:1.68;">
+                식도는 <strong>장막에 싸여 있지 않아</strong> 림프관 타고 전이가 빠름<br>
+                ① 편평상피암 : 식도 상부 1/3 또는 중간 이상<br>
+                ② 선암 : 식도 원위부 1/3
+              </div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">원인</span>
+              <div class="tamp-body" style="line-height:1.68;">장기적 음주, 흡연, 점막손상(농약·뜨거운 차·양잿물 등), 방사선 치료, 식도이완불능증</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">진단</span>
+              <div class="tamp-body" style="line-height:1.68;">바륨연하검사, 내시경검사, 식도조영술, CT, 세포검사</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#7DD3FC;">증상<br>(16·18·22)</span>
+              <div class="tamp-body" style="line-height:1.68;"><strong>초기 대부분 무증상</strong>, 구토, 만성 기침, 쉰 목소리, 철분결핍성 빈혈, 연하통, 연하곤란, 역류, 가슴앓이, 체중감소, 식욕부진</div>
+            </div>
+            <div class="tamp-row" style="grid-template-columns:46px minmax(0,1fr);column-gap:10px;">
+              <span class="tamp-label" style="color:#86EFAC;">중재 (18)</span>
+              <div class="tamp-body" style="line-height:1.72;">
+                ① 방사선·항암화학·수술(식도확장술, 인공식도관 삽입, 식도절제술)<br>
+                ② <strong>영양간호</strong> : 위관·필요 시 완전비경구영양(TPN)<br>
+                &nbsp;&nbsp;· <strong>참고 (25)</strong> : BMI 저체중 <strong>18.5 미만</strong>(정상 18.5~22.9), 혈청알부민 <strong>3.5~5.0 g/dL</strong>, 총단백 <strong>6.0~8.0 g/dL</strong><br>
+                ③ <strong>체위</strong> : 위의 과팽만·역류 방지 → <span style="color:#FEF08A;font-weight:800;text-decoration:underline;text-underline-offset:2px;">식후 1시간 동안 좌위 · 반좌위 유지</span><br>
+                ④ <strong>수술 후 간호 (23·25)</strong> : 구강간호 제공 · 연하기능 회복 시 <span style="color:#86EFAC;font-weight:900;text-decoration:underline;text-underline-offset:2px;">물 → 유동식 → 연식 → 경식</span> 순 변경 (소량씩 자주 섭취)
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
