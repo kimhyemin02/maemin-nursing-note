@@ -2557,7 +2557,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 20:42</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.01 21:23</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -5978,10 +5978,97 @@
     </div>
   </section>
 
+  <div id="gi-subcat-bar" class="subcat-bar" style="display:none;border-left:3px solid #34D399;padding-left:6px;flex-wrap:wrap;gap:6px;" role="tablist" aria-label="위장관 세부 분류">
+    <button type="button" class="subcat-btn active" data-gisub="exam">신체사정</button>
+    <button type="button" class="subcat-btn" data-gisub="dx">진단검사</button>
+    <button type="button" class="subcat-btn" data-gisub="oral">구강 및 식도장애</button>
+    <button type="button" class="subcat-btn" data-gisub="stomach">위 및 십이지장 장애</button>
+    <button type="button" class="subcat-btn" data-gisub="bowel">소장 및 대장장애</button>
+  </div>
+
   <section id="view-gi" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="위장관">
-    <div class="elyte-card" style="padding:15px 13px;gap:8px;">
-      <strong style="font-size:15.5px;color:#FEF08A;">위장관 (GI)</strong>
-      <div style="font-size:12.6px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+    <div id="gi-panel-exam" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="elyte-card" style="padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">신체사정</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+    </div>
+
+    <div id="gi-panel-dx" style="display:none;flex-direction:column;gap:10px;">
+      <div class="elyte-card" style="padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">진단검사</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+    </div>
+
+    <div id="gi-panel-oral" style="display:none;flex-direction:column;gap:10px;">
+      <div class="subcat-bar" id="gi-oral-bar" style="flex-wrap:wrap;gap:6px;" aria-label="구강 및 식도장애 세부 주제">
+        <button type="button" class="subcat-btn active" data-gioral="stomatitis" style="font-size:12px;padding:6px 12px;">구내염</button>
+        <button type="button" class="subcat-btn" data-gioral="gerd" style="font-size:12px;padding:6px 12px;">위식도역류질환</button>
+        <button type="button" class="subcat-btn" data-gioral="achalasia" style="font-size:12px;padding:6px 12px;">식도이완불능증</button>
+        <button type="button" class="subcat-btn" data-gioral="esocancer" style="font-size:12px;padding:6px 12px;">식도암</button>
+      </div>
+      <div id="gi-oral-stomatitis" class="elyte-card" style="padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">구내염</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-oral-gerd" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">위식도역류질환 (GERD)</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-oral-achalasia" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">식도이완불능증 (Achalasia)</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-oral-esocancer" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">식도암</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+    </div>
+
+    <div id="gi-panel-stomach" style="display:none;flex-direction:column;gap:10px;">
+      <div class="subcat-bar" id="gi-stomach-bar" style="flex-wrap:wrap;gap:6px;" aria-label="위 및 십이지장 장애 세부 주제">
+        <button type="button" class="subcat-btn active" data-gistom="gastritis" style="font-size:12px;padding:6px 12px;">위염</button>
+        <button type="button" class="subcat-btn" data-gistom="pud" style="font-size:12px;padding:6px 12px;">소화성 궤양</button>
+        <button type="button" class="subcat-btn" data-gistom="gcancer" style="font-size:12px;padding:6px 12px;">위암</button>
+        <button type="button" class="subcat-btn" data-gistom="dumping" style="font-size:12px;padding:6px 12px;">위절제술 후 합병증(덤핑증후군)</button>
+      </div>
+      <div id="gi-stom-gastritis" class="elyte-card" style="padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">위염</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-stom-pud" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">소화성 궤양</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-stom-gcancer" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">위암</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-stom-dumping" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">위절제술 후 합병증 (덤핑증후군)</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+    </div>
+
+    <div id="gi-panel-bowel" style="display:none;flex-direction:column;gap:10px;">
+      <div class="subcat-bar" id="gi-bowel-bar" style="flex-wrap:wrap;gap:6px;" aria-label="소장 및 대장장애 세부 주제">
+        <button type="button" class="subcat-btn active" data-gibowel="inf" style="font-size:12px;padding:6px 12px;">염증 및 감염성 장애</button>
+        <button type="button" class="subcat-btn" data-gibowel="neo" style="font-size:12px;padding:6px 12px;">신생물 및 폐색성 장애</button>
+        <button type="button" class="subcat-btn" data-gibowel="other" style="font-size:12px;padding:6px 12px;">기타요인 장애</button>
+      </div>
+      <div id="gi-bowel-inf" class="elyte-card" style="padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">염증 및 감염성 장애</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-bowel-neo" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">신생물 및 폐색성 장애</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
+      <div id="gi-bowel-other" class="elyte-card" style="display:none;padding:15px 13px;gap:6px;">
+        <strong style="font-size:15px;color:#FEF08A;">기타요인 장애</strong>
+        <div style="font-size:12.5px;color:#94A3B8;">요약집 사진 보내 주면 바로 채울게!</div>
+      </div>
     </div>
   </section>
 
@@ -9414,7 +9501,47 @@
   const viewBlood = document.getElementById("view-blood");
   const respSubBar = document.getElementById("resp-subcat-bar");
   const viewResp = document.getElementById("view-resp");
+  const giSubBar = document.getElementById("gi-subcat-bar");
   const viewGi = document.getElementById("view-gi");
+  if (giSubBar) {
+    const giSubBtns = giSubBar.querySelectorAll(".subcat-btn");
+    const giPanels = {
+      exam: document.getElementById("gi-panel-exam"),
+      dx: document.getElementById("gi-panel-dx"),
+      oral: document.getElementById("gi-panel-oral"),
+      stomach: document.getElementById("gi-panel-stomach"),
+      bowel: document.getElementById("gi-panel-bowel")
+    };
+    giSubBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        giSubBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const k = btn.getAttribute("data-gisub");
+        Object.keys(giPanels).forEach(key => {
+          if (giPanels[key]) giPanels[key].style.display = key === k ? "flex" : "none";
+        });
+      });
+    });
+  }
+  const wireGiSubGroup = (barId, attr, prefix, keys) => {
+    const bar = document.getElementById(barId);
+    if (!bar) return;
+    const btns = bar.querySelectorAll(".subcat-btn");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const k = btn.getAttribute(attr);
+        keys.forEach(id => {
+          const el = document.getElementById(prefix + id);
+          if (el) el.style.display = id === k ? "flex" : "none";
+        });
+      });
+    });
+  };
+  wireGiSubGroup("gi-oral-bar", "data-gioral", "gi-oral-", ["stomatitis","gerd","achalasia","esocancer"]);
+  wireGiSubGroup("gi-stomach-bar", "data-gistom", "gi-stom-", ["gastritis","pud","gcancer","dumping"]);
+  wireGiSubGroup("gi-bowel-bar", "data-gibowel", "gi-bowel-", ["inf","neo","other"]);
 
   if (respSubBar) {
     const respSubBtns = respSubBar.querySelectorAll(".subcat-btn");
@@ -9484,6 +9611,7 @@
     if (viewBlood) viewBlood.style.display = "none";
     if (respSubBar) respSubBar.style.display = "none";
     if (viewResp) viewResp.style.display = "none";
+    if (giSubBar) giSubBar.style.display = "none";
     if (viewGi) viewGi.style.display = "none";
     if (viewQuizBank) viewQuizBank.style.display = "none";
   };
@@ -9528,6 +9656,7 @@
       } else if (cat === "gi") {
         hideHeartViews();
         hideAllNonHeart();
+        if (giSubBar) giSubBar.style.display = "";
         if (viewGi) viewGi.style.display = "flex";
       } else if (cat === "meds") {
         hideHeartViews();
@@ -10975,13 +11104,17 @@
       const bloodSub = document.querySelector("#blood-subcat-bar .subcat-btn.active")?.getAttribute("data-bloodsub") || "basics";
       const respSub = document.querySelector("#resp-subcat-bar .subcat-btn.active")?.getAttribute("data-respsub") || "upper";
       const respLow = document.querySelector("#resp-lower-bar .subcat-btn.active")?.getAttribute("data-rlow") || "asthma";
+      const giSub = document.querySelector("#gi-subcat-bar .subcat-btn.active")?.getAttribute("data-gisub") || "exam";
+      const giOral = document.querySelector("#gi-oral-bar .subcat-btn.active")?.getAttribute("data-gioral") || "stomatitis";
+      const giStom = document.querySelector("#gi-stomach-bar .subcat-btn.active")?.getAttribute("data-gistom") || "gastritis";
+      const giBowel = document.querySelector("#gi-bowel-bar .subcat-btn.active")?.getAttribute("data-gibowel") || "inf";
       const openMeds = Array.from(document.querySelectorAll("#view-adult-meds .meds-acc-btn.active"))
         .map(b => b.getAttribute("data-meds-target")).filter(Boolean);
       const openAccordions = Array.from(document.querySelectorAll(".meds-acc-btn.active"))
         .map(b => b.getAttribute("data-meds-target")).filter(Boolean);
       const scrollY = window.scrollY || window.pageYOffset || 0;
       sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify({
-        subj, adultCat, heartSub, ihdSub, rhythm, abeSub, abg, comp, psychCat, disorder, vesselSub, bloodSub, respSub, respLow, openMeds, openAccordions, scrollY
+        subj, adultCat, heartSub, ihdSub, rhythm, abeSub, abg, comp, psychCat, disorder, vesselSub, bloodSub, respSub, respLow, giSub, giOral, giStom, giBowel, openMeds, openAccordions, scrollY
       }));
     } catch (_) {}
   }
@@ -11047,6 +11180,21 @@
           if (st.respSub === "lower" && st.respLow) {
             const rlBtn = document.querySelector(`#resp-lower-bar .subcat-btn[data-rlow="${st.respLow}"]`);
             if (rlBtn) rlBtn.click();
+          }
+        } else if (st.adultCat === "gi") {
+          if (st.giSub) {
+            const gsBtn = document.querySelector(`#gi-subcat-bar .subcat-btn[data-gisub="${st.giSub}"]`);
+            if (gsBtn) gsBtn.click();
+          }
+          if (st.giSub === "oral" && st.giOral) {
+            const goBtn = document.querySelector(`#gi-oral-bar .subcat-btn[data-gioral="${st.giOral}"]`);
+            if (goBtn) goBtn.click();
+          } else if (st.giSub === "stomach" && st.giStom) {
+            const gstBtn = document.querySelector(`#gi-stomach-bar .subcat-btn[data-gistom="${st.giStom}"]`);
+            if (gstBtn) gstBtn.click();
+          } else if (st.giSub === "bowel" && st.giBowel) {
+            const gbBtn = document.querySelector(`#gi-bowel-bar .subcat-btn[data-gibowel="${st.giBowel}"]`);
+            if (gbBtn) gbBtn.click();
           }
         } else if (st.adultCat === "meds" && Array.isArray(st.openMeds)) {
           st.openMeds.forEach(id => {
