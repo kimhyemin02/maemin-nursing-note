@@ -2745,7 +2745,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
       <p style="margin:0;font-size:13px;font-weight:800;color:#FCA5A5;letter-spacing:-0.01em;">매민이가 말아주는</p>
       <div style="display:flex;align-items:center;gap:6px;">
-        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 01:51</span>
+        <span id="last-updated-tag" style="font-size:10.5px;font-weight:600;color:#94A3B8;white-space:nowrap;letter-spacing:-0.01em;">최근 업데이트 27.01.02 12:01</span>
         <button type="button" id="global-search-btn" class="search-icon-btn" aria-label="노트 검색" title="검색">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -2776,6 +2776,7 @@
     <button type="button" class="cat-btn" data-cat="blood">혈액</button>
     <button type="button" class="cat-btn" data-cat="resp">호흡기</button>
     <button type="button" class="cat-btn" data-cat="gi">위장관</button>
+    <button type="button" class="cat-btn" data-cat="neuro">신경계</button>
     <button type="button" class="cat-btn" data-cat="meds">약물</button>
     <button type="button" class="cat-btn" data-cat="labs">진단검사 모음</button>
     <button type="button" class="cat-btn" data-cat="quizbank" style="border-color:rgba(251,191,36,0.55);color:#FDE68A;">📝 문제은행</button>
@@ -6593,6 +6594,13 @@
     </div>
   </section>
 
+  <section id="view-neuro" style="display:none;flex-direction:column;gap:10px;word-break:keep-all;" aria-label="신경계">
+    <div class="elyte-card" style="padding:18px 16px;text-align:center;color:#94A3B8;font-size:13px;line-height:1.6;">
+      <div style="font-size:15px;font-weight:900;color:#F8FAFC;margin-bottom:4px;">🧠 신경계</div>
+      아직 준비 중인 파트야. 하위 카테고리나 요약집 사진 보내 주면 바로 채워 둘게!
+    </div>
+  </section>
+
   <section id="view-vessel" style="display:none;flex-direction:column;gap:10px;" aria-label="혈관">
     <div id="vessel-panel-htn" style="display:flex;flex-direction:column;gap:10px;word-break:keep-all;">
       <div class="elyte-card" style="gap:9px;padding:14px 13px;">
@@ -10120,6 +10128,7 @@
   const viewResp = document.getElementById("view-resp");
   const giSubBar = document.getElementById("gi-subcat-bar");
   const viewGi = document.getElementById("view-gi");
+  const viewNeuro = document.getElementById("view-neuro");
   if (giSubBar) {
     const giSubBtns = giSubBar.querySelectorAll(".subcat-btn");
     const giPanels = {
@@ -10230,6 +10239,7 @@
     if (viewResp) viewResp.style.display = "none";
     if (giSubBar) giSubBar.style.display = "none";
     if (viewGi) viewGi.style.display = "none";
+    if (viewNeuro) viewNeuro.style.display = "none";
     if (viewQuizBank) viewQuizBank.style.display = "none";
   };
   const hideHeartViews = () => {
@@ -10275,6 +10285,10 @@
         hideAllNonHeart();
         if (giSubBar) giSubBar.style.display = "";
         if (viewGi) viewGi.style.display = "flex";
+      } else if (cat === "neuro") {
+        hideHeartViews();
+        hideAllNonHeart();
+        if (viewNeuro) viewNeuro.style.display = "flex";
       } else if (cat === "meds") {
         hideHeartViews();
         hideAllNonHeart();
